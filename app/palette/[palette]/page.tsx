@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { HomeSections } from "@/components/site/HomeSections";
+import { NanoHome } from "@/components/nano/NanoHome";
 import { getPalette, palette1 } from "@/lib/palettes";
 
 export function generateStaticParams() {
@@ -12,5 +12,5 @@ export default async function PalettePage({ params }: PageProps<"/palette/[palet
 
   if (!palette || palette.slug === "graphite") notFound();
 
-  return <HomeSections />;
+  return <NanoHome hero="ab" />;
 }

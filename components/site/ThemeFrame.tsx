@@ -12,12 +12,13 @@ import "@/components/nano/nano.css";
 
 export function ThemeFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isPalette1 = pathname === "/" || pathname.startsWith("/palette/");
+  const activePalette = palette1.find((option) => option.href === pathname)?.slug ?? "graphite";
 
-  // Palette2 is the nanobots design, with its own header, footer and colours.
-  if (pathname === "/palette2") {
+  if (isPalette1 || pathname === "/palette2") {
     return (
-      <div className="nano-world flex-1">
-        <NanoHeader />
+      <div className={`nano-world flex-1 ${isPalette1 ? `nano-palette-${activePalette}` : ""}`}>
+        <NanoHeader pathname={pathname} />
         <main>{children}</main>
         <NanoFooter />
       </div>

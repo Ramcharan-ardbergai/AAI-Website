@@ -1,0 +1,145 @@
+.ab-field-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100svh - 68px);
+  overflow: hidden;
+  background: radial-gradient(ellipse 74% 74% at 54% 48%, color-mix(in srgb, var(--violet) 13%, var(--ground)) 0%, color-mix(in srgb, var(--violet) 4%, var(--ground)) 58%, var(--ground) 100%);
+}
+
+.ab-field-hero-canvas,
+.ab-field-hero-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ab-field-hero-canvas {
+  z-index: 1;
+  display: block;
+}
+
+.ab-field-hero-shade {
+  z-index: 2;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ground) 94%, transparent) 0%, color-mix(in srgb, var(--ground) 80%, transparent) 24%, color-mix(in srgb, var(--ground) 54%, transparent) 49%, transparent 82%);
+}
+
+.ab-field-hero-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 68px);
+  padding-block: 60px 112px;
+}
+
+.ab-field-hero-copy {
+  width: min(100%, 680px);
+}
+
+.ab-field-hero-title {
+  max-width: 11ch;
+}
+
+.ab-field-hero-visual-label,
+.ab-field-hero-scroll {
+  font-family: var(--font-mono-nano), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ab-field-hero-visual-label {
+  position: absolute;
+  top: 58px;
+  right: clamp(20px, 4vw, 48px);
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+  color: var(--violet);
+  text-align: right;
+}
+
+.ab-field-hero-control {
+  padding: 5px 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--ink-soft);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.ab-field-hero-control span {
+  margin-left: 7px;
+  color: var(--violet);
+}
+
+.ab-field-hero-control:hover,
+.ab-field-hero-control:focus-visible {
+  color: var(--violet);
+  border-color: var(--violet);
+}
+
+.ab-field-hero-control:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+}
+
+.ab-field-hero-scroll {
+  position: absolute;
+  z-index: 3;
+  right: clamp(20px, 4vw, 48px);
+  bottom: 28px;
+  display: inline-flex;
+  gap: 16px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.ab-field-hero-scroll span {
+  color: var(--violet);
+}
+
+@media (max-width: 760px) {
+  .ab-field-hero {
+    min-height: max(calc(100svh - 172px), 700px);
+    background: radial-gradient(ellipse 105% 55% at 52% 52%, color-mix(in srgb, var(--violet) 11%, var(--ground)), var(--ground) 96%);
+  }
+
+  .ab-field-hero-inner {
+    align-items: flex-start;
+    min-height: inherit;
+    padding-block: 34px 130px;
+  }
+
+  .ab-field-hero-title {
+    font-size: clamp(46px, 11vw, 72px);
+  }
+
+  .ab-field-hero-shade {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ground) 96%, transparent) 0%, color-mix(in srgb, var(--ground) 78%, transparent) 32%, color-mix(in srgb, var(--ground) 42%, transparent) 66%, transparent 92%);
+  }
+
+  .ab-field-hero-visual-label {
+    top: auto;
+    right: 20px;
+    bottom: 78px;
+    font-size: 9px;
+  }
+
+  .ab-field-hero-visual-label > span {
+    display: none;
+  }
+
+  .ab-field-hero-scroll {
+    right: 20px;
+    bottom: 22px;
+  }
+}

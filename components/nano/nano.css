@@ -898,6 +898,80 @@ html:has(.nano-world) {
   text-decoration: none;
 }
 
+/* Palette 1 keeps the AB field while the original colour choices remain usable. */
+.nano-world.nano-palette-violet {
+  --ground: #eee9f7;
+  --ground-deep: #e1d9ef;
+  --ink: #17131e;
+  --ink-soft: #5b526a;
+  --violet: #51349a;
+  --violet-deep: #302578;
+}
+
+.nano-world.nano-palette-signal {
+  --ground: #f8f8f6;
+  --ground-deep: #e8ecf0;
+  --ink: #090b0f;
+  --ink-soft: #596373;
+  --violet: #1f5fd6;
+  --violet-deep: #1647a5;
+}
+
+.nano-world.nano-palette-navy {
+  --ground: #0d3259;
+  --ground-deep: #123f6b;
+  --ink: #f5f8fa;
+  --ink-soft: #bbd0e1;
+  --violet: #7cc4e8;
+  --violet-deep: #a8dbf2;
+}
+
+html:has(.nano-palette-navy) {
+  background: #0d3259;
+}
+
+.nano-palette-navy .nano-btn:hover {
+  color: var(--ground);
+}
+
+.nano-version-menu {
+  position: relative;
+}
+
+.nano-version-menu > summary {
+  list-style: none;
+}
+
+.nano-version-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nano-version-options {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 50;
+  display: grid;
+  min-width: 220px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--ground);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.35);
+}
+
+.nano-version-options a {
+  padding: 10px 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.nano-version-options a:hover,
+.nano-version-options a[aria-current="page"] {
+  background: var(--ground-deep);
+  color: var(--violet);
+}
+
 @media (max-width: 520px) {
   .nano-header-actions .nano-btn-small {
     display: none;
