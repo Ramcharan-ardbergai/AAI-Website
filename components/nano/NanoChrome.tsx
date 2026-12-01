@@ -8,17 +8,25 @@ const links = [
   { label: "Industries", href: "#industries" },
 ];
 
-export function NanoHeader() {
+const versionLinks = [
+  { href: "/", label: "Palette 1 · Lab" },
+  { href: "/palette/violet", label: "Palette 1 · Violet" },
+  { href: "/palette/signal", label: "Palette 1 · Signal" },
+  { href: "/palette/navy", label: "Palette 1 · Navy" },
+  { href: "/palette2", label: "Palette 2 · Nanobots" },
+  { href: "/palette3", label: "Palette 3 · Orbit" },
+];
+
+export function NanoHeader({ pathname }: { pathname: string }) {
   return (
     <header className="nano-header">
       <div className="nano-wrap nano-header-row">
-        <a href="#about" className="nano-logo">
+        <a href="#about" className="nano-logo" aria-label="ardbergai home">
           {/* The PNG is used as a stencil so the mark takes the theme's Logo colour. */}
           <span className="nano-logo-mark" aria-hidden="true" />
           <span>
             ardberg<span className="nano-accent">ai</span>
           </span>
-          <span className="sr-only">ardbergai home</span>
         </a>
         <nav aria-label="Main" className="nano-nav">
           {links.map((l) => (
@@ -28,10 +36,25 @@ export function NanoHeader() {
           ))}
         </nav>
         <div className="nano-header-actions">
-          <Link href="/" className="nano-theme-trigger nano-back">
-            Palette1
-          </Link>
-          <ThemePicker />
+          <details className="nano-version-menu">
+            <summary className="nano-theme-trigger">
+              {pathname === "/palette2" ? "Palette 2" : "Palette 1"}
+              <span aria-hidden="true">▾</span>
+            </summary>
+            <nav aria-label="Design palettes" className="nano-version-options">
+              {versionLinks.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </details>
+          {pathname === "/palette2" && <ThemePicker />}
           <a href="#contact" className="nano-btn nano-btn-small">
             Contact us
           </a>
