@@ -1,0 +1,32 @@
+/* Shared motion for clickable cards on the Palette3 page. */
+.card-glow {
+  transition:
+    translate 300ms,
+    border-color 300ms,
+    box-shadow 300ms;
+}
+
+.card-glow:hover,
+.card-glow:focus-visible {
+  translate: 0 -6px;
+  border-color: var(--lavender);
+  box-shadow: 0 30px 70px -35px var(--lavender);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cards rise into view while scrolling, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .card-reveal {
+      animation: card-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}

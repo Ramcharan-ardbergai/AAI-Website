@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CarFrontIcon, FactoryIcon, FlaskConicalIcon, HeartPulseIcon, LandmarkIcon, RadioTowerIcon, ShoppingBagIcon, TruckIcon, WorkflowIcon, ZapIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CarFrontIcon, FactoryIcon, FlaskConicalIcon, HeartPulseIcon, LandmarkIcon, PlayIcon, RadioTowerIcon, ShoppingBagIcon, TruckIcon, WorkflowIcon, ZapIcon } from "lucide-react";
 import Link from "next/link";
-import { industries, industryAnchor } from "@/lib/version2-content";
+import { industries, industryAnchor, palette3IndustryDetails, spotlight } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
+import { industryScenes } from "@/components/version2/clips/industries";
+import { Spotlight } from "./Spotlight";
 import "./IndustryOrbit.css";
 
 export const industryIcons = [FlaskConicalIcon, FactoryIcon, LandmarkIcon, ZapIcon, HeartPulseIcon, ShoppingBagIcon, TruckIcon, RadioTowerIcon, CarFrontIcon];
@@ -42,13 +44,21 @@ export function IndustryOrbit() {
   const [held, setHeld] = useState(false);
   const [inView, setInView] = useState(false);
   const root = useRef<HTMLDivElement>(null);
-  const touring = motion && !picked && inView;
+  const [opened, setOpened] = useState<number | null>(null);
+  const touring = motion && !picked && inView && opened === null;
   const { title, body, signals } = industries.items[active];
+  const detail = palette3IndustryDetails[active];
   const ActiveIcon = industryIcons[active] ?? WorkflowIcon;
 
   const pick = (index: number) => {
     setActive((index + count) % count);
     setPicked(true);
+  };
+
+  /** Selects an industry and shows it up close. */
+  const show = (index: number) => {
+    pick(index);
+    setOpened(index);
   };
 
   const pointing = (index: number) => ({
@@ -125,7 +135,8 @@ export function IndustryOrbit() {
                 type="button"
                 aria-label={item.title}
                 aria-pressed={i === active}
-                onClick={() => pick(i)}
+                aria-haspopup="dialog"
+                onClick={() => show(i)}
                 {...pointing(i)}
                 className={cn(
                   "group absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[scale,background-color,border-color,color] duration-300 hover:z-10 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender sm:size-14",
@@ -157,6 +168,14 @@ export function IndustryOrbit() {
                 </li>
               ))}
             </ul>
+
+            <p className="mt-6 max-w-lg font-serif text-lg italic text-mist">{detail.tease}</p>
+            <button type="button" aria-haspopup="dialog" onClick={() => show(active)} className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-full bg-lavender py-1.5 pl-2 pr-6 text-sm font-semibold text-graphite transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender">
+              <span className="flex size-9 items-center justify-center rounded-full bg-graphite text-lavender">
+                <PlayIcon className="size-3.5 fill-current" aria-hidden="true" />
+              </span>
+              {spotlight.watch}
+            </button>
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-5">
@@ -176,13 +195,29 @@ export function IndustryOrbit() {
         </div>
       </div>
 
+      <Spotlight
+        label={industries.eyebrow}
+        index={opened}
+        onChange={(index) => (index === null ? setOpened(null) : show(index))}
+        items={industries.items.map((item, i) => ({
+          tab: item.title,
+          title: item.title,
+          lead: item.body,
+          points: palette3IndustryDetails[i].provide,
+          note: palette3IndustryDetails[i].outcome,
+          scene: industryScenes[i],
+          contact: { industry: item.title },
+        }))}
+      />
+
       <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-1">
         {industries.items.map((item, i) => (
           <li key={item.title}>
             <button
               type="button"
               aria-pressed={i === active}
-              onClick={() => pick(i)}
+              aria-haspopup="dialog"
+                onClick={() => show(i)}
               {...pointing(i)}
               className={cn("min-h-9 border-b-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender", i === active ? "border-lavender text-mist" : "border-transparent text-muted-foreground hover:text-mist")}
             >

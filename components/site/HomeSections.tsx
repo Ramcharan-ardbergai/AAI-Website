@@ -1,5 +1,5 @@
 import { About } from "@/components/version2/sections/About";
-import { HeroFlow } from "@/components/version2/sections/HeroFlow";
+import { HeroCore } from "@/components/version2/sections/HeroCore";
 import { Intro } from "@/components/version2/sections/Intro";
 import { Approach } from "@/components/version2/sections/Approach";
 import { ApproachSteps } from "@/components/version2/sections/ApproachSteps";
@@ -12,7 +12,7 @@ export function HomeSections({ orbit = false }: { orbit?: boolean }) {
   return (
     <>
       {/* `orbit` marks Palette3, which has its own hero and industries view. */}
-      {orbit ? <HeroFlow /> : <About />}
+      {orbit ? <HeroCore /> : <About />}
       <Intro />
       {orbit ? <ApproachSteps /> : <Approach />}
       {orbit ? <OfferShowcase /> : <Offer />}

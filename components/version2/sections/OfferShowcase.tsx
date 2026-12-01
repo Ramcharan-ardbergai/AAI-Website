@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { ArrowUpRightIcon, UserRoundIcon } from "lucide-react";
 import { Eyebrow, Section } from "@/components/version2/site/Section";
-import { offer } from "@/lib/version2-content";
+import { offer, palette3OfferDetails } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
+import { offerScenes } from "@/components/version2/clips/offer";
+import { Spotlight } from "./Spotlight";
 import "./OfferShowcase.css";
 
 /** "We build platforms": layers stack into a platform. */
@@ -98,6 +100,7 @@ function rest(event: React.PointerEvent<HTMLElement>) {
 /** Palette3 "What we offer": animated cards plus a quick "which fits you?" picker. */
 export function OfferShowcase() {
   const [chosen, setChosen] = useState<number | null>(null);
+  const [opened, setOpened] = useState<number | null>(null);
   const choice = chosen === null ? null : offer.items[chosen];
 
   return (
@@ -106,25 +109,45 @@ export function OfferShowcase() {
       <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-mist sm:text-5xl">{offer.title}</h2>
 
       <ul className="mt-12 grid gap-5 md:grid-cols-3">
-        {offer.items.map(({ title, body }, i) => (
+        {offer.items.map(({ title }, i) => (
           <li key={title} className="offer-reveal">
-            <article onPointerMove={follow} onPointerLeave={rest} className={cn("offer-card group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-elevated transition duration-300", chosen === i ? "border-lavender ring-2 ring-lavender" : "border-line hover:border-lavender/60", chosen !== null && chosen !== i && "opacity-50")}>
+            <article onPointerMove={follow} onPointerLeave={rest} className={cn("offer-card group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-elevated transition duration-300", opened === i ? "border-lavender shadow-[0_24px_70px_-35px_var(--lavender)]" : chosen === i ? "border-lavender ring-2 ring-lavender" : "border-line hover:border-lavender/60", chosen !== null && chosen !== i && "opacity-50")}>
               <div className="offer-scene relative h-48 overflow-hidden border-b border-line bg-graphite/60" aria-hidden="true">
                 {extras[i]?.scene}
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <span className="font-mono text-xs font-bold text-gold">0{i + 1}</span>
                 <h3 className="mt-4 text-xl font-bold text-mist">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
-                <a href="#contact" data-contact-help={title.replace(/\.$/, "")} className="mt-auto inline-flex w-fit items-center gap-2 pt-6 text-sm font-semibold text-lavender focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender">
-                  Talk about this <ArrowUpRightIcon className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
-                </a>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{palette3OfferDetails[i].tease}</p>
+                <div className="mt-auto flex flex-col gap-3 pt-6">
+                  <button type="button" aria-haspopup="dialog" onClick={() => setOpened(i)} className="inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-line px-3 text-sm font-semibold text-mist transition-[scale,border-color,color] duration-150 hover:border-lavender hover:text-lavender active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender">
+                    {palette3OfferDetails[i].clickLabel}
+                  </button>
+                  <a href="#contact" data-contact-help={title.replace(/\.$/, "")} className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-lavender focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender">
+                    Talk about this <ArrowUpRightIcon className="size-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
               <span className="offer-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
             </article>
           </li>
         ))}
       </ul>
+
+      <Spotlight
+        label={offer.eyebrow}
+        index={opened}
+        onChange={setOpened}
+        items={offer.items.map(({ title, body }, i) => ({
+          tab: palette3OfferDetails[i].tab,
+          title,
+          lead: body,
+          points: palette3OfferDetails[i].provide,
+          note: palette3OfferDetails[i].bestFor,
+          scene: offerScenes[i],
+          contact: { help: title.replace(/\.$/, "") },
+        }))}
+      />
 
       <div className="mt-8 rounded-3xl border border-line bg-graphite/60 p-6 sm:p-8">
         <p className="font-heading text-xl font-bold text-mist sm:text-2xl">Which fits you?</p>

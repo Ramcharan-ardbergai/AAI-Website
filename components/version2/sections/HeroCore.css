@@ -1,0 +1,84 @@
+/* Motion for the Palette3 hero. */
+
+/* A grid floor running off to the horizon. */
+.hero-core-floor {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--lavender) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--lavender) 22%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(420px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, black, transparent 85%);
+}
+
+.hero-core-shine {
+  background: linear-gradient(100deg, var(--lavender) 30%, var(--gold) 50%, var(--lavender) 70%);
+  background-size: 250% 100%;
+  background-clip: text;
+  color: transparent;
+  /* Keeps the descenders inside the clipped gradient. */
+  padding-bottom: 0.08em;
+  box-decoration-break: clone;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-core-rise {
+    animation: hero-core-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .hero-core-shine {
+    animation: hero-core-shine 6s linear infinite;
+  }
+
+  .hero-core-floor {
+    animation: hero-core-floor 3s linear infinite;
+  }
+
+  .hero-core-aurora {
+    animation: hero-core-drift 14s ease-in-out infinite alternate;
+  }
+
+  .hero-core-aurora-late {
+    animation-delay: -7s;
+  }
+
+  .hero-core-timer {
+    animation: hero-core-timer 6s linear both;
+  }
+}
+
+@keyframes hero-core-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+    filter: blur(10px);
+  }
+}
+
+@keyframes hero-core-shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@keyframes hero-core-floor {
+  to {
+    background-position: 0 64px;
+  }
+}
+
+@keyframes hero-core-drift {
+  to {
+    translate: 8rem 4rem;
+    scale: 1.2;
+  }
+}
+
+@keyframes hero-core-timer {
+  from {
+    transform: scaleX(0);
+  }
+}
