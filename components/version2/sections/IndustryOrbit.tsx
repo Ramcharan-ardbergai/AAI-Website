@@ -116,6 +116,12 @@ export function IndustryOrbit() {
               <line key={i} x1="50" y1="50" x2={x} y2={y} className="stroke-line" strokeWidth=".25" />
             ))}
             <line x1={nodes[active].x} y1={nodes[active].y} x2="50" y2="50" className="industry-orbit-flow stroke-lavender" strokeWidth=".8" strokeLinecap="round" strokeDasharray="1.5 2.5" />
+            {motion && inView && nodes.map(({ x, y }, i) => (
+              <circle key={i} r={i === active ? 1.3 : 0.6} className={i === active ? "fill-gold" : "fill-lavender"}>
+                <animateMotion dur={i === active ? "1.1s" : "2.8s"} begin={`${i * -0.37}s`} repeatCount="indefinite" path={`M${x} ${y} L50 50`} />
+              </circle>
+            ))}
+            {motion && [0, 1].map((ring) => <circle key={ring} cx="50" cy="50" r="17" className="industry-orbit-pulse stroke-lavender" strokeWidth=".4" style={{ animationDelay: `${ring * -1.4}s` }} />)}
             <circle cx="50" cy="50" r="17" className="fill-panel stroke-line" strokeWidth=".35" />
             {/* Travels along the orbit to the next industry, then selects it. */}
             {touring && (

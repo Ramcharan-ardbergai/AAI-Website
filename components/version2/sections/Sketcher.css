@@ -1,0 +1,36 @@
+/* Motion for the Palette3 project sketcher. */
+.sketch-drop {
+  background: repeating-linear-gradient(to bottom, var(--lavender) 0 6px, transparent 6px 12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-wire {
+    animation: sketch-wire 0.7s linear infinite;
+  }
+
+  .sketch-drop {
+    animation: sketch-drop 0.7s linear infinite;
+  }
+
+  .sketch-spin {
+    animation: sketch-spin 14s linear infinite;
+  }
+}
+
+@keyframes sketch-wire {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@keyframes sketch-drop {
+  to {
+    background-position: 0 12px;
+  }
+}
+
+@keyframes sketch-spin {
+  to {
+    rotate: 360deg;
+  }
+}

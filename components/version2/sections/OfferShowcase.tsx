@@ -6,7 +6,9 @@ import { Eyebrow, Section } from "@/components/version2/site/Section";
 import { offer, palette3OfferDetails } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
 import { offerScenes } from "@/components/version2/clips/offer";
+import { follow, rest } from "./motion";
 import { Spotlight } from "./Spotlight";
+import "./Cards.css";
 import "./OfferShowcase.css";
 
 /** "We build platforms": layers stack into a platform. */
@@ -79,24 +81,6 @@ const extras = [
   { scene: <TeamScene />, need: "Our team needs more engineers" },
 ];
 
-/** The card leans toward the pointer and a soft light follows it. */
-function follow(event: React.PointerEvent<HTMLElement>) {
-  if (event.pointerType !== "mouse") return;
-  const box = event.currentTarget.getBoundingClientRect();
-  const x = (event.clientX - box.left) / box.width;
-  const y = (event.clientY - box.top) / box.height;
-  const { style } = event.currentTarget;
-  style.setProperty("--x", `${x * 100}%`);
-  style.setProperty("--y", `${y * 100}%`);
-  style.setProperty("--tilt-x", `${(0.5 - y) * 6}deg`);
-  style.setProperty("--tilt-y", `${(x - 0.5) * 6}deg`);
-}
-
-function rest(event: React.PointerEvent<HTMLElement>) {
-  event.currentTarget.style.removeProperty("--tilt-x");
-  event.currentTarget.style.removeProperty("--tilt-y");
-}
-
 /** Palette3 "What we offer": animated cards plus a quick "which fits you?" picker. */
 export function OfferShowcase() {
   const [chosen, setChosen] = useState<number | null>(null);
@@ -111,7 +95,7 @@ export function OfferShowcase() {
       <ul className="mt-12 grid gap-5 md:grid-cols-3">
         {offer.items.map(({ title }, i) => (
           <li key={title} className="offer-reveal">
-            <article onPointerMove={follow} onPointerLeave={rest} className={cn("offer-card group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-elevated transition duration-300", opened === i ? "border-lavender shadow-[0_24px_70px_-35px_var(--lavender)]" : chosen === i ? "border-lavender ring-2 ring-lavender" : "border-line hover:border-lavender/60", chosen !== null && chosen !== i && "opacity-50")}>
+            <article onPointerMove={follow} onPointerLeave={rest} className={cn("offer-card beam group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-elevated transition duration-300", opened === i ? "border-lavender shadow-[0_24px_70px_-35px_var(--lavender)]" : chosen === i ? "border-lavender ring-2 ring-lavender" : "border-line hover:border-lavender/60", chosen !== null && chosen !== i && "opacity-50")}>
               <div className="offer-scene relative h-48 overflow-hidden border-b border-line bg-graphite/60" aria-hidden="true">
                 {extras[i]?.scene}
               </div>

@@ -78,6 +78,11 @@ export function ContactDialog({ palette }: { palette: PaletteSlug }) {
       if (industry) setValues((current) => ({ ...current, industry }));
       const help = link.dataset.contactHelp;
       if (help) setValues((current) => ({ ...current, help }));
+      // A suggested challenge never replaces what the visitor has written, unless
+      // the link carries words they have just typed themselves.
+      const challenge = link.dataset.contactChallenge;
+      const replace = link.dataset.contactReplace !== undefined;
+      if (challenge) setValues((current) => (current.challenge.trim() && !replace ? current : { ...current, challenge }));
       setStep(0);
       setDrafted(false);
       setCopied(false);

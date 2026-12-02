@@ -103,17 +103,17 @@ export const approach = {
   steps: [
     {
       title: "Understand the challenge",
-      body: "We agree on the goal and map where your data lives and what blocks it.",
+      body: "We agree what success looks like, then map where your data lives and what stands in the way.",
       output: "A clear problem statement and a map of your systems.",
     },
     {
       title: "Match the right solution",
-      body: "We pick the use case worth solving first, then the models, data and software it needs.",
+      body: "We choose the use case worth solving first, then fit the models, data and software to it.",
       output: "A focused plan with a defined first release.",
     },
     {
       title: "Connect it into one intelligence",
-      body: "We build it, connect it to your existing tools and put it in your team's hands.",
+      body: "We build it, connect it to the tools you already use and put it in your team's hands.",
       output: "A working system your team uses to make decisions.",
     },
   ],
@@ -143,7 +143,7 @@ export const palette3ApproachDetails = [
   {
     tab: "Connect",
     clickLabel: "See it working",
-    tease: "Put a working system in your team's hands.",
+    tease: "Everything meets in one system your team can use.",
     provide: [
       "AI-enabled software connected to your existing tools.",
       "User workflows, admin controls and deployment support.",
@@ -154,12 +154,12 @@ export const palette3ApproachDetails = [
 
 export const offer = {
   eyebrow: "What we offer",
-  title: "Three ways to work with us.",
+  title: "Three ways to build with us.",
   // TODO: placeholder copy
   items: [
-    { title: "We build platforms.", body: "Purpose-built AI and software platforms, designed around your business." },
-    { title: "We partner with your teams, start to finish.", body: "From the first conversation to a system in production." },
-    { title: "We embed engineers.", body: "Engineers who join your team and carry the load on your projects." },
+    { title: "We build platforms.", body: "AI and software platforms shaped around the way your business actually works." },
+    { title: "We partner with your teams, start to finish.", body: "One team beside yours, from the first conversation to a system in production." },
+    { title: "We embed engineers.", body: "Our engineers join your team and take real ownership of the work." },
   ],
 };
 
@@ -208,15 +208,15 @@ export const industries = {
   description: "Each industry has its own data, rules and pressures. Pick yours to see where connected intelligence can help.",
   // TODO: validate industry-specific examples against real client work
   items: [
-    { title: "Pharmaceuticals", body: "Connect fragmented research data and workflows so teams can move from evidence to better decisions.", signals: ["Research data", "Documents", "Workflows"] },
-    { title: "Advanced Manufacturing", body: "Bring production and quality data together to spot issues earlier and improve processes.", signals: ["Production", "Quality", "Assets"] },
-    { title: "Financial Services", body: "Connect risk and transaction signals to support faster, more consistent reviews.", signals: ["Transactions", "Risk", "Compliance"] },
-    { title: "Energy & Utilities", body: "Use operational data to forecast demand and plan maintenance with greater confidence.", signals: ["Demand", "Grid", "Maintenance"] },
-    { title: "Healthcare", body: "Bring clinical and operational information into clearer, more useful workflows.", signals: ["Clinical data", "Operations", "Care"] },
-    { title: "Retail & Consumer Goods", body: "Turn demand and customer signals into better inventory and experience decisions.", signals: ["Inventory", "Customers", "Demand"] },
-    { title: "Logistics & Supply Chain", body: "Connect routing, demand, and operations data to keep goods moving.", signals: ["Routing", "Demand", "Operations"] },
-    { title: "Telecommunications", body: "Use network signals to identify issues and improve service reliability.", signals: ["Networks", "Operations", "Experience"] },
-    { title: "Automotive & Mobility", body: "Link vehicle and manufacturing data to inform decisions across the product lifecycle.", signals: ["Vehicle data", "Manufacturing", "Mobility"] },
+    { title: "Pharmaceuticals", body: "Bring scattered research data and documents together, so teams move from evidence to decisions.", signals: ["Research data", "Documents", "Workflows"] },
+    { title: "Advanced Manufacturing", body: "Join production, quality and asset data to catch issues early and improve the process.", signals: ["Production", "Quality", "Assets"] },
+    { title: "Financial Services", body: "Put transaction and risk signals in context, so reviews are faster and more consistent.", signals: ["Transactions", "Risk", "Compliance"] },
+    { title: "Energy & Utilities", body: "Turn operational data into demand forecasts and maintenance plans you can act on.", signals: ["Demand", "Grid", "Maintenance"] },
+    { title: "Healthcare", body: "Give care and operations teams the right information inside the work they already do.", signals: ["Clinical data", "Operations", "Care"] },
+    { title: "Retail & Consumer Goods", body: "Read demand and customer signals together to make better stock and experience decisions.", signals: ["Inventory", "Customers", "Demand"] },
+    { title: "Logistics & Supply Chain", body: "Connect routing, demand and operations data to spot delays and keep goods moving.", signals: ["Routing", "Demand", "Operations"] },
+    { title: "Telecommunications", body: "Turn network signals into earlier fault detection and more reliable service.", signals: ["Networks", "Operations", "Experience"] },
+    { title: "Automotive & Mobility", body: "Link vehicle, factory and usage data to guide decisions across the product lifecycle.", signals: ["Vehicle data", "Manufacturing", "Mobility"] },
   ],
   beyond: "A different industry? Tell us the challenge you're working through.",
 };
@@ -269,6 +269,86 @@ export const palette3IndustryDetails = [
   },
 ] as const;
 
+/** Copy for the Palette3 project sketcher. */
+export const sketcher = {
+  eyebrow: "Project sketcher",
+  title: "Sketch your first project.",
+  lead: "Pick your industry and what slows you down. See how a first release could take shape.",
+  industryLabel: "Your industry",
+  painLabel: "What gets in the way",
+  sourcesLabel: "Your sources",
+  engineLabel: "What we build",
+  resultLabel: "Your team gets",
+  planLabel: "A first release could",
+  ideasLabel: "Other ideas for",
+  note: "An illustration to start a conversation, not a proposal or a quote.",
+  cta: "Send us this sketch",
+  // TODO: confirm each of these describes work you take on
+  pains: [
+    {
+      label: "Answers are buried in documents",
+      name: "A knowledge assistant",
+      engine: "Search and understand",
+      result: "Answers with sources",
+      steps: ["Connect the documents people search by hand today.", "Answer questions and link each answer to its source.", "Let your experts check and correct the results."],
+    },
+    {
+      label: "We spot problems too late",
+      name: "An early warning view",
+      engine: "Watch and predict",
+      result: "Earlier warnings",
+      steps: ["Bring the signals you already collect into one place.", "Flag unusual patterns with the context behind them.", "Tune the alerts with the people who act on them."],
+    },
+    {
+      label: "Manual work keeps piling up",
+      name: "A connected workflow",
+      engine: "Read, check and route",
+      result: "Less repetitive work",
+      steps: ["Map one repeated task from start to finish.", "Automate the reading, checking and handing over.", "Keep a person in charge of the decisions that matter."],
+    },
+  ],
+} as const;
+
+// TODO: confirm every answer before publishing
+export const faq = {
+  eyebrow: "Good to ask",
+  title: "Questions before we start.",
+  lead: "Short, straight answers. If yours is missing, ask us directly.",
+  cta: "Ask your question",
+  items: [
+    { question: "We're not sure where AI fits. Where do we start?", answer: "Start with a problem that keeps coming back. In the first step we agree the goal, look at your data and decide whether AI is the right tool for it." },
+    { question: "Does our data need to be clean first?", answer: "No. Finding where your data lives, and what is missing or hard to reach, is part of understanding the challenge." },
+    { question: "Will it work with the tools we already use?", answer: "That is the aim. We map your systems early, design the connections around them and tell you where something cannot be connected." },
+    { question: "How do you keep answers trustworthy?", answer: "We link answers back to their sources, test against real examples before release and keep human review where decisions matter." },
+    { question: "How can we work together?", answer: "We can build a platform for you, partner with your team from start to finish, or embed engineers in your team." },
+    { question: "What does our team receive at the end?", answer: "A working system, with documentation and a handover your team can use." },
+  ],
+} as const;
+
+/** Extra words for the Palette3 closing section. */
+export const finale = {
+  eyebrow: "Your move",
+  promises: ["Start with one problem", "Talk it through in plain language", "Leave with a next step"],
+  chat: "Chat with us instead",
+  inputLabel: "The problem you want to solve",
+  placeholder: "Type the problem that keeps coming back",
+  send: "Send us this",
+  suggestionsLabel: "Try:",
+  /** Short enough to read well when written in light. */
+  suggestions: ["Reports take days", "Data is everywhere", "We react too late"],
+};
+
+/** Labels for the dots that show where you are on the Palette3 page. */
+export const pageRail = [
+  { id: "about", label: "Start" },
+  { id: "intro", label: "About" },
+  { id: "approach", label: "Approach" },
+  { id: "offer", label: "Offer" },
+  { id: "industries", label: "Industries" },
+  { id: "questions", label: "Questions" },
+  { id: "contact", label: "Contact" },
+];
+
 export const contact = {
   // TODO: placeholder copy
   title: "Let's build together.",
@@ -318,7 +398,7 @@ export const contactChat = {
 
 export const footer = {
   // TODO: placeholder copy
-  tagline: "AI & software engineering",
+  tagline: "AI & software engineering, from possibility to reality.",
 };
 
 export function industryAnchor(title: string) {

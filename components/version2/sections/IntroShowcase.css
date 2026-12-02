@@ -1,0 +1,14 @@
+/* Without motion the line stays full and nothing advances. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro-progress {
+    animation-name: intro-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+}
+
+@keyframes intro-progress {
+  from {
+    transform: scaleX(0);
+  }
+}

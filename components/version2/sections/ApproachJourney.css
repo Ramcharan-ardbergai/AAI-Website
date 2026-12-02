@@ -1,0 +1,68 @@
+/* The Palette3 "cluster to clarity" board. */
+.journey-board {
+  background-image: radial-gradient(color-mix(in srgb, var(--mist) 12%, transparent) 0.8px, transparent 0.8px);
+  background-size: 20px 20px;
+}
+
+/* Centred on its spot, and glides to the next one when the step changes. */
+.journey-node {
+  position: absolute;
+  translate: -50% -50%;
+  transition:
+    left 900ms cubic-bezier(0.6, 0, 0.2, 1),
+    top 900ms cubic-bezier(0.6, 0, 0.2, 1),
+    rotate 900ms,
+    scale 600ms cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 400ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-board[data-stage="0"] .journey-drift {
+    animation: journey-drift 4.5s ease-in-out infinite;
+  }
+
+  .journey-tangle {
+    animation: journey-flow 3s linear infinite reverse;
+  }
+
+  .journey-flow {
+    animation: journey-flow 0.8s linear infinite;
+  }
+
+  .journey-ring {
+    animation: journey-ring 2.4s ease-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-ring {
+    opacity: 0;
+  }
+}
+
+@keyframes journey-drift {
+  33% {
+    translate: 9px -11px;
+    rotate: 3deg;
+  }
+  66% {
+    translate: -10px 7px;
+    rotate: -3deg;
+  }
+}
+
+@keyframes journey-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes journey-ring {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    scale: 1.35 1.9;
+  }
+}

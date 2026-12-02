@@ -34,7 +34,7 @@ const nanoMono = Geist_Mono({ variable: "--font-mono-nano", subsets: ["latin"] }
 export const metadata: Metadata = {
   title: "ardbergai - Where intelligence becomes impact",
   // TODO: placeholder description
-  description: "Custom AI and software engineering for every industry. Based in Hyderabad, India.",
+  description: "ardbergai designs and builds AI systems and software that connect your data, tools and teams. Based in Hyderabad, India.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

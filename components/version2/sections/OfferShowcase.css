@@ -8,13 +8,35 @@
   transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
 }
 
+/* The circling light shows on the card in focus. */
+.offer-card::after {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.offer-card:hover::after,
+.offer-card:focus-within::after {
+  opacity: 1;
+}
+
 .offer-spotlight {
   background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--lavender) 18%, transparent), transparent 70%);
   opacity: 0;
   transition: opacity 300ms;
 }
 
-.offer-card:hover .offer-spotlight {
+.offer-card:hover /* The circling light shows on the card in focus. */
+.offer-card::after {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+.offer-card:hover::after,
+.offer-card:focus-within::after {
+  opacity: 1;
+}
+
+.offer-spotlight {
   opacity: 1;
 }
 

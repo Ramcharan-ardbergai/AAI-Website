@@ -1,0 +1,82 @@
+/* Motion for the Palette3 industry artworks, only for people who welcome it. */
+@media (prefers-reduced-motion: no-preference) {
+  .art-blink {
+    animation: art-blink 3s ease-in-out infinite;
+  }
+
+  .art-breathe {
+    animation: art-breathe 3.5s ease-in-out infinite;
+  }
+
+  .art-run {
+    stroke-dasharray: 28 72;
+    animation: art-run 3.6s linear infinite;
+  }
+
+  .art-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: art-spin 12s linear infinite;
+  }
+
+  .art-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: art-ripple 3s ease-out infinite;
+  }
+
+  .art-drive {
+    animation: art-drive 1s linear infinite;
+  }
+
+  /* The pointed-at artwork speeds up. */
+  .industry-tile:hover .art-run,
+  .industry-tile:hover .art-ripple,
+  .industry-tile:hover .art-blink {
+    animation-duration: 1.6s;
+  }
+}
+
+@keyframes art-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes art-breathe {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes art-run {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes art-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes art-ripple {
+  from {
+    scale: 0.1;
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes art-drive {
+  to {
+    stroke-dashoffset: -22;
+  }
+}

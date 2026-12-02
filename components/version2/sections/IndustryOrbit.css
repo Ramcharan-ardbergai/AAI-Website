@@ -18,6 +18,22 @@
   animation-play-state: paused;
 }
 
+/* Rings breathing out from the core. */
+.industry-orbit-pulse {
+  transform-origin: 50% 50%;
+  animation: industry-orbit-pulse 2.8s ease-out infinite;
+}
+
+@keyframes industry-orbit-pulse {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
 @keyframes industry-orbit-spin {
   to {
     transform: rotate(360deg);
