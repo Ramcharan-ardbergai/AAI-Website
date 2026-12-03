@@ -1,7 +1,6 @@
 /**
  * Canvas animation for the Palette3 closing call. A few thousand points of light
- * gather to spell words inside `stage`: first the headline, then whatever the
- * visitor types. The pointer brushes them aside, a click scatters them, and the
+ * gather to spell the headline inside `stage` and hold it there, while the
  * spare points drift behind as a loose network.
  */
 type Mote = {
@@ -42,7 +41,7 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
   const context = canvas.getContext("2d");
   const sheet = document.createElement("canvas");
   const pen = sheet.getContext("2d", { willReadFrequently: true });
-  if (!context || !pen) return { stop: () => {}, power: () => {}, say: () => {} };
+  if (!context || !pen) return { stop: () => {} };
 
   const style = getComputedStyle(stage);
   const color = (name: string) => style.getPropertyValue(name).trim();
@@ -58,7 +57,6 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
 
   let width = 0;
   let height = 0;
-  let words = headline;
   const motes: Mote[] = [];
   /** Size of one point in a word. */
   let grain = 2;
@@ -67,9 +65,6 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
   let time = 0;
   let visible = false;
   let arrived = false;
-  let powered = 0;
-  let wanted = 0;
-  const pointer = { x: -9999, y: -9999 };
 
   /** Draws the words off screen and returns the places the points should fill. */
   const trace = () => {
@@ -82,9 +77,9 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
     sheet.height = h;
 
     // The line count that allows the largest letters wins.
-    const parts = words.trim().split(/\s+/);
+    const parts = headline.trim().split(/\s+/);
     pen.font = `800 100px ${family}`;
-    let best = { size: 0, lines: [words] };
+    let best = { size: 0, lines: [headline] };
     for (let count = 1; count <= Math.min(4, parts.length); count++) {
       const lines = wrap(parts, count);
       const widest = Math.max(...lines.map((line) => pen.measureText(line).width));
@@ -128,7 +123,7 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
     const span = Math.max(1, Math.max(...places.map(({ x }) => x)) - left);
     // The first `spare` points always drift free, so the network stays spread out.
     // The rest take places in a shuffled order and cross paths between words.
-    const order = places.map((_, i) => i).sort((a, b) => random(a + words.length) - random(b + words.length));
+    const order = places.map((_, i) => i).sort((a, b) => random(a + headline.length) - random(b + headline.length));
     motes.forEach((mote, i) => {
       const place = i < spare ? null : places[order[i - spare]];
       mote.home = place;
@@ -141,7 +136,6 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
   };
 
   const draw = (step: number) => {
-    powered += (wanted - powered) * 0.06 * step;
     context.clearRect(0, 0, width, height);
     const drag = 0.84 ** step;
     const free: Mote[] = [];
@@ -149,7 +143,7 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
     for (let i = 0; i < motes.length; i++) {
       const mote = motes[i];
       if (mote.home) {
-        const shimmer = 0.5 + powered * 2.6;
+        const shimmer = 0.5;
         const tx = mote.home.x + Math.sin(time * 2.2 + i) * shimmer;
         const ty = mote.home.y + Math.cos(time * 1.8 + i * 1.3) * shimmer;
         // Each point has its own pull, so the word settles in a wave.
@@ -162,15 +156,6 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
         mote.vx += (Math.sin(time * 0.3 + i) * 0.012 - mote.vx * 0.02) * step;
         mote.vy += (Math.cos(time * 0.24 + i * 1.7) * 0.012 - mote.vy * 0.02) * step;
         free.push(mote);
-      }
-      const dx = mote.x - pointer.x;
-      const dy = mote.y - pointer.y;
-      const near = dx * dx + dy * dy;
-      if (near < 8100 && near > 0.1) {
-        const distance = Math.sqrt(near);
-        const push = (1 - distance / 90) ** 2 * 5 * step;
-        mote.vx += (dx / distance) * push;
-        mote.vy += (dy / distance) * push;
       }
       mote.x += mote.vx * step;
       mote.y += mote.vy * step;
@@ -187,7 +172,7 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
       for (let b = a + 1; b < free.length; b++) {
         const apart = Math.hypot(free[a].x - free[b].x, free[a].y - free[b].y);
         if (apart > 110) continue;
-        context.globalAlpha = (1 - apart / 110) * (0.28 + powered * 0.4);
+        context.globalAlpha = (1 - apart / 110) * 0.28;
         context.beginPath();
         context.moveTo(free[a].x, free[a].y);
         context.lineTo(free[b].x, free[b].y);
@@ -259,52 +244,11 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
   }, { threshold: 0.2 });
   sight.observe(stage);
 
-  const locate = (event: PointerEvent) => {
-    const box = canvas.getBoundingClientRect();
-    return { x: event.clientX - box.left, y: event.clientY - box.top };
-  };
-  const move = (event: PointerEvent) => {
-    Object.assign(pointer, locate(event));
-  };
-  const leave = () => {
-    pointer.x = pointer.y = -9999;
-  };
-  /** A click on open space scatters the points, which then regroup. */
-  const press = (event: PointerEvent) => {
-    if ((event.target as Element).closest("a, button, input, form")) return;
-    const at = locate(event);
-    for (const mote of motes) {
-      const distance = Math.hypot(mote.x - at.x, mote.y - at.y) || 1;
-      if (distance > 260) continue;
-      const push = (1 - distance / 260) * 28;
-      mote.vx += ((mote.x - at.x) / distance) * push;
-      mote.vy += ((mote.y - at.y) / distance) * push;
-    }
-  };
-  const host = canvas.parentElement;
-  host?.addEventListener("pointermove", move, { passive: true });
-  host?.addEventListener("pointerleave", leave);
-  host?.addEventListener("pointerdown", press);
-
   return {
-    /** Spells new words, or the headline again when empty. */
-    say: (next: string) => {
-      const line = next.trim() || headline;
-      if (line === words) return;
-      words = line;
-      gather();
-    },
-    /** Makes the word buzz with energy. */
-    power: (on: boolean) => {
-      wanted = on ? 1 : 0;
-    },
     stop: () => {
       cancelAnimationFrame(frame);
       sizes.disconnect();
       sight.disconnect();
-      host?.removeEventListener("pointermove", move);
-      host?.removeEventListener("pointerleave", leave);
-      host?.removeEventListener("pointerdown", press);
     },
   };
 }

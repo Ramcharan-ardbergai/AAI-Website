@@ -5,7 +5,7 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CarFrontIcon, FactoryI
 import Link from "next/link";
 import { industries, industryAnchor, palette3IndustryDetails, spotlight } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
-import { industryScenes } from "@/components/version2/clips/industries";
+import { industryScreens } from "@/components/version2/clips/screens/industries";
 import { Spotlight } from "./Spotlight";
 import "./IndustryOrbit.css";
 
@@ -211,7 +211,7 @@ export function IndustryOrbit() {
           lead: item.body,
           points: palette3IndustryDetails[i].provide,
           note: palette3IndustryDetails[i].outcome,
-          scene: industryScenes[i],
+          scene: industryScreens[i],
           contact: { industry: item.title },
         }))}
       />
