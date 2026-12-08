@@ -1,0 +1,88 @@
+/* Palette1 only: native vertical scroll drives a clipped horizontal stage. */
+.hero-story { position: relative; scroll-margin-top: var(--hero-top, 4rem); }
+.hero-story-viewport { position: relative; isolation: isolate; overflow: clip; }
+.hero-story[data-motion="true"] { height: 550svh; }
+.hero-story[data-motion="true"] .hero-story-viewport {
+  position: sticky;
+  top: var(--hero-top, 4rem);
+  height: calc(100svh - var(--hero-top, 4rem));
+  min-height: 0;
+}
+.hero-story-scene { min-height: calc(100svh - var(--hero-top, 4rem)); position: relative; }
+.hero-story[data-motion="true"] .hero-story-scene {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  will-change: transform, opacity;
+}
+.hero-story[data-motion="true"] .hero-story-scene:not(:first-of-type) { opacity: 0; }
+.hero-story-content { display: flex; align-items: center; height: 100%; min-height: inherit; }
+.hero-story-copy { width: 52%; padding-block: 2rem; }
+.hero-story-label { font-size: clamp(.7rem, 1vw, .85rem); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 1.75rem; }
+.hero-story-chapter h2 {
+  font-size: clamp(3.5rem, min(7.5vw, 12vh), 8rem);
+  line-height: .98;
+  min-height: 1.96em;
+  letter-spacing: -.045em;
+  font-weight: 700;
+  max-width: 10ch;
+  text-wrap: balance;
+}
+.hero-story-description { margin-top: 2rem; font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.6; min-height: 3.2em; max-width: 34ch; }
+.nano-company #about .hero-story-canvas {
+  position: absolute;
+  top: 0;
+  left: 55%;
+  width: 45%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-story[data-motion="false"] .hero-story-canvas { max-height: calc(100svh - var(--hero-top, 4rem)); }
+@media (max-width: 1023px) {
+  .hero-story-copy { width: 100%; padding-block: 1rem; }
+  .hero-story-content { height: 65%; min-height: 0; }
+  .hero-story-scene { padding-bottom: 35svh; }
+  .hero-story[data-motion="true"] .hero-story-scene { padding-bottom: 0; }
+  .hero-story-chapter .hero-story-copy { text-align: center; }
+  .hero-story-chapter h2 { font-size: clamp(3rem, min(10vw, 10svh), 6rem); margin-inline: auto; max-width: 12ch; }
+  .hero-story-description { margin: 1.5rem auto 0; }
+  .hero-story-label { margin-bottom: 1.25rem; }
+  .nano-company #about .hero-story-canvas { top: 65%; left: 0; width: 100%; height: 35%; }
+  .hero-story-intro h1 { font-size: clamp(2rem, min(6vw, 6svh), 3.5rem); margin-top: 0; }
+  .hero-story[data-motion="false"] .hero-story-content { padding-block: 2rem; }
+  .hero-story[data-motion="false"] .hero-story-scene { min-height: auto; padding-bottom: 0; }
+  .hero-story[data-motion="false"] .hero-story-intro { padding-bottom: 18rem; }
+  .nano-company #about[data-motion="false"] .hero-story-canvas { top: 25rem; height: 18rem; }
+}
+@media (max-height: 600px) and (min-width: 640px) {
+  .hero-story-content { height: 100%; }
+  .hero-story-copy { width: 55%; padding-block: .75rem; }
+  .hero-story-intro h1 { font-size: clamp(1.5rem, 5vh, 2.5rem); }
+  .hero-story-intro p { font-size: .85rem; margin-top: .5rem; }
+  .hero-story-intro .hero-core-rise:last-child { margin-top: .75rem; }
+  .hero-story-intro a { min-height: 2.5rem; padding: .4rem .8rem; font-size: .8rem; }
+  .hero-story-chapter h2 { font-size: clamp(2rem, 9vh, 3.5rem); }
+  .hero-story-label { margin-bottom: .75rem; }
+  .hero-story-description { margin-top: 1rem; font-size: .9rem; }
+  .nano-company #about .hero-story-canvas { top: 0; left: 58%; width: 42%; height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-story[data-motion] { height: auto; }
+  .hero-story[data-motion] .hero-story-viewport { position: relative; top: auto; height: auto; }
+  .hero-story[data-motion] .hero-story-scene { position: relative; transform: none !important; opacity: 1 !important; will-change: auto; }
+}
+/* Compact phones keep the introduction and both actions above the visual. */
+@media (max-width: 639px) and (max-height: 700px) {
+  .hero-story-content { height: 78%; }
+  .hero-story-intro h1 { font-size: 1.6rem; }
+  .hero-story-intro p { font-size: .875rem; line-height: 1.5; margin-top: .75rem; }
+  .hero-story-intro .hero-core-rise:last-child { margin-top: 1rem; gap: .5rem; }
+  .hero-story-intro a { min-height: 2.5rem; font-size: .875rem; padding: .5rem 1rem; }
+  .nano-company #about .hero-story-canvas { top: 78%; height: 22%; }
+}
+@media (max-width: 1023px) {
+  .hero-story[data-motion="false"] .hero-story-viewport { display: flex; flex-direction: column; }
+  .hero-story[data-motion="false"] .hero-story-intro { order: 0; padding-bottom: 0; }
+  .nano-company #about[data-motion="false"] .hero-story-canvas { position: relative; top: auto; left: auto; order: 1; width: 100%; height: 18rem; }
+  .hero-story[data-motion="false"] .hero-story-chapter { order: 2; }
+}

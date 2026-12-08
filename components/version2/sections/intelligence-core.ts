@@ -110,7 +110,8 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     pitch += (targetPitch - pitch) * follow;
 
     const equatorial = nanobots && stage === 1;
-    const spin = equatorial ? 0 : time * 0.16 + yaw;
+    const equatorRotation = still ? 0 : time * 0.32;
+    const spin = equatorial ? equatorRotation : time * 0.16 + yaw;
     const tilt = equatorial ? 0 : -0.32 + pitch;
     const project = ([x, y, z]: Point) => {
       const x1 = x * Math.cos(spin) - z * Math.sin(spin);
@@ -245,10 +246,12 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
       // A true circle in world-space X/Z: fixed radius, y=0, quarter-turn spacing.
       // The level camera projects the equator edge-on; depth and foreshortening
       // convey its curvature without introducing vertical motion or a tilted ring.
-      const angle = (n / names.length) * Math.PI * 2 + (still ? 0 : time * 0.32);
+      const baseAngle = (n / names.length) * Math.PI * 2;
+      const angle = baseAngle + equatorRotation;
       const orbitRadius = 1.2;
       const orbitZ = Math.sin(angle) * orbitRadius;
-      const orbit = project([Math.cos(angle) * orbitRadius, 0, orbitZ]);
+      // The shared projection rotates sphere and ring together, exactly once.
+      const orbit = project([Math.cos(baseAngle) * orbitRadius, 0, Math.sin(baseAngle) * orbitRadius]);
       let x = orbiting ? orbit.x - box / 2 : Math.min(width - box - 8, Math.max(8, spot));
       let y = orbiting ? centre.y : centre.y + ((n + 0.5) / names.length - 0.5) * radius * 2.1 + (nanobots ? 0 : Math.sin(time + n * 2) * 5);
       const shown = Math.max(0, strength[stage] * 1.4 - 0.4);
@@ -259,7 +262,9 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
           // portions disappear progressively instead of switching off a whole card.
           context.beginPath();
           context.rect(0, 0, width, height);
-          context.arc(centre.x, centre.y, radius * 3.2 / Math.sqrt(3.2 ** 2 - 1), 0, Math.PI * 2);
+          const silhouette = radius * 3.2 / Math.sqrt(3.2 ** 2 - 1);
+          context.moveTo(centre.x + silhouette, centre.y);
+          context.arc(centre.x, centre.y, silhouette, 0, Math.PI * 2);
           context.clip("evenodd");
         }
         const perspective = orbit.depth * (3.2 - orbitRadius) / 3.2;

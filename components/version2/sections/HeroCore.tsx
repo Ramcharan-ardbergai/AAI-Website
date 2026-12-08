@@ -7,6 +7,7 @@ import { about, contact, hero } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
 import { startIntelligenceCore } from "./intelligence-core";
 import "./HeroCore.css";
+import { HeroStory } from "./HeroStory";
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
 const allowsMotion = () => !window.matchMedia(motionQuery).matches;
@@ -21,6 +22,10 @@ const subscribeMotion = (onChange: () => void) => {
  * scattered, to connected, to working. The three cards below drive it.
  */
 export function HeroCore({ nanobots = false }: { nanobots?: boolean }) {
+  return nanobots ? <HeroStory /> : <ClassicHeroCore />;
+}
+
+function ClassicHeroCore({ nanobots = false }: { nanobots?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const core = useRef<ReturnType<typeof startIntelligenceCore> | null>(null);
   const stages = useRef<HTMLDivElement>(null);

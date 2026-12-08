@@ -1,0 +1,127 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { aboutArdbergaiDetails, intro } from "@/lib/version2-content";
+import { introScenes } from "@/components/version2/clips/intro-art";
+import { beats, type Scene } from "@/components/version2/clips/kit";
+import { useMedia } from "@/components/version2/sections/motion";
+import { Container } from "@/components/version2/site/Container";
+import { Eyebrow } from "@/components/version2/site/Section";
+import "./IntroPrinciples.css";
+
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+const smooth = (n: number) => n * n * (3 - 2 * n);
+const principles = aboutArdbergaiDetails.proof;
+const subscribeHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
+/** Reuse the original SVG scenes; their clock is now the visitor's scroll. */
+function PrincipleVisual({ scene, time }: { scene: Scene; time: number }) {
+  const hydrated = useSyncExternalStore(subscribeHydration, clientReady, serverReady);
+  const beat = time >= beats[1] ? 2 : time >= beats[0] ? 1 : 0;
+  return (
+    <figure className="intro-principles-figure">
+      <figcaption>
+        <span className="sr-only">{scene.story.join(" ")}</span>
+        {scene.story.map((line, index) => <span key={line} aria-hidden="true" style={{ opacity: index === beat ? 1 : 0 }}>{line}</span>)}
+      </figcaption>
+      <svg viewBox="0 0 480 300" aria-hidden="true" className="font-sans">{hydrated && scene.draw(time)}</svg>
+    </figure>
+  );
+}
+
+export function IntroPrinciples() {
+  const pinned = useMedia("(min-height: 700px) and (prefers-reduced-motion: no-preference)");
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const track = useRef<HTMLElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const [progress, setProgress] = useState(0);
+  const [frames, setFrames] = useState([9, 9, 9]);
+
+  useEffect(() => {
+    if (!track.current || !viewport.current) return;
+    const header = track.current.closest(".nano-company")?.querySelector(".site-header");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!track.current || !viewport.current) return;
+      const top = header?.getBoundingClientRect().height ?? 64;
+      track.current.style.setProperty("--intro-top", `${top}px`);
+      const box = track.current.getBoundingClientRect();
+      if (pinned) {
+        setProgress(clamp((top - box.top) / Math.max(1, box.height - viewport.current.clientHeight)));
+      } else if (!reduced) {
+        const items = Array.from(track.current.querySelectorAll<HTMLElement>(".intro-principles-linear"));
+        setFrames(items.map((item) => {
+          const rect = item.getBoundingClientRect();
+          return 0.8 + clamp((window.innerHeight * 0.85 - rect.top) / Math.max(1, rect.height * 0.8)) * 8.2;
+        }));
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(track.current);
+    observer.observe(viewport.current);
+    if (header) observer.observe(header);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [pinned, reduced]);
+
+  const phase = progress * 3;
+  const current = Math.min(2, Math.floor(phase));
+  const blend = current < 2 ? smooth(clamp((phase - current - 0.82) / 0.18)) : 0;
+  const weights = principles.map((_, i) => i === current ? 1 - blend : i === current + 1 ? blend : 0);
+  const active = blend > 0.5 ? current + 1 : current;
+  const choose = (index: number) => {
+    if (!track.current || !viewport.current) return;
+    const top = parseFloat(getComputedStyle(viewport.current).top) || 64;
+    const box = track.current.getBoundingClientRect();
+    window.scrollTo({ top: scrollY + box.top - top + (box.height - viewport.current.clientHeight) * ((index + 0.4) / 3), behavior: "smooth" });
+  };
+
+  return (
+    <section ref={track} id="intro" className="intro-principles bg-panel" data-pinned={pinned} aria-labelledby="intro-principles-title">
+      <div ref={viewport} className="intro-principles-pin">
+        <Container className="intro-principles-layout">
+          <header className="intro-principles-heading">
+            <Eyebrow>{intro.eyebrow}</Eyebrow>
+            <h2 id="intro-principles-title" className="font-heading">{intro.title}</h2>
+            <p>{intro.body}</p>
+          </header>
+          {pinned ? <>
+            <ol className="intro-principles-steps" aria-label="Our principles">
+              {principles.map((item, index) => (
+                <li key={item.title} data-active={active === index} aria-current={active === index ? "step" : undefined}>
+                  <h3><button type="button" onClick={() => choose(index)} aria-expanded={active === index} aria-controls={`intro-principle-${index}`}>
+                    <span className="font-mono">0{index + 1}</span><span>{item.title}</span>
+                  </button></h3>
+                  <div id={`intro-principle-${index}`} className="intro-principles-reveal" style={{ gridTemplateRows: `${weights[index]}fr`, opacity: weights[index] }} aria-hidden={active !== index}>
+                    <div><p>{item.body}</p></div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="intro-principles-visuals">
+              {introScenes.map((scene, index) => <div key={principles[index].title} className="intro-principles-visual" aria-hidden={active !== index} style={{ opacity: weights[index], transform: `translateY(${(1 - weights[index]) * 12}px)` }}>
+                <PrincipleVisual scene={scene} time={0.8 + clamp((phase - index) / 0.82) * 8.2} />
+              </div>)}
+            </div>
+          </> : <div className="intro-principles-list">
+            {principles.map((item, index) => <article key={item.title} className="intro-principles-linear">
+              <div className="intro-principles-linear-copy"><span className="font-mono text-gold">0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></div>
+              <PrincipleVisual scene={introScenes[index]} time={reduced ? 9 : frames[index]} />
+            </article>)}
+          </div>}
+        </Container>
+      </div>
+    </section>
+  );
+}
