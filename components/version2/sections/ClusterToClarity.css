@@ -56,7 +56,7 @@
   background: var(--elevated);
   color: var(--mist);
   box-shadow: 0 12px 25px rgb(0 0 0 / 0.16);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -190,7 +190,7 @@
   .clarity-stage { height: 630px; }
   .clarity-lines-desktop { display: none; }
   .clarity-lines-mobile { display: block; }
-  .clarity-chip { font-size: 10px; min-height: 32px; padding: 6px 8px; }
+  .clarity-chip { font-size: 12px; min-height: 32px; padding: 6px 8px; }
   .clarity-chip-1 { left: 3%; top: 8%; }
   .clarity-chip-2 { left: 49%; top: 17%; }
   .clarity-chip-3 { left: 1%; top: 29%; }
@@ -207,5 +207,5 @@
   .clarity-stage { height: 650px; }
   .clarity-result { padding: 14px 16px; }
   .clarity-result-mark { height: 20px; }
-  .clarity-result p:first-of-type { font-size: 20px; }
+  .clarity-result p:first-of-type { font-size: 24px; }
 }

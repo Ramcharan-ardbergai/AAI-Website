@@ -56,7 +56,7 @@ export function Spotlight({ label, items, index, onChange }: Props) {
             if (event.key === "ArrowRight") go(1);
             if (event.key === "ArrowLeft") go(-1);
           }}
-          className={`palette-${palette} fixed inset-2 z-50 m-auto flex h-fit max-h-[calc(100dvh-1rem)] max-w-6xl flex-col overflow-hidden rounded-3xl border border-lavender/40 bg-panel font-sans text-mist shadow-[0_50px_140px_-40px_var(--lavender)] transition duration-300 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:translate-y-8 data-starting-style:scale-90 data-starting-style:opacity-0 sm:inset-6 sm:max-h-[calc(100dvh-3rem)]`}
+          className={`${pathname === "/" || pathname.startsWith("/palette/") ? `nano-company nano-company-${palette}` : `palette-${palette}`} fixed inset-2 z-50 m-auto flex h-fit max-h-[calc(100dvh-1rem)] max-w-6xl flex-col overflow-hidden rounded-3xl border border-lavender/40 bg-panel font-sans text-mist shadow-[0_50px_140px_-40px_var(--lavender)] transition duration-300 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:translate-y-8 data-starting-style:scale-90 data-starting-style:opacity-0 sm:inset-6 sm:max-h-[calc(100dvh-3rem)]`}
         >
           <div className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
             <p className="hidden shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-gold md:block">{label}</p>

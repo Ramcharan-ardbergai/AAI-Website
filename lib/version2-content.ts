@@ -1,7 +1,7 @@
 // All site copy lives here. Every TODO marks placeholder text to replace.
 
 export const site = {
-  name: "ardbergai",
+  name: "ArdbergAI",
   domain: "ardbergai.com",
   location: "Hyderabad, India",
   // TODO: replace with the real contact address
@@ -34,7 +34,7 @@ export const about = {
 
 export const hero = {
   badge: "AI & software engineering",
-  body: "ardbergai designs and builds AI systems that join your data, tools and teams, so better decisions happen sooner.",
+  body: "ArdbergAI designs and builds AI systems that join your data, tools and teams, so better decisions happen sooner.",
   secondaryCta: "See how we work",
   stagesLabel: "From possibility to reality",
   /** Names shown on the 3D network, one set for each of `about.columns`. */
@@ -55,7 +55,7 @@ export const spotlight = {
 };
 
 export const intro = {
-  eyebrow: "Introducing ardbergai",
+  eyebrow: "Introducing ArdbergAI",
   // TODO: placeholder copy
   title: "We started in life sciences, where AI has to be right.",
   body: "Today, we bring that same discipline to every industry.",
@@ -375,7 +375,7 @@ export const contactForm = {
 export const contactChat = {
   // TODO: placeholder copy
   launcher: "Chat with us",
-  title: "Chat with ardbergai",
+  title: "Chat with ArdbergAI",
   subtitle: "Automated questions, not a live agent",
   switchPrompt: "Prefer to chat?",
   greeting: "Hi! A few quick questions and your message will be ready.",
@@ -423,7 +423,7 @@ type NavGroup = {
 export const navGroups: NavGroup[] = [
   {
     label: "What we do",
-    eyebrow: "Explore ardbergai",
+    eyebrow: "Explore ArdbergAI",
     variant: "wide",
     featured: { label: "Overview", href: "/#about", id: "about", description: about.lead },
     items: [
@@ -447,7 +447,7 @@ export const navGroups: NavGroup[] = [
     eyebrow: "Get to know us",
     variant: "compact",
     items: [
-      { label: "About ardbergai", href: "/#intro", id: "intro" },
+      { label: "About ArdbergAI", href: "/#intro", id: "intro" },
       { label: "Contact", href: "/#contact", id: "contact" },
     ],
   },

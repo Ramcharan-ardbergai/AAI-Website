@@ -42,8 +42,8 @@ const lineage: Scene = {
                 ))}
                 <rect x={-78} y={page.hit - 6} width={156 * lit} height={12} rx={3} fill={color.gold} />
               </g>
-              <path d={`M372 ${y}H${372 + 22 * lit}`} stroke={color.gold} />
-              <Text x={400} y={y + 3} anchor="start" size={9} spacing={1} opacity={lit}>{page.name}</Text>
+              <path d={`M372 ${y}H${372 + 8 * lit}`} stroke={color.gold} />
+              <Text x={384} y={y + 3} anchor="start" size={8} spacing={0.3} opacity={lit}>{page.name}</Text>
             </g>
           );
         })}

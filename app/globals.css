@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+.site-brand { flex-shrink: 0; }
+.site-brand-name {
+  display: inline-block;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
 /* Base palette. Future colour versions can override these variables. */
 :root {
   color-scheme: dark;
@@ -32,9 +41,9 @@
   --destructive: #b42318;
   --radius: 0.75rem;
 
-  --font-palette-sans: var(--font-instrument-sans);
-  --font-palette-heading: var(--font-instrument-sans);
-  --font-palette-serif: var(--font-instrument-serif);
+  --font-palette-sans: var(--font-supply-sans);
+  --font-palette-heading: var(--font-supply-sans);
+  --font-palette-serif: var(--font-supply-sans);
 }
 
 .palette-violet,
@@ -68,9 +77,9 @@
   --gold: #545ab8;
   --muted: #5f6472;
   --line: #dfe1e9;
-  --font-palette-sans: var(--font-ibm-plex-sans);
-  --font-palette-heading: var(--font-ibm-plex-sans);
-  --font-palette-serif: var(--font-ibm-plex-sans);
+  --font-palette-sans: var(--font-supply-sans);
+  --font-palette-heading: var(--font-supply-sans);
+  --font-palette-serif: var(--font-supply-sans);
 }
 
 .palette-signal {
@@ -83,9 +92,9 @@
   --gold: #687280;
   --muted: #687280;
   --line: #e1e4e8;
-  --font-palette-sans: var(--font-dm-sans);
-  --font-palette-heading: var(--font-dm-sans);
-  --font-palette-serif: var(--font-dm-sans);
+  --font-palette-sans: var(--font-supply-sans);
+  --font-palette-heading: var(--font-supply-sans);
+  --font-palette-serif: var(--font-supply-sans);
 }
 
 .palette-navy {
@@ -98,9 +107,9 @@
   --gold: #2563a8;
   --muted: #526d82;
   --line: #d9e5eb;
-  --font-palette-sans: var(--font-manrope);
-  --font-palette-heading: var(--font-manrope);
-  --font-palette-serif: var(--font-manrope);
+  --font-palette-sans: var(--font-supply-sans);
+  --font-palette-heading: var(--font-supply-sans);
+  --font-palette-serif: var(--font-supply-sans);
 }
 
 .palette-violet .site-logo-mark,

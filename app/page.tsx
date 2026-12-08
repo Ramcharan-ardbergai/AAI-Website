@@ -1,5 +1,5 @@
-import { NanoHome } from "@/components/nano/NanoHome";
+import { HomeSections } from "@/components/site/HomeSections";
 
 export default function Home() {
-  return <NanoHome hero="ab" />;
+  return <HomeSections orbit nanobots />;
 }

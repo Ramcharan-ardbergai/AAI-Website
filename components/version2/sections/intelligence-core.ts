@@ -1,9 +1,10 @@
 /**
  * Canvas animation for the Palette3 hero. A few hundred points in 3D tell the
- * story in three shapes: scattered (a drifting cloud), connected (a neural
- * globe) and working (an ordered, layered system). The pointer tilts the scene
- * and pushes points aside.
+ * story in three shapes: scattered (a drifting cloud), connected (an orbiting
+ * globe) and working (an ordered, layered system). Palette1 labels orbit the globe, with connections only in the stack.
  */
+
+import { drawHeroIcon } from "./hero-icons";
 
 type Point = [number, number, number];
 type Link = [number, number];
@@ -65,17 +66,17 @@ function neighbours(points: Point[], each: number): Link[] {
   return links;
 }
 
-export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly (readonly string[])[]) {
+export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly (readonly string[])[], nanobots = false) {
   const context = canvas.getContext("2d");
   if (!context) return { stop: () => {}, setStage: () => {} };
 
   const style = getComputedStyle(canvas);
   const color = (name: string) => style.getPropertyValue(name).trim();
-  const accent = color("--lavender");
-  const gold = color("--gold");
-  const text = color("--mist");
-  const soft = color("--muted");
-  const panel = color("--panel");
+  let accent = color("--lavender");
+  let gold = color("--gold");
+  let text = color("--mist");
+  let soft = color("--muted");
+  let panel = color("--panel");
   const font = style.fontFamily;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -99,8 +100,8 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
   const draw = (elapsed: number) => {
     // Matches the layout: from here up the headline sits to the left.
     const wide = window.innerWidth >= 1024;
-    const centre = { x: width * (wide ? 0.72 : 0.5), y: height * 0.5 };
-    const radius = Math.min(height * 0.33, width * (wide ? 0.2 : 0.34));
+    const centre = { x: width * (wide && !nanobots ? 0.72 : 0.5), y: height * 0.5 };
+    const radius = Math.min(height * 0.33, width * (wide && !nanobots ? 0.2 : 0.28));
     const follow = still ? 1 : Math.min(1, elapsed * 2.2);
 
     const targetYaw = pointer.x > -999 ? (pointer.x / width - 0.5) * 0.7 : 0;
@@ -108,8 +109,9 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     yaw += (targetYaw - yaw) * follow;
     pitch += (targetPitch - pitch) * follow;
 
-    const spin = time * 0.16 + yaw;
-    const tilt = -0.32 + pitch;
+    const equatorial = nanobots && stage === 1;
+    const spin = equatorial ? 0 : time * 0.16 + yaw;
+    const tilt = equatorial ? 0 : -0.32 + pitch;
     const project = ([x, y, z]: Point) => {
       const x1 = x * Math.cos(spin) - z * Math.sin(spin);
       const z1 = x * Math.sin(spin) + z * Math.cos(spin);
@@ -122,7 +124,7 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     context.clearRect(0, 0, width, height);
 
     // Soft light behind the shape.
-    context.globalAlpha = 0.22 + 0.06 * Math.sin(time * 1.4);
+    context.globalAlpha = nanobots ? 0.04 : 0.22 + 0.06 * Math.sin(time * 1.4);
     const glow = context.createRadialGradient(centre.x, centre.y, 0, centre.x, centre.y, radius * 1.7);
     glow.addColorStop(0, accent);
     // The same colour, fully clear: fading to "transparent" turns grey.
@@ -131,7 +133,7 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     context.fillRect(centre.x - radius * 1.7, centre.y - radius * 1.7, radius * 3.4, radius * 3.4);
 
     // Orbits with a travelling light.
-    for (let orbit = 0; orbit < 3; orbit++) {
+    for (let orbit = 0; orbit < (nanobots ? 0 : 3); orbit++) {
       const lean = orbit * 1.05 - 0.9;
       const at = (angle: number): Point => {
         const r = 1.42 + orbit * 0.14;
@@ -161,15 +163,20 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     now.forEach((point, i) => {
       const target = shapes[stage][i];
       const pace = still ? 1 : Math.min(1, elapsed * (1.4 + random(i + 7) * 2.4));
-      const drift = stage === 0 && !still ? 0.1 : 0.008;
+      const drift = equatorial ? 0 : stage === 0 && !still ? 0.1 : 0.008;
       point[0] += (target[0] + Math.sin(time * 0.7 + i) * drift - point[0]) * pace;
       point[1] += (target[1] + Math.cos(time * 0.6 + i * 1.7) * drift - point[1]) * pace;
       point[2] += (target[2] + Math.sin(time * 0.5 + i * 0.4) * drift - point[2]) * pace;
+      if (equatorial) {
+        for (let axis = 0; axis < 3; axis++) {
+          if (Math.abs(target[axis] - point[axis]) < 0.0001) point[axis] = target[axis];
+        }
+      }
       const flat = project(point);
       const dx = flat.x - pointer.x;
       const dy = flat.y - pointer.y;
       const distance = Math.hypot(dx, dy);
-      if (distance < 100 && distance > 0) {
+      if ((!nanobots || stage !== 1) && distance < 100 && distance > 0) {
         const push = (1 - distance / 100) ** 2 * 38;
         flat.x += (dx / distance) * push;
         flat.y += (dy / distance) * push;
@@ -179,19 +186,20 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
 
     links.forEach((set, shape) => {
       strength[shape] += ((shape === stage ? 1 : 0) - strength[shape]) * (still ? 1 : Math.min(1, elapsed * (shape === stage ? 1.3 : 6)));
-      if (strength[shape] < 0.02) return;
+      if (Math.abs((shape === stage ? 1 : 0) - strength[shape]) < 0.001) strength[shape] = shape === stage ? 1 : 0;
+      if (strength[shape] < 0.02 || (nanobots && (stage !== 2 || shape !== 2))) return;
       context.strokeStyle = accent;
       context.lineWidth = 1;
       for (const [a, b] of set) {
         const depth = (screen[a].depth + screen[b].depth) / 2;
-        context.globalAlpha = strength[shape] * Math.max(0, depth - 0.65) * (shape === 0 ? 0.35 : 0.85);
+        context.globalAlpha = strength[shape] * Math.max(0, depth - 0.65) * (nanobots ? 0.28 : shape === 0 ? 0.35 : 0.85);
         context.beginPath();
         context.moveTo(screen[a].x, screen[a].y);
         context.lineTo(screen[b].x, screen[b].y);
         context.stroke();
       }
       // Signals running along the links.
-      if (shape === 0) return;
+      if (nanobots || shape === 0) return;
       for (let signal = 0; signal < 26; signal++) {
         const run = time * (0.5 + random(signal) * 0.7) + random(signal + 50);
         const [a, b] = set[Math.floor(random(signal * 31 + Math.floor(run)) * set.length)];
@@ -212,38 +220,74 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
 
     screen.forEach((point, i) => {
       context.globalAlpha = Math.min(1, Math.max(0.15, (point.depth - 0.65) * 1.7));
+      if (nanobots) {
+        context.fillStyle = i % 7 === 0 ? accent : text;
+        const size = Math.max(0.7, 1.45 * point.depth);
+        context.fillRect(point.x - size / 2, point.y - size / 2, size, size);
+        return;
+      }
       context.fillStyle = i % 11 === 0 ? gold : stage === 0 && i % 3 ? soft : accent;
       context.beginPath();
       context.arc(point.x, point.y, Math.max(0.6, (i % 11 === 0 ? 3 : 1.9) * point.depth ** 2), 0, Math.PI * 2);
       context.fill();
     });
 
-    // Names pinned to a few points.
+    // Labels orbit only in the sphere state, with an even gap around the equator.
     const names = tags[stage] ?? [];
-    context.font = `600 ${wide ? 13 : 11}px ${font}`;
+    context.font = `600 ${nanobots ? (wide ? 16 : 14) : (wide ? 13 : 11)}px ${font}`;
     context.textBaseline = "middle";
     names.forEach((name, n) => {
       const anchor = screen[Math.floor(((n + 0.35) / names.length) * screen.length)];
       const side = n % 2 ? 1 : -1;
-      const box = context.measureText(name).width + 24;
+      const box = context.measureText(name).width + (nanobots ? 46 : 24);
       const spot = centre.x + side * radius * 1.12 - box / 2;
-      const x = Math.min(width - box - 8, Math.max(8, spot));
-      const y = centre.y + ((n + 0.5) / names.length - 0.5) * radius * 2.1 + Math.sin(time + n * 2) * 5;
+      const orbiting = nanobots && stage === 1;
+      // A true circle in world-space X/Z: fixed radius, y=0, quarter-turn spacing.
+      // The level camera projects the equator edge-on; depth and foreshortening
+      // convey its curvature without introducing vertical motion or a tilted ring.
+      const angle = (n / names.length) * Math.PI * 2 + (still ? 0 : time * 0.32);
+      const orbitRadius = 1.2;
+      const orbitZ = Math.sin(angle) * orbitRadius;
+      const orbit = project([Math.cos(angle) * orbitRadius, 0, orbitZ]);
+      let x = orbiting ? orbit.x - box / 2 : Math.min(width - box - 8, Math.max(8, spot));
+      let y = orbiting ? centre.y : centre.y + ((n + 0.5) / names.length - 0.5) * radius * 2.1 + (nanobots ? 0 : Math.sin(time + n * 2) * 5);
       const shown = Math.max(0, strength[stage] * 1.4 - 0.4);
+      context.save();
+      if (orbiting) {
+        if (orbitZ > 0) {
+          // Occlude rear cards with the sphere's projected silhouette. Side
+          // portions disappear progressively instead of switching off a whole card.
+          context.beginPath();
+          context.rect(0, 0, width, height);
+          context.arc(centre.x, centre.y, radius * 3.2 / Math.sqrt(3.2 ** 2 - 1), 0, Math.PI * 2);
+          context.clip("evenodd");
+        }
+        const perspective = orbit.depth * (3.2 - orbitRadius) / 3.2;
+        // Yaw toward the ring's tangent, with modest billboarding for readable text.
+        const facing = Math.abs((3.2 * Math.sin(angle) + orbitRadius) / Math.hypot(3.2 + orbitZ, Math.cos(angle) * orbitRadius));
+        context.translate(x + box / 2, y);
+        context.scale(perspective * (0.45 + facing * 0.55), perspective);
+        x = -box / 2;
+        y = 0;
+      }
       context.globalAlpha = shown * 0.55;
       context.strokeStyle = accent;
-      context.beginPath();
-      context.moveTo(x + box / 2, y);
-      context.lineTo(anchor.x, anchor.y);
-      context.stroke();
+      if (!nanobots || stage === 2) {
+        context.beginPath();
+        context.moveTo(x + box / 2, y);
+        context.lineTo(anchor.x, anchor.y);
+        context.stroke();
+      }
       context.globalAlpha = shown;
       context.fillStyle = panel;
       context.beginPath();
-      context.roundRect(x, y - 14, box, 28, 14);
+      context.roundRect(x, y - 16, box, 32, nanobots ? 6 : 14);
       context.fill();
       context.stroke();
       context.fillStyle = text;
-      context.fillText(name, x + 12, y + 1);
+      if (nanobots) drawHeroIcon(context, stage, n, x + 10, y - 7, accent);
+      context.fillText(name, x + (nanobots ? 32 : 12), y + 1);
+      context.restore();
     });
     context.globalAlpha = 1;
   };
@@ -270,10 +314,12 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = width < 700 ? 240 : 440;
+    const count = nanobots ? (width < 700 ? 800 : 1200) : width < 700 ? 240 : 440;
     if (count !== now.length) {
       shapes = [scattered(count), globe(count), layers(count)];
-      links = [neighbours(shapes[0], 1).filter((_, i) => i % 3 === 0), neighbours(shapes[1], 3), neighbours(shapes[2], 2)];
+      links = nanobots
+        ? [[], [], neighbours(shapes[2], 2)]
+        : [neighbours(shapes[0], 1).filter((_, i) => i % 3 === 0), neighbours(shapes[1], 3), neighbours(shapes[2], 2)];
       now = shapes[0].map((point) => [...point] as Point);
       screen = [];
     }
@@ -295,6 +341,12 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
   });
   sight.observe(canvas);
   window.addEventListener("pointermove", move, { passive: true });
+  const recolor = () => {
+    accent = color("--lavender"); gold = color("--gold"); text = color("--mist");
+    soft = color("--muted"); panel = color("--panel");
+    if (now.length) run();
+  };
+  window.addEventListener("nano-theme", recolor);
 
   return {
     setStage: (next: number) => {
@@ -306,6 +358,7 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
       sizes.disconnect();
       sight.disconnect();
       window.removeEventListener("pointermove", move);
+      window.removeEventListener("nano-theme", recolor);
     },
   };
 }

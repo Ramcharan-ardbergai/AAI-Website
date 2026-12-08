@@ -118,7 +118,7 @@ const embed = screen("Your sprint board", ["Your team has more work than hands."
             <rect x={x} y={y} width={88} height={38} rx={5} fill={color.back} stroke={step > 1.9 ? color.accent : color.line} />
             <Text x={x + 7} y={y + 15} size={8} bold>{card}</Text>
             <circle cx={x + 12} cy={y + 27} r={5.5} fill={ours ? color.gold : color.soft} opacity={ours ? join : 1} />
-            <Text x={x + 22} y={y + 30} size={7} fill={color.soft} opacity={ours ? join : 1}>{ours ? "ardbergai" : "Your team"}</Text>
+            <Text x={x + 22} y={y + 30} size={7} fill={color.soft} opacity={ours ? join : 1}>{ours ? "ArdbergAI" : "Your team"}</Text>
           </g>
         );
       })}

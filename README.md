@@ -1,33 +1,46 @@
-# Ardbergai website
+# ArdbergAI website
 
-Single-page site using the version 2 design, with colour palette previews. Built with Next.js (App Router, TypeScript), Tailwind CSS v4, and shadcn/ui (Button, Sheet).
+Company marketing website built with Next.js App Router, React, TypeScript, Tailwind CSS v4 and shadcn/Base UI.
 
-Use the **Palettes** menu in the navbar to compare the current Graphite design with Brand violet, Signal blue, and Deep navy. The previews are available at `/palette/violet`, `/palette/signal`, and `/palette/navy`.
+## Designs
+
+- **Palette1 (`/`)**: Palette3's company story, services, industry orbit, FAQ and enquiry interfaces, styled with the nanobot lab's light ground, black text, violet accent and Schibsted Grotesk/Geist Mono typography. A bounded square-particle hero moves between scattered, connected and working formations.
+- **Palette1 colors**: `/palette/violet`, `/palette/signal`, `/palette/navy`, plus the header's **RGB colors** editor with color picking, hexadecimal values, RGB channels and presets. Custom colors persist separately for each Palette1 color route; Reset restores that route's defaults.
+- **Palette2 (`/palette2`)**: original full-page nanobot swarm and editable color presets.
+- **Palette3 (`/palette3`)**: original orbit design, with violet, signal and navy previews under `/palette3/<color>`.
+- `/version-2` redirects to `/`.
 
 ## Run
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
+npm ci
+npm run dev
 npm run lint
 npm run typecheck
 npm run build
+npm start
 ```
+
+PowerShell users whose execution policy blocks npm.ps1 can use `npm.cmd` instead of `npm`. Building downloads Google Fonts and requires access to fonts.googleapis.com.
 
 ## Where to edit
 
 | What | Where |
 | --- | --- |
-| All text, navigation groups, industries list, contact email | `lib/version2-content.ts` (search `TODO` for placeholders) |
-| Colours | Palette tokens in `app/globals.css`; names, links, and swatches in `lib/palettes.ts` |
-| Fonts | `app/layout.tsx` (`next/font/google`) |
-| Logo | replace `public/logo.png` (wordmark is text in `components/site/Logo.tsx`) |
-| Navbar and footer | `components/site/Header.tsx`, `components/site/Footer.tsx`; shared colour frame in `components/site/ThemeFrame.tsx` |
-| Sections | `components/version2/sections/*`, composed in `app/page.tsx` |
-| Spacing / layout wrappers | `components/version2/site/Section.tsx`, `components/version2/site/Container.tsx` |
+| Business copy, FAQ, navigation, industries and contact address | `lib/version2-content.ts` |
+| Palette1 and Palette3 section composition | `components/site/HomeSections.tsx` |
+| Route-aware page shell | `components/site/ThemeFrame.tsx` |
+| Palette1 nano colors and visual styling | `components/nano/company.css` |
+| Palette1 scroll-driven introduction and approach | `components/nano/CompanyStory.tsx` |
+| Palette1 and Palette2 color editor | `components/nano/ThemePicker.tsx` |
+| Palette2 layout and swarm | `components/nano/NanoHome.tsx`, `nano.css`, `swarm.ts` |
+| Palette3 colors | `app/globals.css` |
+| Palette labels and route metadata | `lib/palettes.ts` |
+| Hero interaction and canvas | `components/version2/sections/HeroCore.tsx`, `intelligence-core.ts` |
+| Contact form/chat and message formatting | `components/site/ContactDialog.tsx`, `ContactChat.tsx`, `lib/contact.ts` |
+| Fonts and page metadata | `app/layout.tsx` |
+| Brand mark | `public/logo.png` |
 
-## Palette
+Contact interfaces prepare an email in the visitor's mail application; they do not submit to a backend. Confirm content marked TODO, including the contact email, before launch.
 
-Dark **Graphite + Lavender**: graphite `#1c1e22` (page), panel `#26282e` (cards), lavender `#a47fe3` (primary accent), gold `#d9ab3f` (labels), and mist `#eceef0` (text). These are variables at the top of `app/globals.css`.
-
-Fonts: Space Grotesk (headings), Inter (body), JetBrains Mono (labels), Lora (serif accents).
+See [REPOSITORY_CONTEXT.md](REPOSITORY_CONTEXT.md) for the component inventory and Git history. Follow [AGENTS.md](AGENTS.md) and the installed Next.js documentation before changing application code.

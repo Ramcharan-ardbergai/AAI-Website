@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRightIcon, CheckIcon, ChevronDownIcon, MenuIcon } from "lucide-react";
 import Link from "next/link";
-import { PRESETS, savePalette } from "@/components/nano/ThemePicker";
+import { PRESETS, savePalette, ThemePicker } from "@/components/nano/ThemePicker";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Container } from "@/components/version2/site/Container";
@@ -24,6 +24,14 @@ function sectionHref(destination: { href: string; id?: string }) {
 export function Header({ palette, version }: { palette: PaletteSlug; version: 1 | 3 }) {
   const [sectionHash, setSectionHash] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   useEffect(() => {
     const syncHash = () => setSectionHash(window.location.hash);
@@ -83,7 +91,7 @@ export function Header({ palette, version }: { palette: PaletteSlug; version: 1 
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-graphite/95 backdrop-blur-xl">
+    <header data-scrolled={scrolled} className="site-header sticky top-0 z-40 bg-graphite">
       <Container className="flex h-16 items-center justify-between gap-6">
         <Logo />
 
@@ -137,6 +145,8 @@ export function Header({ palette, version }: { palette: PaletteSlug; version: 1 
           {renderThemeMenu(3)}
         </nav>
 
+        {version === 1 && <ThemePicker key={palette} company themeKey={palette} />}
+
         <Link href="#contact" className="hidden min-h-10 items-center gap-2 rounded-lg bg-lavender px-4 text-sm font-semibold text-graphite transition-colors hover:bg-[var(--lavender-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender min-[72rem]:inline-flex">
           Contact us <ArrowUpRightIcon className="size-4" aria-hidden="true" />
         </Link>
@@ -145,7 +155,7 @@ export function Header({ palette, version }: { palette: PaletteSlug; version: 1 
           <SheetTrigger onClick={() => setSectionHash(window.location.hash)} render={<Button variant="ghost" size="icon" className="text-mist min-[72rem]:hidden" aria-label="Open menu" />}>
             <MenuIcon />
           </SheetTrigger>
-          <SheetContent side="right" className="overflow-y-auto border-line">
+          <SheetContent side="right" className={`${version === 1 ? `nano-company nano-company-${palette}` : `palette-${palette}`} overflow-y-auto border-line`}>
             <SheetTitle className="px-6 pt-6 font-heading text-lg text-mist">Menu</SheetTitle>
             <nav aria-label="Mobile" className="flex flex-col gap-4 px-6 pb-8">
               {renderMobileThemes(1)}

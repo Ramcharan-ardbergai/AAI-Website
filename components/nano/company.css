@@ -1,0 +1,225 @@
+/* Palette3's content and interactions in the nanobot lab's visual language.
+   These tokens also apply to portalled dialogs and the mobile menu. */
+.nano-company {
+  color-scheme: light;
+  --graphite: #e6e7e4;
+  --panel: #eff0ed;
+  --elevated: #dadcd8;
+  --mist: #0e0f11;
+  --lavender: #6a3df5;
+  --lavender-hover: #5326e0;
+  --gold: #5326e0;
+  --muted: #4a4d52;
+  --line: #c2c5bf;
+  --background: var(--graphite);
+  --foreground: var(--mist);
+  --primary: var(--lavender);
+  --primary-foreground: var(--graphite);
+  --secondary: var(--panel);
+  --secondary-foreground: var(--mist);
+  --muted-foreground: var(--muted);
+  --accent: var(--elevated);
+  --accent-foreground: var(--mist);
+  --popover: var(--panel);
+  --popover-foreground: var(--mist);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--lavender);
+  --shadow-color: rgb(14 15 17 / 0.15);
+  --font-palette-sans: var(--font-company);
+  --font-palette-heading: var(--font-company);
+  --font-palette-serif: var(--font-company);
+  font-family: var(--font-company), sans-serif;
+  font-size: 18px;
+  --ink: var(--mist);
+  --ink-soft: var(--muted);
+  --ground: var(--graphite);
+  --ground-deep: var(--panel);
+  --violet: var(--lavender);
+  --violet-deep: var(--lavender-hover);
+}
+
+.nano-company-violet {
+  --graphite: #eee9f7;
+  --panel: #f6f2fc;
+  --elevated: #e1d9ef;
+  --mist: #17131e;
+  --muted: #5b526a;
+  --lavender: #51349a;
+  --lavender-hover: #302578;
+  --gold: #51349a;
+  --line: #ccc2df;
+}
+
+.nano-company-signal {
+  --graphite: #f8f8f6;
+  --panel: #fff;
+  --elevated: #e8ecf0;
+  --mist: #090b0f;
+  --muted: #596373;
+  --lavender: #1f5fd6;
+  --lavender-hover: #1647a5;
+  --gold: #1f5fd6;
+  --line: #d0d7df;
+}
+
+.nano-company-navy {
+  color-scheme: dark;
+  --graphite: #0d3259;
+  --panel: #123f6b;
+  --elevated: #194b7a;
+  --mist: #f5f8fa;
+  --muted: #bbd0e1;
+  --lavender: #7cc4e8;
+  --lavender-hover: #a8dbf2;
+  --gold: #7cc4e8;
+  --line: #456785;
+}
+
+.nano-company .font-mono { font-family: var(--font-mono-nano), monospace; }
+.nano-company .site-logo-mark { filter: brightness(0); }
+.nano-company-navy .site-logo-mark { filter: none; }
+.nano-company ::selection { background: var(--lavender); color: var(--graphite); }
+
+/* Crisp surfaces and a single accent, shared by page and dialogs. */
+.nano-company.rounded-3xl,
+.nano-company :is(.rounded-full, .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg) {
+  border-radius: 4px;
+}
+.nano-company .hero-core-shine {
+  background: none;
+  color: var(--lavender);
+  animation: none;
+}
+.nano-company :is(.hero-core-aurora, .hero-core-floor) { display: none; }
+.nano-company #about {
+  background-image: radial-gradient(var(--line) 0.7px, transparent 0.7px);
+  background-size: 22px 22px;
+}
+.nano-company #about canvas {
+  background: radial-gradient(ellipse, transparent 30%, var(--graphite) 75%);
+}
+
+@media (min-width: 1024px) {
+  /* Bound the swarm to the visual column so particles cannot obscure copy. */
+  .nano-company #about canvas { left: 55%; width: 45%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.nano-company) { scroll-behavior: auto; }
+}
+
+/* Use the viewport width, with a small readable gutter rather than a narrow column. */
+.nano-company .site-container {
+  max-width: none;
+  padding-inline: clamp(16px, 3vw, 64px);
+}
+.nano-company > header .site-container { gap: 12px; }
+.nano-company > header { z-index: 45; }
+.company-colors-close { grid-column: 1 / -1; justify-self: end; padding: 6px 8px; color: var(--mist); cursor: pointer; }
+.nano-company #about { min-height: min(850px, calc(100svh - 64px)); }
+.nano-company .nano-theme { flex-shrink: 0; }
+.nano-company .nano-theme-panel {
+  position: fixed;
+  top: 72px;
+  right: 16px;
+  width: min(528px, calc(100vw - 32px));
+  max-height: calc(100dvh - 88px);
+  overflow-y: auto;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.company-rgb-inputs { display: flex; gap: 8px; }
+.company-rgb-inputs label { flex: 1; min-width: 0; font-size: 12px; }
+.company-rgb-inputs input {
+  width: 100%; padding: 6px; margin-top: 4px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--mist);
+}
+.company-logo-mark { display: none; }
+.nano-company .site-logo-mark { display: none; }
+.nano-company .company-logo-mark {
+  display: block; width: 34px; height: 24px; flex-shrink: 0;
+  background: var(--company-logo, var(--mist));
+  mask: url('/logo.png') center / contain no-repeat;
+}
+.company-story { position: relative; }
+.company-story-stage { padding-block: clamp(40px, 6vh, 80px); }
+.company-story-heading { max-width: 1100px; margin-bottom: clamp(24px, 4vh, 48px); }
+.company-story-heading h2 {
+  margin-top: 16px; font-size: clamp(36px, 4.4vw, 72px);
+  font-weight: 700; line-height: 1.06; letter-spacing: -0.04em;
+}
+.company-story-heading > p:last-child {
+  margin-top: 16px; max-width: 780px; color: var(--muted);
+  font-size: clamp(18px, 1.6vw, 24px); line-height: 1.5;
+}
+.company-story-pair {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 5vw, 80px); align-items: center;
+}
+.company-story-reverse { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+.company-story-reverse .company-story-media { grid-column: 1; grid-row: 1; }
+.company-story-reverse .company-story-copy { grid-column: 2; grid-row: 1; }
+.company-story-copy { min-width: 0; }
+.company-story-copy h3 { font-size: clamp(24px, 2.3vw, 38px); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+.company-story-copy p { margin-top: 18px; color: var(--muted); font-size: clamp(18px, 1.6vw, 24px); line-height: 1.6; max-width: 44ch; }
+.company-story-step { padding-block: 18px; }
+.company-story-step button { display: flex; gap: 16px; text-align: left; color: var(--muted); cursor: pointer; }
+.company-story-step button:focus-visible { outline: 2px solid var(--lavender); outline-offset: 6px; }
+.company-story-step[data-active="true"] button { color: var(--mist); }
+.company-story-step button span { color: var(--lavender); font: 14px var(--font-mono-nano), monospace; padding-top: 7px; }
+.company-story-description { padding-left: 34px; }
+.company-story-media { min-width: 0; }
+.company-story-media figure { border: 0; box-shadow: none; }
+.company-story-list { display: grid; gap: 64px; }
+.company-story-pinned { height: auto; }
+.company-story-pinned .company-story-stage {
+  position: relative; top: auto; height: auto;
+  display: flex; align-items: center; padding-block: 24px;
+}
+.company-story-pinned .company-story-heading h2 { font-size: clamp(36px, 3.8vw, 64px); }
+.company-story-pinned .company-story-media { width: 100%; max-width: calc((100vh - 340px) * 1.45); justify-self: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .company-story-description, .company-story-media { animation: company-story-enter .45s ease-out both; }
+  @keyframes company-story-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 899px) {
+  .company-story-pair, .company-story-reverse { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .company-story-reverse .company-story-copy, .company-story-reverse .company-story-media { grid-column: auto; grid-row: auto; }
+  .company-story-copy h3 { margin-top: 10px; }
+}
+@media (max-width: 520px) {
+  .nano-company .nano-theme-panel { grid-template-columns: minmax(0, 1fr); }
+  .nano-company .nano-theme-role small, .nano-company .nano-theme-role code { display: none; }
+  .nano-company .nano-theme-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nano-company .nano-theme-role { grid-template-columns: 20px minmax(0, 1fr); padding: 6px; }
+  .nano-company .nano-theme-trigger { padding-inline: 8px; font-size: 12px; }
+  .nano-company > header .site-container { gap: 8px; }
+  .nano-company .nano-theme-dots { display: none; }
+}
+@media (max-width: 360px) {
+  .nano-company .company-logo-mark { width: 28px; height: 20px; }
+  .nano-company > header .site-brand-name { font-size: 24px; }
+}
+
+/* Stable opaque header, with Timepay-inspired compacting and menu transitions. */
+.nano-company > .site-header {
+  border: 0;
+  background: var(--graphite);
+  backdrop-filter: none;
+}
+.nano-company > .site-header > .site-container {
+  height: 76px;
+  transition: height 300ms cubic-bezier(.4, 0, .2, 1);
+}
+.nano-company > .site-header[data-scrolled="true"] > .site-container { height: 64px; }
+.nano-company .site-brand-name { font-family: var(--font-company), sans-serif; }
+.nano-company .site-header details[open] > div { animation: company-menu-enter 180ms ease-out both; }
+.nano-company .site-header :is(summary, a, button) { transition: color 180ms ease, background-color 180ms ease; }
+.nano-company #about h1 { letter-spacing: -.025em; }
+.nano-company #about h1 > span:first-child { font-weight: 400; }
+.nano-company #about h1 > span:nth-child(2) { font-weight: 700; }
+@keyframes company-menu-enter { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .nano-company > .site-header > .site-container { transition: none; }
+  .nano-company .site-header details[open] > div { animation: none; }
+}

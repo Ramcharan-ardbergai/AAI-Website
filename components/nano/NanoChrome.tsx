@@ -21,11 +21,11 @@ export function NanoHeader({ pathname }: { pathname: string }) {
   return (
     <header className="nano-header">
       <div className="nano-wrap nano-header-row">
-        <a href="#about" className="nano-logo" aria-label="ardbergai home">
+        <a href="#about" className="nano-logo" aria-label="ArdbergAI home">
           {/* The PNG is used as a stencil so the mark takes the theme's Logo colour. */}
           <span className="nano-logo-mark" aria-hidden="true" />
-          <span>
-            ardberg<span className="nano-accent">ai</span>
+          <span className="site-brand-name">
+            Ardberg<span className="nano-accent">AI</span>
           </span>
         </a>
         <nav aria-label="Main" className="nano-nav">

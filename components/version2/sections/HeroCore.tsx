@@ -20,7 +20,7 @@ const subscribeMotion = (onChange: () => void) => {
  * Palette3 hero: the headline beside a living 3D network that moves from
  * scattered, to connected, to working. The three cards below drive it.
  */
-export function HeroCore() {
+export function HeroCore({ nanobots = false }: { nanobots?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const core = useRef<ReturnType<typeof startIntelligenceCore> | null>(null);
   const stages = useRef<HTMLDivElement>(null);
@@ -32,10 +32,10 @@ export function HeroCore() {
 
   useEffect(() => {
     if (!canvas.current) return;
-    const started = startIntelligenceCore(canvas.current, hero.stageTags);
+    const started = startIntelligenceCore(canvas.current, hero.stageTags, nanobots);
     core.current = started;
     return started.stop;
-  }, []);
+  }, [nanobots]);
 
   useEffect(() => core.current?.setStage(stage), [stage]);
 
@@ -59,14 +59,6 @@ export function HeroCore() {
 
         <Container className="pointer-events-none relative max-w-7xl pt-10 lg:py-6">
           <div className="pointer-events-auto lg:w-[54%]">
-            <p className="hero-core-rise flex w-fit items-center gap-2.5 rounded-full border border-line bg-panel/70 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-gold backdrop-blur">
-              <span className="relative flex size-2" aria-hidden="true">
-                <span className="absolute inline-flex size-full rounded-full bg-lavender opacity-75 motion-safe:animate-ping" />
-                <span className="relative inline-flex size-2 rounded-full bg-lavender" />
-              </span>
-              {hero.badge}
-            </p>
-
             <h1 className="mt-5 font-heading text-[2.6rem] font-bold leading-[1.04] tracking-[-0.045em] text-mist sm:text-6xl lg:text-[clamp(2.5rem,min(4.4vw,7.2vh),4.5rem)]">
               <span className="hero-core-rise block" style={{ animationDelay: "120ms" }}>{about.title}</span>
               <span className="hero-core-rise mt-2 block" style={{ animationDelay: "320ms" }}>

@@ -22,7 +22,7 @@ const solid = "min-h-11 items-center justify-center rounded-lg bg-lavender px-4 
 function Bubble({ from, children }: { from: "us" | "you"; children: React.ReactNode }) {
   return (
     <p className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${from === "us" ? "self-start rounded-bl-sm bg-elevated text-mist" : "self-end rounded-br-sm bg-lavender text-graphite"}`}>
-      <span className="sr-only">{from === "us" ? "ardbergai: " : "You: "}</span>
+      <span className="sr-only">{from === "us" ? "ArdbergAI: " : "You: "}</span>
       {children}
     </p>
   );

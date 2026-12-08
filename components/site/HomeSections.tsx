@@ -11,21 +11,22 @@ import { Faq } from "@/components/version2/sections/Faq";
 import { Finale } from "@/components/version2/sections/Finale";
 import { LetsBuild } from "@/components/version2/sections/LetsBuild";
 import { PageRail } from "@/components/version2/sections/PageRail";
+import { CompanyStory } from "@/components/nano/CompanyStory";
 
-export function HomeSections({ orbit = false }: { orbit?: boolean }) {
+export function HomeSections({ orbit = false, nanobots = false }: { orbit?: boolean; nanobots?: boolean }) {
   return (
     <>
       {/* `orbit` marks Palette3, which has its own hero, interactive sections and extras. */}
-      {orbit ? <HeroCore /> : <About />}
-      {orbit ? <IntroShowcase /> : <Intro />}
-      {orbit ? <ApproachJourney /> : <Approach />}
+      {orbit ? <HeroCore nanobots={nanobots} /> : <About />}
+      {nanobots ? <CompanyStory kind="intro" /> : orbit ? <IntroShowcase /> : <Intro />}
+      {nanobots ? <CompanyStory kind="approach" /> : orbit ? <ApproachJourney /> : <Approach />}
       {orbit ? <OfferRows /> : <Offer />}
       <Industries orbit={orbit} />
       {orbit ? (
         <>
           <Faq />
           <Finale />
-          <PageRail />
+          {!nanobots && <PageRail />}
         </>
       ) : (
         <LetsBuild />
