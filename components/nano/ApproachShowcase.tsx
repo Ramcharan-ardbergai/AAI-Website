@@ -57,9 +57,25 @@ export function ApproachShowcase() {
         return start;
       });
       const nextTimes = panels.map((panel, index) => {
-        const progress = clamp((window.innerHeight - starts[index]) / Math.max(1, window.innerHeight - top));
+        // Keep the scene developing during its pinned reading interval, not
+        // already complete when the panel first reaches the sticky position.
+        const leadIn = window.innerHeight * 0.04;
+        const progress = layered
+          ? clamp((top + leadIn - starts[index]) / Math.max(1, leadIn + gap * 0.85))
+          : clamp((window.innerHeight * 0.75 - starts[index]) / Math.max(1, window.innerHeight * 0.65));
         const cover = layered && index < panels.length - 1
           ? clamp((window.innerHeight - starts[index + 1]) / Math.max(1, window.innerHeight - top)) : 0;
+        
+        // Apply visual transformations based on scroll progress
+        const visual = panel.querySelector('.approach-showcase-visual') as HTMLElement;
+        if (visual) {
+          // Fade and slide visuals based on cover progress
+          const visualOpacity = 1;
+          const visualTranslateY = layered ? cover * 20 : 0; // Slide up slightly when covered
+          visual.style.opacity = String(visualOpacity);
+          visual.style.transform = `translateY(${visualTranslateY}px)`;
+        }
+        
         panel.style.setProperty("--showcase-scale", String(1 - cover * 0.06));
         panel.style.setProperty("--showcase-dim", String(cover * 0.42));
         return reduced ? 9 : 0.8 + progress * 8.2;
@@ -83,7 +99,11 @@ export function ApproachShowcase() {
   }, [layered, reduced]);
 
   return (
-    <section ref={root} id="approach" className="approach-showcase" data-layered={layered} aria-labelledby="approach-showcase-title">
+    <section ref={root} id="approach" className="approach-showcase relative" data-layered={layered} aria-labelledby="approach-showcase-title">
+      {/* Smooth blend from previous section */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-panel/80 via-graphite/30 to-transparent" aria-hidden="true" />
+      {/* Smooth transition to next section */}
+      <div className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-40 bg-gradient-to-b from-transparent via-graphite/20 to-panel/60" aria-hidden="true" />
       <Container>
         <header className="approach-showcase-heading">
           <Eyebrow>{approach.eyebrow}</Eyebrow>

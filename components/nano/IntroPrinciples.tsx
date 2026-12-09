@@ -88,7 +88,11 @@ export function IntroPrinciples() {
   };
 
   return (
-    <section ref={track} id="intro" className="intro-principles bg-panel" data-pinned={pinned} aria-labelledby="intro-principles-title">
+    <section ref={track} id="intro" className="intro-principles bg-panel relative" data-pinned={pinned} aria-labelledby="intro-principles-title">
+      {/* Smooth blend from previous section */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-graphite/60 via-graphite/20 to-transparent" aria-hidden="true" />
+      {/* Smooth transition to next section */}
+      <div className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-32 bg-gradient-to-b from-transparent to-graphite/40" aria-hidden="true" />
       <div ref={viewport} className="intro-principles-pin">
         <Container className="intro-principles-layout">
           <header className="intro-principles-heading">

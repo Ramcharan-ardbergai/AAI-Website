@@ -1,6 +1,7 @@
 import { Eyebrow, Section } from "@/components/version2/site/Section";
 import { IndustryExplorer } from "@/components/version2/sections/IndustryExplorer";
 import { IndustryOrbit } from "@/components/version2/sections/IndustryOrbit";
+import { ReactiveText } from "@/components/version2/sections/ReactiveText";
 import { industries } from "@/lib/version2-content";
 import { ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
@@ -14,7 +15,11 @@ export function Industries({ orbit = false }: { orbit?: boolean }) {
           <Eyebrow>{industries.eyebrow}</Eyebrow>
           <h2 className="mt-5 max-w-4xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
             <span className="block">{industries.titleLines[0]}</span>
-            <span className="mt-2 inline-block bg-lavender px-2 pb-1 text-graphite">{industries.titleLines[1]}</span>
+            <span className="mt-2 inline-block bg-lavender px-2 pb-1 text-graphite">
+              <ReactiveText strength={0.5} radius={160}>
+                {industries.titleLines[1]}
+              </ReactiveText>
+            </span>
           </h2>
         </div>
         <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{industries.description}</p>

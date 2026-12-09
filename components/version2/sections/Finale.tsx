@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRightIcon, CheckIcon, MessageCircleIcon } from "lucide-react";
 import { Container } from "@/components/version2/site/Container";
 import { Eyebrow } from "@/components/version2/site/Section";
@@ -9,6 +9,8 @@ import { contact, finale, site } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
 import { useMedia } from "./motion";
 import { startWordScene } from "./word-scene";
+import { useCursorTracking } from "./cursor-tracking";
+import { GlassCursor } from "./GlassCursor";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender";
 
@@ -16,8 +18,29 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
 export function Finale() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const gradientRef = useRef<HTMLDivElement>(null);
+  
   // Without motion the headline stays as ordinary text.
   const motion = useMedia("(prefers-reduced-motion: no-preference)");
+  const [gradientPosition, setGradientPosition] = useState({ x: 50, y: 35 });
+
+  // Track cursor for responsive background gradient
+  useCursorTracking(section, {
+    smoothing: 0.12,
+    boundToElement: true,
+    onUpdate: (pos) => {
+      if (motion && pos.isActive) {
+        // Convert normalized position to percentage (40-60% range for subtle effect)
+        const x = 50 + pos.normalizedX * 20;
+        const y = 35 + pos.normalizedY * 15;
+        setGradientPosition({ x, y });
+      } else if (!pos.isActive) {
+        // Return to default position when cursor leaves
+        setGradientPosition({ x: 50, y: 35 });
+      }
+    }
+  }, [motion]);
 
   useEffect(() => {
     if (!motion || !canvas.current || !stage.current) return;
@@ -26,12 +49,21 @@ export function Finale() {
   }, [motion]);
 
   return (
-    <section id="contact" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden border-t border-line bg-panel py-14 text-center">
+    <section ref={section} id="contact" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden border-t border-line bg-panel py-14 text-center">
+      
       <canvas ref={canvas} className={cn("pointer-events-none absolute inset-0 -z-10 size-full", !motion && "hidden")} aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_60%_50%_at_50%_35%,color-mix(in_srgb,var(--lavender)_16%,transparent),transparent_75%)]" aria-hidden="true" />
+      <div 
+        ref={gradientRef}
+        className="pointer-events-none absolute inset-0 -z-20 transition-[background-position] duration-300 ease-out" 
+        style={{
+          background: `radial-gradient(ellipse 60% 50% at ${gradientPosition.x}% ${gradientPosition.y}%, color-mix(in srgb, var(--lavender) 16%, transparent), transparent 75%)`
+        }}
+        aria-hidden="true" 
+      />
       <Container>
         <Eyebrow>{finale.eyebrow}</Eyebrow>
-        <div ref={stage} className="mx-auto mt-4 flex h-[clamp(11rem,34vh,20rem)] max-w-5xl items-center justify-center font-heading">
+        <div ref={stage} className="relative overflow-hidden mx-auto mt-4 flex h-[clamp(11rem,34vh,20rem)] max-w-5xl items-center justify-center font-heading">
+          <GlassCursor containerRef={stage} canvasRef={canvas} enabled={motion} />
           <h2 className={cn("text-4xl font-bold tracking-tight text-mist sm:text-7xl", motion && "opacity-0")}>{contact.title}</h2>
         </div>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">{contact.body}</p>

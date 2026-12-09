@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowDownIcon, ArrowUpRightIcon } from "lucide-react";
 import { Container } from "@/components/version2/site/Container";
 import { about, contact, hero } from "@/lib/version2-content";
 import { startIntelligenceCore } from "./intelligence-core";
+import { useCursorTracking } from "./cursor-tracking";
+import { ReactiveText } from "./ReactiveText";
 import "./HeroStory.css";
 
 const query = "(prefers-reduced-motion: no-preference)";
@@ -15,12 +17,39 @@ const subscribe = (update: () => void) => {
 };
 const getMotion = () => window.matchMedia(query).matches;
 
+// Split about.lead to isolate "connected intelligence" for reactive text
+const accentPhrase = "connected intelligence";
+const accentIndex = about.lead.indexOf(accentPhrase);
+const leadBefore = accentIndex > 0 ? about.lead.slice(0, accentIndex) : "";
+const leadAccent = accentIndex > 0 ? accentPhrase : "";
+const leadAfter = accentIndex > 0 ? about.lead.slice(accentIndex + accentPhrase.length) : about.lead;
+
 /** Intro and three chapters share a pinned stage; only scroll advances the story. */
 export function HeroStory() {
   const track = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const motion = useSyncExternalStore(subscribe, getMotion, () => false);
+  
+  const [auroraPosition, setAuroraPosition] = useState({ x: -12, y: -12 });
+
+  // Track cursor for responsive aurora blobs
+  useCursorTracking(track, {
+    smoothing: 0.1,
+    boundToElement: false,
+    onUpdate: (pos) => {
+      if (motion && pos.isActive) {
+        // Move aurora subtly based on cursor position
+        // Keep the original offset but shift slightly with cursor
+        const x = -12 + pos.normalizedX * 8;
+        const y = -12 + pos.normalizedY * 6;
+        setAuroraPosition({ x, y });
+      } else {
+        // Return to default position
+        setAuroraPosition({ x: -12, y: -12 });
+      }
+    }
+  }, [motion]);
 
   useEffect(() => {
     if (!canvas.current || !track.current || !viewport.current) return;
@@ -61,6 +90,47 @@ export function HeroStory() {
       }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const surface = viewport.current;
+    // Both input axes drive the same document-scroll timeline; vertical input
+    // remains native, so the page resumes normally after the sticky sequence.
+    const advance = (delta: number) => {
+      if (!motion || !track.current || !delta) return false;
+      const box = track.current.getBoundingClientRect();
+      const top = parseFloat(getComputedStyle(surface).top) || 64;
+      if (box.top > top + 2 || box.bottom < top + surface.clientHeight - 2) return false;
+      if (window.scrollY <= 0 && delta < 0) return false;
+      window.scrollBy({ top: delta, behavior: "instant" });
+      return true;
+    };
+    const wheel = (event: WheelEvent) => {
+      if (event.ctrlKey || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? surface.clientHeight : 1;
+      if (advance(event.deltaX * unit)) event.preventDefault();
+    };
+    let touch: { x: number; y: number; lastX: number; axis: "x" | "y" | null } | null = null;
+    const touchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1) { touch = null; return; }
+      const point = event.touches[0];
+      touch = { x: point.clientX, y: point.clientY, lastX: point.clientX, axis: null };
+    };
+    const touchMove = (event: TouchEvent) => {
+      if (!touch || event.touches.length !== 1) { touch = null; return; }
+      const point = event.touches[0];
+      const dx = point.clientX - touch.x;
+      const dy = point.clientY - touch.y;
+      if (!touch.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 8) touch.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (touch.axis === "x") {
+        const distance = Math.max(1, (track.current!.offsetHeight - surface.clientHeight) / (surface.clientWidth * 3));
+        if (advance((touch.lastX - point.clientX) * distance)) event.preventDefault();
+        touch.lastX = point.clientX;
+      }
+    };
+    const touchEnd = () => { touch = null; };
+    surface.addEventListener("wheel", wheel, { passive: false });
+    surface.addEventListener("touchstart", touchStart, { passive: true });
+    surface.addEventListener("touchmove", touchMove, { passive: false });
+    surface.addEventListener("touchend", touchEnd);
+    surface.addEventListener("touchcancel", touchEnd);
     const observer = new ResizeObserver(schedule);
     if (header) observer.observe(header);
     observer.observe(track.current);
@@ -73,6 +143,11 @@ export function HeroStory() {
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      surface.removeEventListener("wheel", wheel);
+      surface.removeEventListener("touchstart", touchStart);
+      surface.removeEventListener("touchmove", touchMove);
+      surface.removeEventListener("touchend", touchEnd);
+      surface.removeEventListener("touchcancel", touchEnd);
       engine.stop();
     };
   }, [motion]);
@@ -81,18 +156,32 @@ export function HeroStory() {
     <section ref={track} id="about" className="hero-story border-b border-line" data-motion={motion}>
       <div ref={viewport} className="hero-story-viewport">
         <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-          <div className="hero-core-aurora absolute -left-48 -top-48 size-[42rem] rounded-full bg-lavender/20 blur-[120px]" />
+          <div 
+            className="hero-core-aurora absolute size-[42rem] rounded-full bg-lavender/20 blur-[120px] transition-[top,left] duration-300 ease-out" 
+            style={{
+              left: `${auroraPosition.x}rem`,
+              top: `${auroraPosition.y}rem`
+            }}
+          />
           <div className="hero-core-aurora hero-core-aurora-late absolute -bottom-56 right-0 size-[38rem] rounded-full bg-gold/10 blur-[120px]" />
           <div className="hero-core-floor absolute inset-x-[-50%] bottom-0 h-1/2" />
         </div>
         <canvas ref={canvas} className="hero-story-canvas font-sans" aria-hidden="true" />
+        {/* Smooth gradient transition to next section */}
+        <div className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-32 bg-gradient-to-b from-transparent to-panel" aria-hidden="true" />
         <div className="hero-story-scene hero-story-intro">
         <Container className="hero-story-content">
           <div className="hero-story-copy">
             <h1 className="mt-5 font-heading text-[2.6rem] font-bold leading-[1.04] tracking-[-0.045em] text-mist sm:text-6xl lg:text-[clamp(2.5rem,min(4.4vw,7.2vh),4.5rem)]">
               <span className="hero-core-rise block" style={{ animationDelay: "120ms" }}>{about.title}</span>
               <span className="hero-core-rise mt-2 block" style={{ animationDelay: "320ms" }}>
-                <span className="hero-core-shine">{about.lead}</span>
+                <span className="hero-core-shine">
+                  {leadBefore}
+                  <ReactiveText className="text-lavender" strength={0.6} radius={180}>
+                    {leadAccent}
+                  </ReactiveText>
+                  {leadAfter}
+                </span>
               </span>
             </h1>
 

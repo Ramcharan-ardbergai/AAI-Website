@@ -223,3 +223,48 @@
   .nano-company > .site-header > .site-container { transition: none; }
   .nano-company .site-header details[open] > div { animation: none; }
 }
+/* Palette1 optical sizing: retain Barlow Condensed with a stronger reading scale. */
+.nano-company main p.text-base { font-size: 1.25rem; }
+.nano-company main p.text-lg { font-size: 1.375rem; }
+.nano-company main :is(p, ul).text-sm { font-size: 1rem; }
+.nano-company .hero-story-description { font-size: clamp(1.125rem, 1.75vw, 1.5rem); }
+.nano-company .intro-principles-heading > p:last-child { font-size: clamp(1.125rem, 1.8vw, 1.625rem); }
+.nano-company .intro-principles-reveal p { font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
+.nano-company .approach-showcase-description { font-size: clamp(1.125rem, 1.6vw, 1.375rem); }
+@media (min-width: 1024px) {
+  .nano-company .hero-story-intro h1 { font-size: clamp(3rem, min(5.2vw, 8.4vh), 5.25rem); }
+  .nano-company .intro-principles-heading h2 { font-size: clamp(2.75rem, 4.8vw, 4.75rem); }
+  .nano-company main h2.text-3xl { font-size: 4rem; }
+  .nano-company main h3.text-2xl { font-size: 2.25rem; }
+}
+@media (max-width: 1023px) and (min-height: 760px) {
+  .nano-company .hero-story-intro h1 { font-size: clamp(2.375rem, min(7vw, 6svh), 4rem); }
+}
+@media (max-width: 639px) {
+  .nano-company main p.text-base { font-size: 1.125rem; }
+  .nano-company main p.text-lg { font-size: 1.25rem; }
+  .nano-company main h2.text-3xl { font-size: 2.25rem; }
+  .nano-company main h3.text-2xl { font-size: 1.75rem; }
+}
+/* Preserve the fitted intro on short phones and landscape viewports. */
+@media (max-height: 700px) {
+  .nano-company .hero-story-intro p { font-size: .875rem; }
+}
+/* Complete the Palette1 reading scale in navigation and supporting controls. */
+.nano-company .site-header .text-sm,
+.nano-company nav[aria-label="Mobile"] .text-sm { font-size: 1.125rem; }
+.nano-company .site-header .text-xs { font-size: 1rem; line-height: 1.45; }
+.nano-company .site-header .nano-theme-trigger { font-size: 1rem; }
+.nano-company nav[aria-label="Mobile"] { font-size: 1.125rem; }
+.nano-company footer .text-sm,
+.nano-company main :is(a, button, div).text-sm { font-size: 1rem; }
+.nano-company main li.text-sm { font-size: 1rem; }
+@media (max-width: 360px) {
+  .nano-company .site-header .nano-theme-trigger { font-size: .875rem; }
+}
+/* Larger navigation labels use the compact menu until the full row has room. */
+@media (min-width: 1152px) and (max-width: 1279px) {
+  .nano-company .site-header nav[aria-label="Main"],
+  .nano-company .site-header .site-container > a[href="#contact"] { display: none; }
+  .nano-company .site-header button[aria-label="Open menu"] { display: inline-flex; }
+}

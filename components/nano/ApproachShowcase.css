@@ -1,4 +1,4 @@
-.approach-showcase { position: relative; padding-block: clamp(48px, 7vw, 104px); scroll-margin-top: 4rem; }
+.approach-showcase { position: relative; padding-block: clamp(48px, 7vw, 104px); scroll-margin-top: 4rem; background: var(--graphite); }
 .approach-showcase-heading { max-width: 58rem; margin-bottom: clamp(32px, 5vw, 72px); }
 .approach-showcase-heading h2 { margin-top: 1rem; font-size: clamp(2.5rem, 5vw, 5rem); line-height: 1.04; letter-spacing: -.04em; font-weight: 700; }
 .approach-showcase-heading > p:last-child { margin-top: 1.25rem; max-width: 54ch; font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.5; color: var(--muted); }
@@ -17,7 +17,7 @@
 .approach-showcase-number { color: var(--lavender); font-size: .85rem; letter-spacing: .15em; margin-bottom: 1.5rem; }
 .approach-showcase-copy h3 { font-size: clamp(2.5rem, 4.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; max-width: 13ch; }
 .approach-showcase-description { margin-top: 1.75rem; max-width: 34ch; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--muted); }
-.approach-showcase-visual { min-width: 0; width: 100%; margin: 0; background: radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--lavender) 16%, transparent), transparent 65%); }
+.approach-showcase-visual { min-width: 0; width: 100%; margin: 0; background: radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--lavender) 16%, transparent), transparent 65%); transition: opacity 0.3s ease-out, transform 0.3s ease-out; }
 .approach-showcase-visual figcaption { display: grid; min-height: 3em; align-items: center; text-align: center; font-size: clamp(1rem, 1.6vw, 1.4rem); font-weight: 600; line-height: 1.3; padding: .75rem; }
 .approach-showcase-visual figcaption > span:not(.sr-only) { grid-area: 1 / 1; }
 .approach-showcase-visual svg { display: block; width: 100%; aspect-ratio: 8 / 5; }
@@ -34,4 +34,10 @@
   .approach-showcase[data-layered] .approach-showcase-panel { position: relative; top: auto; }
   .approach-showcase-surface { transform: none; will-change: auto; }
   .approach-showcase-dim { display: none; }
+}
+
+/* Let each diagram unfold while its showcase is pinned and fully readable. */
+.approach-showcase[data-layered="true"] .approach-showcase-stack {
+  row-gap: 70svh;
+  padding-bottom: 70svh;
 }
