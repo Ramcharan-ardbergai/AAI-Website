@@ -1,7 +1,7 @@
 // All site copy lives here. Every TODO marks placeholder text to replace.
 
 export const site = {
-  name: "ardbergai",
+  name: "Ardbergai",
   domain: "ardbergai.com",
   location: "Hyderabad, India",
   // TODO: replace with the real contact address
@@ -10,8 +10,8 @@ export const site = {
 
 export const about = {
   // TODO: placeholder copy
-  title: "Every industry runs on complexity.",
-  lead: "We turn it into connected intelligence.",
+  title: "Complexity to",
+  lead: "connected intelligence.",
   scrollLabel: "Scroll down",
   columns: [
     {
@@ -34,14 +34,14 @@ export const about = {
 
 export const hero = {
   badge: "AI & software engineering",
-  body: "ardbergai designs and builds AI systems that join your data, tools and teams, so better decisions happen sooner.",
+  body: "Ardbergai designs and builds AI systems that join your data, tools and teams, so better decisions happen sooner.",
   secondaryCta: "See how we work",
   stagesLabel: "From possibility to reality",
   /** Names shown on the 3D network, one set for each of `about.columns`. */
   stageTags: [
-    ["Spreadsheets", "PDF archives", "Legacy ERP", "Email threads"],
-    ["Your data", "AI models", "Your software", "Your people"],
-    ["Clear answers", "Early warnings", "Faster decisions"],
+    ["Unstructured data", "Data silos", "Legacy APIs", "Batch ETL"],
+    ["Data pipelines", "Vector search", "LLM + RAG", "API integration"],
+    ["AI agents", "Real-time inference", "MLOps monitoring"],
   ],
 };
 
@@ -55,7 +55,7 @@ export const spotlight = {
 };
 
 export const intro = {
-  eyebrow: "Introducing ardbergai",
+  eyebrow: "Introducing Ardbergai",
   // TODO: placeholder copy
   title: "We started in life sciences, where AI has to be right.",
   body: "Today, we bring that same discipline to every industry.",
@@ -345,7 +345,6 @@ export const pageRail = [
   { id: "approach", label: "Approach" },
   { id: "offer", label: "Offer" },
   { id: "industries", label: "Industries" },
-  { id: "questions", label: "Questions" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -375,7 +374,7 @@ export const contactForm = {
 export const contactChat = {
   // TODO: placeholder copy
   launcher: "Chat with us",
-  title: "Chat with ardbergai",
+  title: "Chat with Ardbergai",
   subtitle: "Automated questions, not a live agent",
   switchPrompt: "Prefer to chat?",
   greeting: "Hi! A few quick questions and your message will be ready.",
@@ -423,7 +422,7 @@ type NavGroup = {
 export const navGroups: NavGroup[] = [
   {
     label: "What we do",
-    eyebrow: "Explore ardbergai",
+    eyebrow: "Explore Ardbergai",
     variant: "wide",
     featured: { label: "Overview", href: "/#about", id: "about", description: about.lead },
     items: [
@@ -447,7 +446,7 @@ export const navGroups: NavGroup[] = [
     eyebrow: "Get to know us",
     variant: "compact",
     items: [
-      { label: "About ardbergai", href: "/#intro", id: "intro" },
+      { label: "About Ardbergai", href: "/#intro", id: "intro" },
       { label: "Contact", href: "/#contact", id: "contact" },
     ],
   },

@@ -5,7 +5,7 @@ import { ArrowUpRightIcon, UserRoundIcon } from "lucide-react";
 import { Eyebrow, Section } from "@/components/version2/site/Section";
 import { offer, palette3OfferDetails } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
-import { offerScenes } from "@/components/version2/clips/offer";
+import { offerScreens } from "@/components/version2/clips/screens/services";
 import { follow, rest } from "./motion";
 import { Spotlight } from "./Spotlight";
 import "./Cards.css";
@@ -128,7 +128,7 @@ export function OfferShowcase() {
           lead: body,
           points: palette3OfferDetails[i].provide,
           note: palette3OfferDetails[i].bestFor,
-          scene: offerScenes[i],
+          scene: offerScreens[i],
           contact: { help: title.replace(/\.$/, "") },
         }))}
       />

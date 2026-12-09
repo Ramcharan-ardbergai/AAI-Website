@@ -108,7 +108,8 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     yaw += (targetYaw - yaw) * follow;
     pitch += (targetPitch - pitch) * follow;
 
-    const spin = time * 0.16 + yaw;
+    // A slow sway from side to side, not a full turn.
+    const spin = 0.5 + Math.sin(time * 0.25) * 0.18 + yaw * 0.5;
     const tilt = -0.32 + pitch;
     const project = ([x, y, z]: Point) => {
       const x1 = x * Math.cos(spin) - z * Math.sin(spin);
@@ -129,33 +130,6 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     glow.addColorStop(1, `${accent}00`);
     context.fillStyle = glow;
     context.fillRect(centre.x - radius * 1.7, centre.y - radius * 1.7, radius * 3.4, radius * 3.4);
-
-    // Orbits with a travelling light.
-    for (let orbit = 0; orbit < 3; orbit++) {
-      const lean = orbit * 1.05 - 0.9;
-      const at = (angle: number): Point => {
-        const r = 1.42 + orbit * 0.14;
-        return [Math.cos(angle) * r, Math.sin(angle) * r * Math.sin(lean) * 0.55, Math.sin(angle) * r * Math.cos(lean)];
-      };
-      context.globalAlpha = 0.16 + strength[1] * 0.12;
-      context.strokeStyle = accent;
-      context.lineWidth = 1;
-      context.beginPath();
-      for (let step = 0; step <= 72; step++) {
-        const point = project(at((step / 72) * Math.PI * 2));
-        if (step) context.lineTo(point.x, point.y);
-        else context.moveTo(point.x, point.y);
-      }
-      context.stroke();
-      for (let tail = 0; tail < 14; tail++) {
-        const point = project(at(time * (0.55 + orbit * 0.17) + orbit * 2 - tail * 0.035));
-        context.globalAlpha = (1 - tail / 14) * 0.9;
-        context.fillStyle = gold;
-        context.beginPath();
-        context.arc(point.x, point.y, (2.8 - tail * 0.15) * point.depth, 0, Math.PI * 2);
-        context.fill();
-      }
-    }
 
     // Each point glides to its place in the current shape, some sooner than others.
     now.forEach((point, i) => {

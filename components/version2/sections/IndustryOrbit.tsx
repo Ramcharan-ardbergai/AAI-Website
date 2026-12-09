@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CarFrontIcon, FactoryIcon, FlaskConicalIcon, HeartPulseIcon, LandmarkIcon, PlayIcon, RadioTowerIcon, ShoppingBagIcon, TruckIcon, WorkflowIcon, ZapIcon } from "lucide-react";
@@ -14,13 +14,6 @@ export const industryIcons = [FlaskConicalIcon, FactoryIcon, LandmarkIcon, ZapIc
 const count = industries.items.length;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Position of an industry on the orbit, in % of the square. The first sits at 12 o'clock. */
-const nodes = industries.items.map((_, i) => {
-  const angle = (i / count) * 2 * Math.PI - Math.PI / 2;
-  const at = (value: number) => Math.round((50 + 41 * value) * 100) / 100;
-  return { x: at(Math.cos(angle)), y: at(Math.sin(angle)) };
-});
-
 const motionQuery = "(prefers-reduced-motion: reduce)";
 const allowsMotion = () => !window.matchMedia(motionQuery).matches;
 const subscribeMotion = (onChange: () => void) => {
@@ -32,8 +25,8 @@ const subscribeMotion = (onChange: () => void) => {
 const roundButton = "flex size-11 items-center justify-center rounded-full border border-line text-mist transition-colors hover:border-lavender hover:text-lavender focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender";
 
 /**
- * Industries as an orbit around one connected core. Once on screen it travels
- * from industry to industry on its own (3 seconds each). Pointing at an icon or
+ * Industries as a numbered list beside the selected one. Once on screen it moves
+ * from industry to industry on its own (3 seconds each). Pointing at a
  * name shows it and holds the tour until the pointer leaves; clicking one stops
  * the tour.
  */
@@ -48,7 +41,6 @@ export function IndustryOrbit() {
   const touring = motion && !picked && inView && opened === null;
   const { title, body, signals } = industries.items[active];
   const detail = palette3IndustryDetails[active];
-  const ActiveIcon = industryIcons[active] ?? WorkflowIcon;
 
   const pick = (index: number) => {
     setActive((index + count) % count);
@@ -107,57 +99,36 @@ export function IndustryOrbit() {
         <span key={item.title} id={industryAnchor(item.title)} className="absolute top-0 scroll-mt-24" aria-hidden="true" />
       ))}
 
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="relative mx-auto aspect-square w-full max-w-[30rem]">
-          <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" fill="none" aria-hidden="true">
-            <circle cx="50" cy="50" r="41" className="stroke-line" strokeWidth=".3" />
-            <circle cx="50" cy="50" r="28" className="industry-orbit-ring stroke-line" strokeWidth=".35" strokeDasharray=".6 2.2" />
-            {nodes.map(({ x, y }, i) => (
-              <line key={i} x1="50" y1="50" x2={x} y2={y} className="stroke-line" strokeWidth=".25" />
-            ))}
-            <line x1={nodes[active].x} y1={nodes[active].y} x2="50" y2="50" className="industry-orbit-flow stroke-lavender" strokeWidth=".8" strokeLinecap="round" strokeDasharray="1.5 2.5" />
-            {motion && inView && nodes.map(({ x, y }, i) => (
-              <circle key={i} r={i === active ? 1.3 : 0.6} className={i === active ? "fill-gold" : "fill-lavender"}>
-                <animateMotion dur={i === active ? "1.1s" : "2.8s"} begin={`${i * -0.37}s`} repeatCount="indefinite" path={`M${x} ${y} L50 50`} />
-              </circle>
-            ))}
-            {motion && [0, 1].map((ring) => <circle key={ring} cx="50" cy="50" r="17" className="industry-orbit-pulse stroke-lavender" strokeWidth=".4" style={{ animationDelay: `${ring * -1.4}s` }} />)}
-            <circle cx="50" cy="50" r="17" className="fill-panel stroke-line" strokeWidth=".35" />
-            {/* Travels along the orbit to the next industry, then selects it. */}
-            {touring && (
-              <circle key={active} cx="50" cy="50" r="41" pathLength="360" strokeWidth="1.1" strokeLinecap="round" transform={`rotate(${(active * 360) / count - 90} 50 50)`} className="industry-orbit-travel stroke-lavender" style={{ animationPlayState: held ? "paused" : undefined }} onAnimationEnd={() => setActive((current) => (current + 1) % count)} />
-            )}
-          </svg>
-
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-            <ActiveIcon key={active} className="size-[16%] text-lavender animate-in fade-in zoom-in-50 duration-200" strokeWidth={1.25} />
-          </div>
-
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(18rem,0.78fr)_minmax(0,1fr)] lg:gap-16">
+        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-panel/30">
           {industries.items.map((item, i) => {
             const Icon = industryIcons[i] ?? WorkflowIcon;
+            const on = i === active;
             return (
-              <button
-                key={item.title}
-                type="button"
-                aria-label={item.title}
-                aria-pressed={i === active}
-                aria-haspopup="dialog"
-                onClick={() => show(i)}
-                {...pointing(i)}
-                className={cn(
-                  "group absolute flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[scale,background-color,border-color,color] duration-300 hover:z-10 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender sm:size-14",
-                  i === active ? "scale-115 border-lavender bg-lavender text-graphite" : "border-line bg-panel text-mist hover:scale-110 hover:border-lavender hover:text-lavender",
-                )}
-                style={{ left: `${nodes[i].x}%`, top: `${nodes[i].y}%` }}
-              >
-                <Icon className="size-5 sm:size-6" strokeWidth={1.5} aria-hidden="true" />
-                <span className="pointer-events-none absolute top-full mt-1.5 hidden whitespace-nowrap rounded-md border border-line bg-panel px-2 py-1 text-xs font-medium text-mist shadow-lg group-hover:block group-focus-visible:block" aria-hidden="true">
-                  {item.title}
-                </span>
-              </button>
+              <li key={item.title}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  aria-haspopup="dialog"
+                  onClick={() => show(i)}
+                  {...pointing(i)}
+                  className={cn(
+                    "relative flex min-h-14 w-full items-center gap-4 px-5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lavender",
+                    on ? "bg-lavender/10 text-mist" : "text-muted-foreground hover:bg-panel hover:text-mist",
+                  )}
+                >
+                  {on && <span className="absolute inset-y-0 left-0 w-0.5 bg-lavender" aria-hidden="true" />}
+                  <span className="font-mono text-[11px] font-bold">{pad(i + 1)}</span>
+                  <Icon className={cn("size-4 shrink-0", on && "text-lavender")} strokeWidth={1.5} aria-hidden="true" />
+                  <span className="flex-1 text-sm font-semibold">{item.title}</span>
+                  <ArrowRightIcon className={cn("size-4 text-lavender transition-opacity", on ? "opacity-100" : "opacity-0")} aria-hidden="true" />
+                  {/* Fills up, then the tour moves to the next industry. */}
+                  {on && touring && <span className="industry-orbit-travel absolute inset-x-0 bottom-0 h-0.5 origin-left bg-lavender" style={{ animationPlayState: held ? "paused" : undefined }} onAnimationEnd={() => setActive((current) => (current + 1) % count)} aria-hidden="true" />}
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ul>
 
         <div aria-live={picked ? "polite" : "off"} className="min-w-0">
           <div key={active} className="min-h-[23rem] animate-in fade-in slide-in-from-bottom-2 duration-200">
@@ -215,23 +186,6 @@ export function IndustryOrbit() {
           contact: { industry: item.title },
         }))}
       />
-
-      <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-1">
-        {industries.items.map((item, i) => (
-          <li key={item.title}>
-            <button
-              type="button"
-              aria-pressed={i === active}
-              aria-haspopup="dialog"
-                onClick={() => show(i)}
-              {...pointing(i)}
-              className={cn("min-h-9 border-b-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender", i === active ? "border-lavender text-mist" : "border-transparent text-muted-foreground hover:text-mist")}
-            >
-              {item.title}
-            </button>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

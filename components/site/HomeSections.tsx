@@ -5,9 +5,8 @@ import { IntroShowcase } from "@/components/version2/sections/IntroShowcase";
 import { Approach } from "@/components/version2/sections/Approach";
 import { ApproachJourney } from "@/components/version2/sections/ApproachJourney";
 import { Offer } from "@/components/version2/sections/Offer";
-import { OfferRows } from "@/components/version2/sections/OfferRows";
+import { OfferShowcase } from "@/components/version2/sections/OfferShowcase";
 import { Industries } from "@/components/version2/sections/Industries";
-import { Faq } from "@/components/version2/sections/Faq";
 import { Finale } from "@/components/version2/sections/Finale";
 import { LetsBuild } from "@/components/version2/sections/LetsBuild";
 import { PageRail } from "@/components/version2/sections/PageRail";
@@ -19,11 +18,10 @@ export function HomeSections({ orbit = false }: { orbit?: boolean }) {
       {orbit ? <HeroCore /> : <About />}
       {orbit ? <IntroShowcase /> : <Intro />}
       {orbit ? <ApproachJourney /> : <Approach />}
-      {orbit ? <OfferRows /> : <Offer />}
+      {orbit ? <OfferShowcase /> : <Offer />}
       <Industries orbit={orbit} />
       {orbit ? (
         <>
-          <Faq />
           <Finale />
           <PageRail />
         </>
