@@ -1,4 +1,4 @@
-/* Progress line of the Industries tour. */
+/* The gold signal that carries the Industries tour in to the core. */
 .industry-orbit-travel {
   animation: industry-orbit-travel 3s linear forwards;
 }
@@ -9,9 +9,69 @@
 
 @keyframes industry-orbit-travel {
   from {
-    transform: scaleX(0);
+    transform: translate(0, 0);
   }
   to {
-    transform: scaleX(1);
+    transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px));
+  }
+}
+
+/* The ring stroke that draws itself from the active node to the next one. */
+.industry-orbit-arc {
+  stroke-dasharray: 1 1;
+  animation: industry-orbit-arc 3s linear forwards;
+}
+
+@keyframes industry-orbit-arc {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Small signals drifting in along the idle spokes. */
+.industry-orbit-flow {
+  animation: industry-orbit-flow 4s ease-in-out infinite;
+}
+
+@keyframes industry-orbit-flow {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px));
+    opacity: 0;
+  }
+}
+
+/* A ring that leaves the core each time the industry changes. */
+.industry-orbit-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: industry-orbit-pulse 0.9s ease-out forwards;
+}
+
+@keyframes industry-orbit-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-orbit-pulse {
+    animation: none;
+    opacity: 0;
   }
 }

@@ -12,6 +12,21 @@ import "./IndustryOrbit.css";
 export const industryIcons = [FlaskConicalIcon, FactoryIcon, LandmarkIcon, ZapIcon, HeartPulseIcon, ShoppingBagIcon, TruckIcon, RadioTowerIcon, CarFrontIcon];
 
 const count = industries.items.length;
+/** Nine nodes on the outer ring, the first at twelve o'clock, going clockwise. `at(r)` is the point r units from the centre of a 100-unit square. */
+const nodes = industries.items.map((_, i) => {
+  const angle = ((-90 + (360 / count) * i) * Math.PI) / 180;
+  return { angle, at: (r: number) => ({ x: 50 + r * Math.cos(angle), y: 50 + r * Math.sin(angle) }) };
+});
+
+/** The stretch of the outer ring from node i clockwise to the next node. It draws itself as the tour waits. */
+const arc = (i: number) => {
+  const step = (Math.PI * 2) / count;
+  const from = nodes[i].angle + 0.2;
+  const to = nodes[i].angle + step - 0.2;
+  const point = (a: number) => `${50 + 40 * Math.cos(a)} ${50 + 40 * Math.sin(a)}`;
+  return `M ${point(from)} A 40 40 0 0 1 ${point(to)}`;
+};
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const motionQuery = "(prefers-reduced-motion: reduce)";
@@ -99,36 +114,90 @@ export function IndustryOrbit() {
         <span key={item.title} id={industryAnchor(item.title)} className="absolute top-0 scroll-mt-24" aria-hidden="true" />
       ))}
 
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(18rem,0.78fr)_minmax(0,1fr)] lg:gap-16">
-        <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-panel/30">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="relative mx-auto aspect-square w-full max-w-[34rem]" role="group" aria-label={industries.eyebrow}>
+          <svg viewBox="0 0 100 100" className="absolute inset-0 size-full" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="40" stroke="var(--line)" strokeWidth="0.3" />
+            <circle cx="50" cy="50" r="29" stroke="var(--line)" strokeWidth="0.3" strokeDasharray="0.3 1.4" strokeLinecap="round" />
+            <circle cx="50" cy="50" r="25" stroke="var(--lavender)" strokeOpacity="0.45" strokeWidth="0.5" />
+            {nodes.map((node, i) => (
+              <line key={i} x1={node.at(15).x} y1={node.at(15).y} x2={node.at(40).x} y2={node.at(40).y} stroke="var(--line)" strokeWidth="0.3" strokeOpacity={i === active ? 0 : 1} />
+            ))}
+            <circle cx="50" cy="50" r="15" fill="var(--panel)" stroke="var(--line)" strokeWidth="0.3" />
+            {/* The active spoke, with a gold signal travelling in to the core. */}
+            <line x1={nodes[active].at(34).x} y1={nodes[active].at(34).y} x2={nodes[active].at(15).x} y2={nodes[active].at(15).y} stroke="var(--lavender)" strokeWidth="0.7" strokeDasharray="1.6 1.2" />
+            {motion && nodes.map((node, i) => i !== active && (
+              <circle
+                key={i}
+                className="industry-orbit-flow"
+                cx={node.at(38).x}
+                cy={node.at(38).y}
+                r="0.8"
+                fill="var(--lavender)"
+                style={{ "--dx": node.at(16).x - node.at(38).x, "--dy": node.at(16).y - node.at(38).y, animationDelay: `${-((i * 1.3) % 4)}s` } as React.CSSProperties}
+              />
+            ))}
+            <circle key={`pulse-${active}`} className="industry-orbit-pulse" cx="50" cy="50" r="15" stroke="var(--lavender)" strokeWidth="0.5" />
+            <path
+              key={`arc-${active}-${touring}`}
+              d={arc(active)}
+              pathLength={1}
+              className={touring ? "industry-orbit-arc" : undefined}
+              stroke="var(--mist, #fff)"
+              strokeOpacity="0.85"
+              strokeWidth="0.7"
+              strokeLinecap="round"
+              strokeDasharray={touring ? undefined : "0.12 1"}
+              style={{ animationPlayState: held ? "paused" : undefined }}
+            />
+            <circle
+              key={`${active}-${touring}`}
+              className={touring ? "industry-orbit-travel" : undefined}
+              cx={nodes[active].at(33).x}
+              cy={nodes[active].at(33).y}
+              r="1.3"
+              fill="var(--gold)"
+              style={{
+                "--dx": nodes[active].at(17).x - nodes[active].at(33).x,
+                "--dy": nodes[active].at(17).y - nodes[active].at(33).y,
+                transform: touring ? undefined : `translate(${(nodes[active].at(24).x - nodes[active].at(33).x)}px, ${(nodes[active].at(24).y - nodes[active].at(33).y)}px)`,
+                animationPlayState: held ? "paused" : undefined,
+              } as React.CSSProperties}
+              onAnimationEnd={() => setActive((current) => (current + 1) % count)}
+            />
+          </svg>
+
+          <div key={active} className="pointer-events-none absolute left-1/2 top-1/2 flex size-[26%] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-lavender animate-in fade-in zoom-in-95 duration-300" aria-hidden="true">
+            {(() => {
+              const Icon = industryIcons[active] ?? WorkflowIcon;
+              return <Icon className="size-1/2" strokeWidth={1.25} />;
+            })()}
+          </div>
+
           {industries.items.map((item, i) => {
             const Icon = industryIcons[i] ?? WorkflowIcon;
             const on = i === active;
+            const { x, y } = nodes[i].at(40);
             return (
-              <li key={item.title}>
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  aria-haspopup="dialog"
-                  onClick={() => show(i)}
-                  {...pointing(i)}
-                  className={cn(
-                    "relative flex min-h-14 w-full items-center gap-4 px-5 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-lavender",
-                    on ? "bg-lavender/10 text-mist" : "text-muted-foreground hover:bg-panel hover:text-mist",
-                  )}
-                >
-                  {on && <span className="absolute inset-y-0 left-0 w-0.5 bg-lavender" aria-hidden="true" />}
-                  <span className="font-mono text-[11px] font-bold">{pad(i + 1)}</span>
-                  <Icon className={cn("size-4 shrink-0", on && "text-lavender")} strokeWidth={1.5} aria-hidden="true" />
-                  <span className="flex-1 text-sm font-semibold">{item.title}</span>
-                  <ArrowRightIcon className={cn("size-4 text-lavender transition-opacity", on ? "opacity-100" : "opacity-0")} aria-hidden="true" />
-                  {/* Fills up, then the tour moves to the next industry. */}
-                  {on && touring && <span className="industry-orbit-travel absolute inset-x-0 bottom-0 h-0.5 origin-left bg-lavender" style={{ animationPlayState: held ? "paused" : undefined }} onAnimationEnd={() => setActive((current) => (current + 1) % count)} aria-hidden="true" />}
-                </button>
-              </li>
+              <button
+                key={item.title}
+                type="button"
+                aria-label={item.title}
+                aria-pressed={on}
+                aria-haspopup="dialog"
+                onClick={() => show(i)}
+                {...pointing(i)}
+                style={{ left: `${x}%`, top: `${y}%` }}
+                className={cn(
+                  "absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender",
+                  on ? "size-[14%] border-lavender bg-lavender text-graphite" : "size-[12%] border-line bg-panel text-mist hover:border-lavender hover:text-lavender",
+                )}
+              >
+                <Icon className="size-[40%]" strokeWidth={1.5} aria-hidden="true" />
+              </button>
             );
           })}
-        </ul>
+        </div>
 
         <div aria-live={picked ? "polite" : "off"} className="min-w-0">
           <div key={active} className="min-h-[23rem] animate-in fade-in slide-in-from-bottom-2 duration-200">
