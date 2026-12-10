@@ -28,7 +28,7 @@ export function ThemeFrame({ children }: { children: ReactNode }) {
   const version = pathname.startsWith("/palette3") ? 3 : 1;
 
   return (
-    <div className={`${isPalette1 ? `nano-company nano-company-${palette}` : `palette-${palette}`} flex min-h-screen flex-1 flex-col bg-background text-foreground`}>
+    <div className={`${isPalette1 ? `nano-company nano-company-${palette}` : `orbit-world palette-${palette}`} flex min-h-screen flex-1 flex-col bg-background text-foreground`}>
       <Header palette={palette} version={version} />
       <main className="flex-1">{children}</main>
       <Footer />

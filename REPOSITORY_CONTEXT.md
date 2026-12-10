@@ -57,7 +57,7 @@ The dialog intercepts eligible `#contact` and contact-email links, except links 
 | File | Responsibility |
 | --- | --- |
 | NanoHome.tsx | Palette2 composition; retained AB option is no longer routed |
-| NanoChrome.tsx | `NanoHeader` and `NanoFooter`, section links and design menu |
+| NanoChrome.tsx | `NanoHeader` and `NanoFooter`, section links and the shared Palettes menu |
 | AbFieldHero.tsx | AB hero copy, canvas, actions and control |
 | AbFieldCanvas.tsx | AB particle-field rendering |
 | AbFieldControl.tsx | Dispatches `ab-field-toggle` to disperse/reform particles |
@@ -66,7 +66,7 @@ The dialog intercepts eligible `#contact` and contact-email links, except links 
 | ApproachScene.tsx | Nano approach narrative and animation stages |
 | IndustryPicker.tsx | Nine industry tabs, hash selection and motion-aware automatic progression |
 | industry-masks.ts | Industry shapes for particle formations |
-| ThemePicker.tsx | Color inputs and Lab/Sage/Clay/Midnight/Terminal/Ocean presets |
+| ThemePicker.tsx | Shared `COMBOS` (Graphite/Brand violet/Signal blue/Deep navy) and color editor with Lab/Sage/Clay/Midnight/Terminal/Ocean presets for Palette1-4; opened from `components/site/PalettesMenu.tsx` |
 | nano.css, AbFieldHero.css | Nano layout, tokens and hero styles |
 
 The theme editor appears on Palette2 and all Palette1 routes. Palette2 retains localStorage key `nano-theme` and `.nano-world` variables. Palette1 uses `company-theme-<slug>` storage, RGB/hex inputs, and scoped `.nano-company` overrides that also reach portalled dialogs; reset restores route defaults. Both dispatch `nano-theme` so canvas colors refresh. The swarm uses `data-swarm` and anchor attributes to locate formations.

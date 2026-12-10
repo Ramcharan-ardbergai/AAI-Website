@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 
 /**
- * Palette playground: every colour in the nano world is a CSS variable on
- * .nano-world. This dropdown overrides them live (and remembers the choice
- * in this browser). The swarm re-reads its colours on "nano-theme".
+ * Custom colour editor, shared by all four palettes. It overrides the page's
+ * CSS variables live and remembers the choice in this browser. Canvases
+ * re-read their colours on "nano-theme".
  */
 const ROLES = [
   { key: "--violet", label: "Primary", hint: "Accent, charged bots, links" },
@@ -33,7 +33,7 @@ const DEFAULTS: Palette = {
 };
 
 /** Suggested palettes: three light, three dark. */
-export const PRESETS: { name: string; palette: Palette }[] = [
+const PRESETS: { name: string; palette: Palette }[] = [
   { name: "Lab", palette: DEFAULTS },
   {
     // Aman wellness branding (Behance 204338099): muted sage, warm cream,
@@ -100,14 +100,69 @@ export const PRESETS: { name: string; palette: Palette }[] = [
   },
 ];
 
-const STORAGE = "nano-theme";
+/** The colour combinations offered under every palette (Palette3's themes). */
+export const COMBOS: { slug: "graphite" | "violet" | "signal" | "navy"; name: string; palette: Palette }[] = [
+  {
+    slug: "graphite",
+    name: "Graphite",
+    palette: { "--violet": "#a47fe3", "--violet-deep": "#946fd8", "--ink": "#eceef0", "--ink-soft": "#b9bec8", "--logo": "", "--ground": "#1c1e22", "--ground-deep": "#26282e" },
+  },
+  {
+    slug: "violet",
+    name: "Brand violet",
+    palette: { "--violet": "#51349a", "--violet-deep": "#302578", "--ink": "#1b1b27", "--ink-soft": "#5f6472", "--logo": "", "--ground": "#f8f9fb", "--ground-deep": "#eee9f7" },
+  },
+  {
+    slug: "signal",
+    name: "Signal blue",
+    palette: { "--violet": "#1f5fd6", "--violet-deep": "#174cb0", "--ink": "#090b0f", "--ink-soft": "#687280", "--logo": "", "--ground": "#f8f8f6", "--ground-deep": "#eef2f8" },
+  },
+  {
+    slug: "navy",
+    name: "Deep navy",
+    palette: { "--violet": "#2563a8", "--violet-deep": "#1b4f89", "--ink": "#0d3259", "--ink-soft": "#526d82", "--logo": "", "--ground": "#f5f8fa", "--ground-deep": "#e8f2f8" },
+  },
+];
 
-/** Remember a palette so the picker applies it the next time it mounts. */
-export function savePalette(palette: Palette) {
+export type Design = 1 | 2 | 3 | 4;
+
+/** Where a palette's colours are remembered. Palette1 and 3 keep one per theme page. */
+function storageKeyFor(design: Design, themeKey = "graphite") {
+  if (design === 1) return `company-theme-${themeKey}`;
+  if (design === 3) return `orbit-theme-${themeKey}`;
+  return design === 2 ? "nano-theme" : "nano-theme-4";
+}
+
+const OPEN_EVENT = "open-colour-editor";
+const SELECT_EVENT = "select-colour-preset";
+const OPEN_FLAG = "open-colour-editor";
+
+type Selection = { key: string; palette: Palette | null };
+
+/** Open the colour editor now, or as soon as the target page's editor mounts. */
+export function openColourEditor(onThisPage: boolean) {
+  if (onThisPage) window.dispatchEvent(new Event(OPEN_EVENT));
+  else sessionStorage.setItem(OPEN_FLAG, "1");
+}
+
+/** Give a palette new colours (null = its own), whether or not it is showing. */
+export function selectColours(design: Design, themeKey: string, palette: Palette | null) {
+  const key = storageKeyFor(design, themeKey);
   try {
-    localStorage.setItem(STORAGE, JSON.stringify(palette));
+    if (palette) localStorage.setItem(key, JSON.stringify(palette));
+    else localStorage.removeItem(key);
   } catch {
-    /* storage unavailable: still applies for this visit */
+    /* storage unavailable: still applies if the page is showing */
+  }
+  window.dispatchEvent(new CustomEvent<Selection>(SELECT_EVENT, { detail: { key, palette } }));
+}
+
+/** The remembered colours as stored text, or null when the palette uses its own. */
+export function savedColours(design: Design, themeKey = "graphite") {
+  try {
+    return localStorage.getItem(storageKeyFor(design, themeKey));
+  } catch {
+    return null;
   }
 }
 
@@ -122,22 +177,32 @@ function apply(palette: Palette) {
   window.dispatchEvent(new Event("nano-theme"));
 }
 
+/** Drop any override so the page shows its stylesheet colours again. */
+function clear() {
+  const world = document.querySelector<HTMLElement>(".nano-world");
+  for (const { key } of ROLES) world?.style.removeProperty(key);
+  document.documentElement.style.background = "";
+  window.dispatchEvent(new Event("nano-theme"));
+}
+
 /** Effective colour of a role (the logo follows Text until set). */
 const shown = (palette: Palette, key: Key) => palette[key] || (key === "--logo" ? palette["--ink"] : "");
 
-export function ThemePicker({ company = false, themeKey = "graphite" }: { company?: boolean; themeKey?: string }) {
+export function ThemePicker({ design, themeKey = "graphite" }: { design: Design; themeKey?: string }) {
   const [open, setOpen] = useState(false);
   const [palette, setPalette] = useState<Palette>(DEFAULTS);
   const [active, setActive] = useState<Key>("--violet");
   const ref = useRef<HTMLDivElement>(null);
   const defaults = useRef<Palette>(DEFAULTS);
   const [custom, setCustom] = useState(false);
-  const storageKey = company ? `company-theme-${themeKey}` : STORAGE;
+  // Palette1 and 3 are recoloured with a style rule; 2 and 4 on .nano-world.
+  const scoped = design === 1 || design === 3;
+  const storageKey = storageKeyFor(design, themeKey);
 
   // Restore a saved palette once on mount.
   useEffect(() => {
     let saved: Palette | null = null;
-    if (company) {
+    if (scoped) {
       const world = document.querySelector<HTMLElement>("main")?.parentElement;
       if (world) {
         const style = getComputedStyle(world);
@@ -163,24 +228,47 @@ export function ThemePicker({ company = false, themeKey = "graphite" }: { compan
     } catch {
       saved = null;
     }
-    if (company) {
-      setPalette(saved ?? defaults.current);
-      setCustom(Boolean(saved));
-    } else if (saved) {
-      apply(saved);
-      setPalette(saved);
-    }
-    // Don't leave this page's ground colour behind on the Palette1 routes.
+    setPalette(saved ?? defaults.current);
+    setCustom(Boolean(saved));
+    if (!scoped && saved) apply(saved);
+    // Palette2 and 4 share an element, so don't leave colours behind.
     return () => {
-      if (!company) document.documentElement.style.background = "";
+      if (!scoped) clear();
     };
-  }, [company, storageKey]);
+  }, [scoped, storageKey]);
 
   useEffect(() => {
-    if (!company) return;
+    if (!scoped) return;
     const frame = requestAnimationFrame(() => window.dispatchEvent(new Event("nano-theme")));
     return () => cancelAnimationFrame(frame);
-  }, [company, palette, custom]);
+  }, [scoped, palette, custom]);
+
+  // The header's Palettes menu opens this editor and picks colour combinations.
+  useEffect(() => {
+    const show = () => {
+      sessionStorage.removeItem(OPEN_FLAG);
+      setOpen(true);
+    };
+    const select = (event: Event) => {
+      const { key, palette: next } = (event as CustomEvent<Selection>).detail;
+      if (key !== storageKey) return;
+      setPalette(next ?? defaults.current);
+      setCustom(Boolean(next));
+      if (scoped) return;
+      if (next) apply(next);
+      else clear();
+    };
+    const frame = requestAnimationFrame(() => {
+      if (sessionStorage.getItem(OPEN_FLAG)) show();
+    });
+    window.addEventListener(OPEN_EVENT, show);
+    window.addEventListener(SELECT_EVENT, select);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener(OPEN_EVENT, show);
+      window.removeEventListener(SELECT_EVENT, select);
+    };
+  }, [scoped, storageKey]);
 
   // Close when clicking outside or pressing Escape.
   useEffect(() => {
@@ -199,57 +287,42 @@ export function ThemePicker({ company = false, themeKey = "graphite" }: { compan
 
   const update = (next: Palette) => {
     setPalette(next);
-    if (company) {
-      setCustom(true);
-      try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* session-only colors */ }
-    } else {
-      apply(next);
-      savePalette(next);
+    setCustom(true);
+    if (!scoped) apply(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      /* session-only colours */
     }
   };
 
   const setColor = (value: string) => update({ ...palette, [active]: value });
 
-  const reset = () => {
-    if (company) {
-      setPalette(defaults.current);
-      setCustom(false);
-    } else update(DEFAULTS);
-    try {
-      localStorage.removeItem(storageKey);
-    } catch {
-      /* ignore */
-    }
-  };
+  const reset = () => selectColours(design, themeKey, null);
+
+  const world = design === 1 ? ".nano-company.nano-company" : ".orbit-world.orbit-world";
 
   return (
     <div className="nano-theme" ref={ref}>
-      {company && custom && <style>{`.nano-company.nano-company {
+      {scoped && custom && <style>{`${world} {
         --lavender: ${palette["--violet"]}; --lavender-hover: ${palette["--violet-deep"]};
         --gold: ${palette["--violet"]}; --mist: ${palette["--ink"]}; --muted: ${palette["--ink-soft"]};
         --graphite: ${palette["--ground"]}; --panel: ${palette["--ground-deep"]}; --elevated: ${palette["--ground-deep"]};
         --company-logo: ${shown(palette, "--logo")};
         --line: color-mix(in srgb, ${palette["--ink"]} 20%, ${palette["--ground"]});
-      }`}</style>}
-      <button
-        type="button"
-        className="nano-theme-trigger"
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        onClick={() => setOpen((o) => !o)}
-      >
-        <span className="nano-theme-dots" aria-hidden="true">
-          <span style={{ background: palette["--violet"] }} />
-          <span style={{ background: palette["--ink"] }} />
-          <span style={{ background: palette["--ground"] }} />
-        </span>
-        {company ? "RGB colors" : "Palette2"}
-        <span aria-hidden="true">▾</span>
-      </button>
-
+        --background: var(--graphite); --foreground: var(--mist);
+        --primary: var(--lavender); --primary-foreground: var(--graphite);
+        --secondary: var(--panel); --secondary-foreground: var(--mist); --muted-foreground: var(--muted);
+        --accent: var(--elevated); --accent-foreground: var(--mist);
+        --popover: var(--panel); --popover-foreground: var(--mist);
+        --border: var(--line); --input: var(--line); --ring: var(--lavender);
+      }
+      ${design === 3 ? `${world} .site-logo-mark { display: none; }
+      ${world} .company-logo-mark { display: block; width: 34px; height: 24px; flex-shrink: 0;
+        background: var(--company-logo); mask: url('/logo.png') center / contain no-repeat; }` : ""}`}</style>}
       {open && (
         <div className="nano-theme-panel" role="dialog" aria-label="Theme colours">
-          {company && <button type="button" className="company-colors-close" onClick={() => setOpen(false)}>Close colors ×</button>}
+          <button type="button" className="company-colors-close" onClick={() => setOpen(false)}>Close colors ×</button>
           <ul className="nano-theme-roles">
             {ROLES.map((role) => (
               <li key={role.key}>
@@ -276,17 +349,6 @@ export function ThemePicker({ company = false, themeKey = "graphite" }: { compan
               <span>Hex</span>
               <HexColorInput color={shown(palette, active)} onChange={setColor} prefixed />
             </label>
-            {company && <div className="company-rgb-inputs">
-              {["R", "G", "B"].map((channel, index) => (
-                <label key={channel}>{channel}<input aria-label={`${channel} channel`} type="number" min={0} max={255}
-                  value={parseInt(shown(palette, active).slice(1 + index * 2, 3 + index * 2), 16) || 0}
-                  onChange={(event) => {
-                    const value = Math.max(0, Math.min(255, Math.round(Number(event.target.value))));
-                    const hex = shown(palette, active);
-                    setColor(hex.slice(0, 1 + index * 2) + value.toString(16).padStart(2, "0") + hex.slice(3 + index * 2));
-                  }} /></label>
-              ))}
-            </div>}
             <button type="button" className="nano-theme-reset" onClick={reset}>
               Reset to default
             </button>

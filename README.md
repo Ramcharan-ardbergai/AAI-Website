@@ -32,7 +32,8 @@ PowerShell users whose execution policy blocks npm.ps1 can use `npm.cmd` instead
 | Route-aware page shell | `components/site/ThemeFrame.tsx` |
 | Palette1 nano colors and visual styling | `components/nano/company.css` |
 | Palette1 scroll-driven introduction and approach | `components/nano/CompanyStory.tsx` |
-| Palette1 and Palette2 color editor | `components/nano/ThemePicker.tsx` |
+| Header "Palettes" dropdown (Palette1–4) | `components/site/PalettesMenu.tsx` |
+| Color combinations and custom color editor (all palettes) | `components/nano/ThemePicker.tsx` |
 | Palette2 layout and swarm | `components/nano/NanoHome.tsx`, `nano.css`, `swarm.ts` |
 | Palette3 colors | `app/globals.css` |
 | Palette labels and route metadata | `lib/palettes.ts` |

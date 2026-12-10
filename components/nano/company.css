@@ -117,8 +117,13 @@
 .nano-company > header .site-container { gap: 12px; }
 .nano-company > header { z-index: 45; }
 .company-colors-close { grid-column: 1 / -1; justify-self: end; padding: 6px 8px; color: var(--mist); cursor: pointer; }
+.nano-world .company-colors-close { color: var(--ink); }
+/* Palette3 names its colours differently from the editor's stylesheet. */
+.orbit-world .nano-theme-panel {
+  --ground: var(--graphite); --ground-deep: var(--panel);
+  --ink: var(--mist); --ink-soft: var(--muted);
+}
 .nano-company #about { min-height: min(850px, calc(100svh - 64px)); }
-.nano-company .nano-theme { flex-shrink: 0; }
 .nano-company .nano-theme-panel {
   position: fixed;
   top: 72px;
@@ -127,12 +132,6 @@
   max-height: calc(100dvh - 88px);
   overflow-y: auto;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-}
-.company-rgb-inputs { display: flex; gap: 8px; }
-.company-rgb-inputs label { flex: 1; min-width: 0; font-size: 12px; }
-.company-rgb-inputs input {
-  width: 100%; padding: 6px; margin-top: 4px;
-  border: 1px solid var(--line); background: var(--panel); color: var(--mist);
 }
 .company-logo-mark { display: none; }
 .nano-company .site-logo-mark { display: none; }
