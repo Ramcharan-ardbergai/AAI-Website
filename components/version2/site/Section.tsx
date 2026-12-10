@@ -22,7 +22,7 @@ export function Section({ tone = "light", className, children, ...props }: Secti
 export function Eyebrow({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn("font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold", className)}
+      className={cn("section-eyebrow font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold", className)}
       {...props}
     />
   );

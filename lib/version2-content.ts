@@ -269,6 +269,18 @@ export const palette3IndustryDetails = [
   },
 ] as const;
 
+/** Palette3 blog teasers. TODO: replace with real posts and link them. */
+export const blog = {
+  eyebrow: "Blog",
+  title: "Ideas from our work.",
+  status: "Coming soon",
+  posts: [
+    { topic: "Getting started", title: "How to choose your first AI project", summary: "What makes a problem worth solving first, and how to tell when the data is ready for it." },
+    { topic: "Data", title: "Connecting knowledge that lives in many places", summary: "Practical ways to bring files, tools and team know-how into one system people can search." },
+    { topic: "Adoption", title: "Building AI your team will actually use", summary: "Why fitting into daily work matters as much as the model behind the answer." },
+  ],
+};
+
 /** Copy for the Palette3 project sketcher. */
 export const sketcher = {
   eyebrow: "Project sketcher",

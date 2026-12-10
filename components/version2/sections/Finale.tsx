@@ -15,7 +15,7 @@ import { GlassCursor } from "./GlassCursor";
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender";
 
 /** Palette3 closing call: the headline is written in points of light. */
-export function Finale() {
+export function Finale({ singleLine = false }: { singleLine?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
@@ -44,9 +44,9 @@ export function Finale() {
 
   useEffect(() => {
     if (!motion || !canvas.current || !stage.current) return;
-    const scene = startWordScene(canvas.current, stage.current, contact.title);
+    const scene = startWordScene(canvas.current, stage.current, contact.title, singleLine);
     return () => scene.stop();
-  }, [motion]);
+  }, [motion, singleLine]);
 
   return (
     <section ref={section} id="contact" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden border-t border-line bg-panel py-14 text-center">
@@ -64,7 +64,7 @@ export function Finale() {
         <Eyebrow>{finale.eyebrow}</Eyebrow>
         <div ref={stage} className="relative overflow-hidden mx-auto mt-4 flex h-[clamp(11rem,34vh,20rem)] max-w-5xl items-center justify-center font-heading">
           <GlassCursor containerRef={stage} canvasRef={canvas} enabled={motion} />
-          <h2 className={cn("text-4xl font-bold tracking-tight text-mist sm:text-7xl", motion && "opacity-0")}>{contact.title}</h2>
+          <h2 className={cn("text-4xl font-bold tracking-tight text-mist sm:text-7xl", singleLine && "whitespace-nowrap", motion && "opacity-0")}>{contact.title}</h2>
         </div>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">{contact.body}</p>
 

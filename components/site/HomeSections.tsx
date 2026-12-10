@@ -6,6 +6,7 @@ import { Approach } from "@/components/version2/sections/Approach";
 import { ApproachJourney } from "@/components/version2/sections/ApproachJourney";
 import { Offer } from "@/components/version2/sections/Offer";
 import { OfferRows } from "@/components/version2/sections/OfferRows";
+import { Blog } from "@/components/version2/sections/Blog";
 import { Faq } from "@/components/version2/sections/Faq";
 import { OfferShowcase } from "@/components/version2/sections/OfferShowcase";
 import { Industries } from "@/components/version2/sections/Industries";
@@ -23,11 +24,12 @@ export function HomeSections({ orbit = false, nanobots = false }: { orbit?: bool
       {nanobots ? <IntroPrinciples /> : orbit ? <IntroShowcase /> : <Intro />}
       {nanobots ? <ApproachShowcase /> : orbit ? <ApproachJourney /> : <Approach />}
       {orbit ? (nanobots ? <OfferRows /> : <OfferShowcase />) : <Offer />}
-      <Industries orbit={orbit} />
+      <Industries orbit={orbit} gallery={orbit && !nanobots} />
+      {orbit && !nanobots && <Blog />}
       {orbit ? (
         <>
           {nanobots && <Faq />}
-          <Finale />
+          <Finale singleLine={!nanobots} />
           {!nanobots && <PageRail />}
         </>
       ) : (

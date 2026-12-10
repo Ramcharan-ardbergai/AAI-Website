@@ -1,0 +1,31 @@
+/*
+ * One scale for every section's small label ("Our approach") and the heading
+ * under it ("From cluster to clarity."), on all palettes. Adjust sizes here.
+ */
+:root {
+  --section-label-size: clamp(1rem, 1.5vw, 1.375rem);
+  --section-title-size: clamp(1.875rem, 3.6vw, 3.5rem);
+}
+
+/* The doubled :root outranks the per-section and per-palette sizes. */
+:root:root :is(.section-eyebrow, .hero-story-label, .nano-label:has(+ .nano-h2)) {
+  font-size: var(--section-label-size);
+  line-height: 1.4;
+}
+
+:root:root main :is(
+  .section-eyebrow + h2,
+  .section-eyebrow + div h2,
+  .nano-label + .nano-h2,
+  .hero-story-label + h2,
+  h2.nano-h1
+) {
+  font-size: var(--section-title-size);
+  line-height: 1.12;
+}
+
+/* Step titles stay below the section heading in size. */
+:root:root main .approach-showcase-copy h3 {
+  font-size: clamp(1.625rem, 2.8vw, 2.75rem);
+  line-height: 1.12;
+}

@@ -145,3 +145,9 @@
     right: 12px;
   }
 }
+
+/* Palette3's wider logo must leave room for this menu and the hamburger. */
+@media (max-width: 430px) {
+  .orbit-world .site-header .site-container { gap: 8px; }
+  .orbit-world .site-header .site-brand-name { font-size: 21px; }
+}

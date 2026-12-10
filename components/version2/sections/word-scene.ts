@@ -37,7 +37,7 @@ function wrap(words: string[], count: number) {
   return lines;
 }
 
-export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, headline: string) {
+export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, headline: string, singleLine = false) {
   const context = canvas.getContext("2d");
   const sheet = document.createElement("canvas");
   const pen = sheet.getContext("2d", { willReadFrequently: true });
@@ -83,7 +83,7 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
     const parts = headline.trim().split(/\s+/);
     pen.font = `800 100px ${family}`;
     let best = { size: 0, lines: [headline] };
-    for (let count = 1; count <= Math.min(4, parts.length); count++) {
+    for (let count = 1; count <= (singleLine ? 1 : Math.min(4, parts.length)); count++) {
       const lines = wrap(parts, count);
       const widest = Math.max(...lines.map((line) => pen.measureText(line).width));
       const size = Math.min(150, (w * 0.96 * 100) / widest, (h * 0.96) / (lines.length * 1.08));

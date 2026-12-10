@@ -10,6 +10,7 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import "@/components/nano/nano.css";
 import "@/components/nano/company.css";
+import "./section-headings.css";
 
 export function ThemeFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();

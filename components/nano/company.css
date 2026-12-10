@@ -110,7 +110,9 @@
 }
 
 /* Use the viewport width, with a small readable gutter rather than a narrow column. */
-.nano-company .site-container {
+/* Palette3 (.orbit-world) fills the width the same way. */
+.nano-company .site-container,
+.orbit-world .site-container {
   max-width: none;
   padding-inline: clamp(16px, 3vw, 64px);
 }
