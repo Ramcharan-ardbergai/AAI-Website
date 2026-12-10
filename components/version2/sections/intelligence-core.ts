@@ -66,7 +66,7 @@ function neighbours(points: Point[], each: number): Link[] {
   return links;
 }
 
-export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly (readonly string[])[], nanobots = false) {
+export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly (readonly string[])[], nanobots = false, opening?: { bounds: HTMLElement; progress: () => number }) {
   const context = canvas.getContext("2d");
   if (!context) return { stop: () => {}, setStage: () => {} };
 
@@ -96,6 +96,23 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
   let yaw = 0;
   let pitch = 0;
   const pointer = { x: -9999, y: -9999 };
+  const logo: { x: number; y: number }[] = [];
+  const logoImage = opening ? new Image() : null;
+  if (logoImage) {
+    logoImage.onload = () => {
+      const mask = document.createElement("canvas");
+      mask.width = logoImage.naturalWidth; mask.height = logoImage.naturalHeight;
+      const ctx = mask.getContext("2d");
+      if (!ctx) return;
+      ctx.drawImage(logoImage, 0, 0);
+      const pixels = ctx.getImageData(0, 0, mask.width, mask.height).data;
+      for (let y = 0; y < mask.height; y += 2) for (let x = 0; x < mask.width; x += 2) {
+        if (pixels[(y * mask.width + x) * 4 + 3] > 170) logo.push({ x: x / mask.width - 0.5, y: (y - mask.height / 2) / mask.width });
+      }
+      run();
+    };
+    logoImage.src = "/logo.png";
+  }
 
   const draw = (elapsed: number) => {
     // Matches the layout: from here up the headline sits to the left.
@@ -122,7 +139,14 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
       return { x: centre.x + x1 * radius * scale, y: centre.y + y1 * radius * scale, depth: scale };
     };
 
-    context.clearRect(0, 0, width, height);
+    const canvasBox = canvas.getBoundingClientRect();
+    const bounds = opening?.bounds.getBoundingClientRect();
+    const offsetX = bounds ? bounds.left - canvasBox.left : 0;
+    const offsetY = bounds ? bounds.top - canvasBox.top : 0;
+    const progress = opening ? opening.progress() : 1;
+    context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+    context.save();
+    context.translate(offsetX, offsetY);
 
     // Soft light behind the shape.
     context.globalAlpha = nanobots ? 0.04 : 0.22 + 0.06 * Math.sin(time * 1.4);
@@ -182,6 +206,15 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
         flat.x += (dx / distance) * push;
         flat.y += (dy / distance) * push;
       }
+      if (opening && logo.length && progress < 1) {
+        const mark = logo[Math.floor(i * logo.length / now.length)];
+        const markWidth = Math.min(canvas.clientWidth * 0.82, 1220);
+        const x = canvas.clientWidth * 0.54 + mark.x * markWidth - offsetX;
+        const y = canvas.clientHeight * 0.5 + mark.y * markWidth - offsetY;
+        flat.x = x + (flat.x - x) * progress;
+        flat.y = y + (flat.y - y) * progress;
+        flat.depth = 1 + (flat.depth - 1) * progress;
+      }
       screen[i] = flat;
     });
 
@@ -234,7 +267,7 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     });
 
     // Labels orbit only in the sphere state, with an even gap around the equator.
-    const names = tags[stage] ?? [];
+    const names = opening && progress < 0.95 ? [] : tags[stage] ?? [];
     context.font = `600 ${nanobots ? (wide ? 16 : 14) : (wide ? 13 : 11)}px ${font}`;
     context.textBaseline = "middle";
     names.forEach((name, n) => {
@@ -295,6 +328,7 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
       context.restore();
     });
     context.globalAlpha = 1;
+    context.restore();
   };
 
   const tick = (stamp: number) => {
@@ -314,10 +348,10 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
 
   const resize = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    width = opening?.bounds.clientWidth ?? canvas.clientWidth;
+    height = opening?.bounds.clientHeight ?? canvas.clientHeight;
+    canvas.width = Math.round(canvas.clientWidth * ratio);
+    canvas.height = Math.round(canvas.clientHeight * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     const count = nanobots ? (width < 700 ? 800 : 1200) : width < 700 ? 240 : 440;
     if (count !== now.length) {
@@ -333,12 +367,13 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
 
   const move = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
-    pointer.x = event.clientX - box.left;
-    pointer.y = event.clientY - box.top;
+    pointer.x = event.clientX - (opening?.bounds.getBoundingClientRect().left ?? box.left);
+    pointer.y = event.clientY - (opening?.bounds.getBoundingClientRect().top ?? box.top);
   };
 
   const sizes = new ResizeObserver(resize);
   sizes.observe(canvas);
+  if (opening) sizes.observe(opening.bounds);
   // Nothing is drawn while the hero is off screen.
   const sight = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -360,6 +395,7 @@ export function startIntelligenceCore(canvas: HTMLCanvasElement, tags: readonly 
     },
     stop: () => {
       cancelAnimationFrame(frame);
+      if (logoImage) logoImage.onload = null;
       sizes.disconnect();
       sight.disconnect();
       window.removeEventListener("pointermove", move);

@@ -7,6 +7,8 @@ import { about, contact, hero } from "@/lib/version2-content";
 import { startIntelligenceCore } from "./intelligence-core";
 import { useCursorTracking } from "./cursor-tracking";
 import { ReactiveText } from "./ReactiveText";
+import { AbFieldCanvas } from "@/components/nano/AbFieldCanvas";
+import "@/components/nano/AbFieldHero.css";
 import "./HeroStory.css";
 
 const query = "(prefers-reduced-motion: no-preference)";
@@ -26,6 +28,7 @@ const leadAfter = accentIndex > 0 ? about.lead.slice(accentIndex + accentPhrase.
 
 /** Intro and three chapters share a pinned stage; only scroll advances the story. */
 export function HeroStory() {
+  const logoProgress = useRef(0);
   const track = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -74,6 +77,11 @@ export function HeroStory() {
         const fraction = Math.max(0, Math.min(1, (timeline - (0.65 + step * 1.2)) / 0.55));
         position += fraction * fraction * (3 - 2 * fraction);
       }
+      const openingProgress = Math.min(1, position);
+      logoProgress.current = openingProgress;
+      // First disperse the logo, then hand over to the unchanged chapter canvas.
+      const handoff = Math.max(0, Math.min(1, (openingProgress - 0.35) / 0.65));
+      viewport.current.style.setProperty("--hero-dots", String(handoff * handoff * (3 - 2 * handoff)));
       const active = Math.round(position);
       panels.forEach((panel, index) => {
         const offset = index - position;
@@ -165,6 +173,10 @@ export function HeroStory() {
           />
           <div className="hero-core-aurora hero-core-aurora-late absolute -bottom-56 right-0 size-[38rem] rounded-full bg-gold/10 blur-[120px]" />
           <div className="hero-core-floor absolute inset-x-[-50%] bottom-0 h-1/2" />
+        </div>
+        <div className="hero-story-logo ab-field-hero" aria-hidden="true">
+          <AbFieldCanvas scrollProgress={logoProgress} />
+          <div className="ab-field-hero-shade" />
         </div>
         <canvas ref={canvas} className="hero-story-canvas font-sans" aria-hidden="true" />
         {/* Smooth gradient transition to next section */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 type Bot = {
   x: number; y: number; vx: number; vy: number;
@@ -15,7 +15,7 @@ const smooth = (start: number, end: number, value: number) => {
   return t * t * (3 - 2 * t);
 };
 
-export function AbFieldCanvas() {
+export function AbFieldCanvas({ scrollProgress }: { scrollProgress?: RefObject<number> }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -108,7 +108,7 @@ export function AbFieldCanvas() {
       const time = reduced.matches ? 0 : (now - started) / 1000;
       const cycle = time % 16;
       const automatic = smooth(4.6, 7.5, cycle) * (1 - smooth(9.3, 12.7, cycle));
-      const disperse = manualMode === null ? automatic : manualMode ? 1 : 0;
+      const disperse = scrollProgress ? scrollProgress.current : manualMode === null ? automatic : manualMode ? 1 : 0;
       const transition = disperse * (1 - disperse);
       const markWidth = Math.min(width * (mobile ? 1.18 : 0.82), mobile ? 520 : 1220);
       const floatX = Math.sin(time * 0.3) * (mobile ? 3 : 9);
@@ -138,7 +138,7 @@ export function AbFieldCanvas() {
         const microY = Math.cos(time * 0.9 + bot.seed * 23) * (mobile ? 0.3 : 0.6);
         const logoX = bot.logoX + floatX + bot.depth * markWidth * yaw * 0.18 + microX;
         const logoY = bot.logoY + floatY + bot.u * yaw * markWidth * 0.025 + microY;
-        const flowX = bot.fieldX + Math.sin(time * 0.42 + bot.seed * 6.28) * (mobile ? 5 : 12);
+        const flowX = (scrollProgress ? width * (mobile ? 0.5 : 0.775) + (bot.fieldX - width * (mobile ? 0.52 : 0.54)) * (mobile ? 0.65 : 0.32) : bot.fieldX) + Math.sin(time * 0.42 + bot.seed * 6.28) * (mobile ? 5 : 12);
         const flowY = bot.fieldY + Math.sin(bot.fieldX / width * 6.8 + time * 0.31) * height * 0.027;
         const burst = Math.sin(bot.seed * 21 + time * 1.6) * transition * (mobile ? 9 : 21);
         const targetX = logoX * (1 - disperse) + flowX * disperse + burst;
@@ -249,7 +249,7 @@ export function AbFieldCanvas() {
       window.removeEventListener("nano-theme", readColors);
       reduced.removeEventListener("change", request);
     };
-  }, []);
+  }, [scrollProgress]);
 
   return <canvas ref={ref} className="ab-field-hero-canvas" aria-hidden="true" />;
 }
