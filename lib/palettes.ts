@@ -60,11 +60,11 @@ export function getPalette(slug: string) {
   return palette1.find((palette) => palette.slug === slug);
 }
 
-/** Palette 3 retains its original color themes and typography. */
+/** Palette 3 retains its original color themes, each with its own font. */
 const palette3Details = {
   graphite: {
     name: "Graphite",
-    font: "Instrument Sans + Instrument Serif",
+    font: "Instrument Sans",
     description: "The original dark palette",
     swatches: [
       { name: "Graphite", hex: "#1C1E22" },
@@ -75,7 +75,7 @@ const palette3Details = {
   },
   violet: {
     name: "Brand violet",
-    font: "IBM Plex Sans",
+    font: "Manrope",
     description: "Light, brand led, intelligent",
     swatches: [
       { name: "Primary Violet", hex: "#51349A" },
@@ -86,7 +86,7 @@ const palette3Details = {
   },
   signal: {
     name: "Signal blue",
-    font: "DM Sans",
+    font: "Geist",
     description: "Light, minimal, high contrast",
     swatches: [
       { name: "Ink Black", hex: "#090B0F" },
@@ -97,7 +97,7 @@ const palette3Details = {
   },
   navy: {
     name: "Deep navy",
-    font: "Manrope",
+    font: "Inter",
     description: "Cool white with Ardberg blue",
     swatches: [
       { name: "Deep Navy", hex: "#0D3259" },

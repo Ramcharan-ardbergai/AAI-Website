@@ -24,6 +24,32 @@
   line-height: 1.12;
 }
 
+/* Palette3: bright section names in capitals. */
+:root:root .orbit-world :is(.section-eyebrow, .hero-story-label) {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lavender);
+}
+
+/* On the dark combination, gold stands out most. */
+:root:root .orbit-world.palette-graphite :is(.section-eyebrow, .hero-story-label) {
+  color: #ffc83d;
+}
+
+/* Palette3: the section name leads, and the heading under it is smaller. */
+:root:root .orbit-world .section-eyebrow {
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  line-height: 1.2;
+}
+
+:root:root .orbit-world main :is(.section-eyebrow + h2, .section-eyebrow + div h2) {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  line-height: 1.2;
+  /* Slightly faded, so it sits behind the section name. */
+  color: color-mix(in srgb, var(--mist) 90%, var(--graphite));
+}
+
 /* Step titles stay below the section heading in size. */
 :root:root main .approach-showcase-copy h3 {
   font-size: clamp(1.625rem, 2.8vw, 2.75rem);

@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import {
   Barlow_Condensed,
   DM_Sans,
+  Geist,
   Geist_Mono,
   IBM_Plex_Sans,
+  Inter,
   Instrument_Sans,
   Instrument_Serif,
   JetBrains_Mono,
@@ -29,7 +31,9 @@ const ibmPlexSans = IBM_Plex_Sans({
 });
 const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
-const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const jetbrainsMono =JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 // Palette2 (nanobots) fonts.
 const display = Schibsted_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 const nanoMono = Geist_Mono({ variable: "--font-mono-nano", subsets: ["latin"] });
@@ -46,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${supplySans.variable} ${instrumentSans.variable} ${instrumentSerif.variable} ${ibmPlexSans.variable} ${dmSans.variable} ${manrope.variable} ${jetbrainsMono.variable} ${display.variable} ${nanoMono.variable} ${companyFont.variable}`}
+      className={`${supplySans.variable} ${instrumentSans.variable} ${instrumentSerif.variable} ${ibmPlexSans.variable} ${dmSans.variable} ${manrope.variable} ${geist.variable} ${inter.variable} ${jetbrainsMono.variable} ${display.variable} ${nanoMono.variable} ${companyFont.variable}`}
     >
       <body className="flex min-h-screen flex-col">
         <Suspense fallback={null}>

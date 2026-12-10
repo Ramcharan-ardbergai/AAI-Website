@@ -82,6 +82,12 @@
   font-size: 14px;
 }
 
+.palettes-font {
+  display: block;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
 .palettes-trigger:hover,
 .palettes-group:hover,
 .palettes-option:hover,

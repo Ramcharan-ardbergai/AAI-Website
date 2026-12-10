@@ -49,6 +49,8 @@ export function PalettesMenu() {
       const colours = design === 3 ? null : palette;
       return {
         name,
+        // Only Palette3 changes font with the colour combination.
+        font: design === 3 ? orbit.font : null,
         href,
         swatches: [palette["--violet"], palette["--ink"], palette["--ground"], palette["--ground-deep"]],
         current: () => pathname === href && savedColours(design, themeKey) === (colours && JSON.stringify(colours)),
@@ -106,7 +108,10 @@ export function PalettesMenu() {
                         <span className="palettes-dots" aria-hidden="true">
                           {option.swatches.map((hex, i) => <span key={i} style={{ background: hex }} />)}
                         </span>
-                        {option.name}
+                        <span>
+                          {option.name}
+                          {option.font && <span className="palettes-font">{option.font}</span>}
+                        </span>
                         {current && <CheckIcon className="palettes-check" aria-hidden="true" />}
                       </Link>
                     );

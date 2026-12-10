@@ -77,9 +77,6 @@
   --gold: #545ab8;
   --muted: #5f6472;
   --line: #dfe1e9;
-  --font-palette-sans: var(--font-supply-sans);
-  --font-palette-heading: var(--font-supply-sans);
-  --font-palette-serif: var(--font-supply-sans);
 }
 
 .palette-signal {
@@ -92,9 +89,6 @@
   --gold: #687280;
   --muted: #687280;
   --line: #e1e4e8;
-  --font-palette-sans: var(--font-supply-sans);
-  --font-palette-heading: var(--font-supply-sans);
-  --font-palette-serif: var(--font-supply-sans);
 }
 
 .palette-navy {
@@ -107,9 +101,6 @@
   --gold: #2563a8;
   --muted: #526d82;
   --line: #d9e5eb;
-  --font-palette-sans: var(--font-supply-sans);
-  --font-palette-heading: var(--font-supply-sans);
-  --font-palette-serif: var(--font-supply-sans);
 }
 
 .palette-violet .site-logo-mark,
@@ -117,6 +108,41 @@
 .palette-navy .site-logo-mark {
   filter: brightness(0);
   opacity: 0.65;
+}
+
+/* Palette3: one font per colour combination, used for all of its text,
+   including the small labels that are otherwise monospaced. */
+.orbit-world.palette-graphite { --orbit-font: var(--font-instrument-sans); }
+.orbit-world.palette-violet { --orbit-font: var(--font-manrope); }
+.orbit-world.palette-signal { --orbit-font: var(--font-geist); }
+.orbit-world.palette-navy { --orbit-font: var(--font-inter); }
+
+.orbit-world.orbit-world {
+  --font-palette-sans: var(--orbit-font);
+  --font-palette-heading: var(--orbit-font);
+  --font-palette-serif: var(--orbit-font);
+  --font-jetbrains-mono: var(--orbit-font);
+  font-family: var(--orbit-font), sans-serif;
+  /* Body text uses the full main text colour, so it reads clearly. */
+  --muted-foreground: var(--mist);
+  /* Larger small and body text. Tailwind's defaults are 12, 14, 16 and 18px. */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+}
+
+/* Pure white body text on the dark combination. */
+.orbit-world.palette-graphite {
+  --muted-foreground: #fff;
+}
+
+/* On the light combinations, that includes text styled with --muted directly. */
+.orbit-world:is(.palette-violet, .palette-signal, .palette-navy) {
+  --muted: var(--mist);
+  /* Dark text on a pale ground looks thin at regular weight. Anything that sets
+     its own weight, such as headings and buttons, keeps it. */
+  font-weight: 500;
 }
 
 @theme inline {

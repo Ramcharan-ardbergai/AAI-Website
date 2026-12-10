@@ -29,7 +29,7 @@ export function IntroShowcase() {
         <Lit text={intro.title} />
       </h2>
       <div className="mt-8 grid gap-6 border-t border-line pt-8 lg:grid-cols-2 lg:gap-16">
-        <p className="font-serif text-2xl italic text-mist sm:text-3xl">
+        <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
           <Lit text={intro.body} from={intro.title.split(" ").length} />
         </p>
         <p className="max-w-xl text-base leading-relaxed text-muted-foreground">{why}</p>
