@@ -14,7 +14,7 @@ import "@/components/nano/company.css";
 export function ThemeFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isPalette1 = pathname === "/" || pathname.startsWith("/palette/");
-  if (pathname === "/palette2") {
+  if (pathname === "/palette2" || pathname === "/palette4") {
     return (
       <div className="nano-world flex-1">
         <NanoHeader pathname={pathname} />

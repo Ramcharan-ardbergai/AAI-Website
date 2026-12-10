@@ -20,6 +20,7 @@ The interactive visuals are browser canvas/SVG demonstrations. They do not run t
 | --- | --- |
 | `/` | `HomeSections orbit nanobots`: Palette3 sections with nano styling and square-particle hero |
 | `/palette/violet`, `/palette/signal`, `/palette/navy` | Same redesigned company homepage with route-specific nano colors |
+| `/palette4` | Main branch original Palette1: `NanoHome hero="ab"`, nano header/footer and AB particle field. Current Palette1 stays at `/`. |
 | `/palette2` | `NanoHome` with default sphere hero and editable theme picker |
 | `/palette3` | `HomeSections orbit`: original Graphite palette with interactive sections |
 | `/palette3/violet`, `/palette3/signal`, `/palette3/navy` | Same Palette3 sections with alternate colors and fonts |

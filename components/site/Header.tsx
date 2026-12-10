@@ -66,6 +66,7 @@ export function Header({ palette, version }: { palette: PaletteSlug; version: 1 
             </span>
           </Link>
         ))}
+        {menu === 1 && <Link href="/palette4" onClick={closeMenu} className="mt-2 block rounded-lg border-t border-line px-2 py-2.5 text-sm font-semibold text-mist hover:bg-elevated focus-visible:outline-2 focus-visible:outline-lavender">Palette4</Link>}
       </div>
     </details>
   );
@@ -87,6 +88,7 @@ export function Header({ palette, version }: { palette: PaletteSlug; version: 1 
           {isCurrent(menu, option.slug) && <CheckIcon className="size-4 text-lavender" aria-hidden="true" />}
         </Link>
       ))}
+      {menu === 1 && <Link href="/palette4" onClick={() => setMobileOpen(false)} className="block rounded-lg px-2 py-2 text-sm text-mist hover:bg-elevated focus-visible:outline-2 focus-visible:outline-lavender">Palette4</Link>}
     </div>
   );
 
