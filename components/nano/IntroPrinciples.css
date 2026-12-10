@@ -1,0 +1,52 @@
+.intro-principles { position: relative; scroll-margin-top: 4rem; }
+.intro-principles[data-pinned="true"] { height: 380svh; }
+.intro-principles-pin { padding-block: clamp(32px, 5vh, 72px); }
+.intro-principles[data-pinned="true"] .intro-principles-pin {
+  position: sticky; top: var(--intro-top, 4rem); height: calc(100svh - var(--intro-top, 4rem));
+  display: flex; align-items: center;
+}
+.intro-principles-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "heading visual" "steps visual"; column-gap: clamp(32px, 5vw, 80px); row-gap: clamp(24px, 3vh, 40px); align-items: center; }
+.intro-principles-heading { grid-area: heading; }
+.intro-principles-heading h2 { font-size: clamp(2.25rem, 4.2vw, 4.5rem); font-weight: 700; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; margin-top: 1rem; max-width: 20ch; }
+.intro-principles-heading > p:last-child { margin-top: 1rem; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.5; max-width: 40ch; }
+.intro-principles-steps { grid-area: steps; align-self: start; list-style: none; padding: 0; margin: 0; }
+.intro-principles-steps li { padding-block: clamp(12px, 1.8vh, 22px); border-top: 1px solid var(--line); }
+.intro-principles-steps button { width: 100%; display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; text-align: left; align-items: baseline; cursor: pointer; color: var(--muted); }
+.intro-principles-steps button > span:first-child { font-size: .8rem; color: var(--lavender); }
+.intro-principles-steps button > span:last-child { font-size: clamp(1.5rem, 2.45vw, 2.5rem); line-height: 1.12; font-weight: 600; letter-spacing: -.025em; }
+.intro-principles-steps [data-active="true"] button { color: var(--mist); }
+.intro-principles-steps button:focus-visible { outline: 2px solid var(--lavender); outline-offset: 5px; }
+.intro-principles-reveal { display: grid; }
+.intro-principles-reveal > div { overflow: hidden; min-height: 0; }
+.intro-principles-reveal p { padding-top: 1rem; padding-left: 2.75rem; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.55; max-width: 42ch; }
+.intro-principles-visuals { grid-area: visual; display: grid; min-width: 0; align-self: center; }
+.intro-principles-visual { grid-area: 1 / 1; min-width: 0; will-change: opacity, transform; }
+.intro-principles-figure { width: 100%; margin: 0; background: radial-gradient(ellipse at 50% 65%, color-mix(in srgb, var(--lavender) 16%, transparent), transparent 65%); }
+.intro-principles-figure figcaption { display: grid; text-align: center; padding: 1rem 1rem 0; font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.4rem); line-height: 1.25; }
+.intro-principles-figure figcaption > span:not(.sr-only) { grid-area: 1 / 1; }
+.intro-principles-figure svg { display: block; width: 100%; aspect-ratio: 8/5; }
+.intro-principles-list { grid-column: 1 / -1; display: grid; gap: 5rem; }
+.intro-principles-linear { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.intro-principles-linear h3 { margin-top: .75rem; font-size: clamp(1.75rem, 3vw, 3rem); font-weight: 600; line-height: 1.1; }
+.intro-principles-linear p { margin-top: 1rem; color: var(--muted); line-height: 1.6; max-width: 42ch; }
+@media (max-width: 899px) {
+  .intro-principles[data-pinned="true"] { height: 350svh; }
+  .intro-principles-pin { padding-block: 1.25rem; }
+  .intro-principles-layout { grid-template-columns: 1fr; grid-template-areas: "heading" "visual" "steps"; gap: 1rem; }
+  .intro-principles-heading h2 { font-size: clamp(1.85rem, 4.8vw, 2.75rem); max-width: 24ch; margin-top: .75rem; }
+  .intro-principles-heading > p:last-child { font-size: 1rem; margin-top: .65rem; max-width: 48ch; }
+  .intro-principles-visuals { width: min(100%, 26rem); margin-inline: auto; }
+  .intro-principles-figure svg { max-height: 25svh; }
+  .intro-principles-figure figcaption { font-size: 1rem; padding-top: 0; }
+  .intro-principles-steps li { padding-block: .75rem; }
+  .intro-principles-steps button > span:last-child { font-size: clamp(1.35rem, 3vw, 1.75rem); }
+  .intro-principles-reveal p { padding-top: .65rem; font-size: 1rem; }
+  .intro-principles-list { gap: 3rem; }
+  .intro-principles-linear { grid-template-columns: 1fr; gap: 1.5rem; }
+  .intro-principles-linear .intro-principles-figure { max-width: 30rem; margin-inline: auto; }
+  .intro-principles-linear .intro-principles-figure svg { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-principles[data-pinned] { height: auto; }
+  .intro-principles[data-pinned] .intro-principles-pin { position: relative; top: auto; height: auto; }
+}

@@ -3,7 +3,7 @@ export const palette1 = [
     slug: "graphite",
     name: "Lab",
     font: "Schibsted Grotesk + Geist Mono",
-    description: "AB particle field on a light ground",
+    description: "Company story with nanobots on a light ground",
     href: "/",
     swatches: [
       { name: "Ground", hex: "#E6E7E4" },
@@ -16,7 +16,7 @@ export const palette1 = [
     slug: "violet",
     name: "Brand violet",
     font: "Schibsted Grotesk + Geist Mono",
-    description: "AB particle field in brand violet",
+    description: "Company story with nanobots in brand violet",
     href: "/palette/violet",
     swatches: [
       { name: "Ground", hex: "#EEE9F7" },
@@ -29,7 +29,7 @@ export const palette1 = [
     slug: "signal",
     name: "Signal blue",
     font: "Schibsted Grotesk + Geist Mono",
-    description: "AB particle field with signal blue",
+    description: "Company story with nanobots in signal blue",
     href: "/palette/signal",
     swatches: [
       { name: "Ground", hex: "#F8F8F6" },
@@ -42,7 +42,7 @@ export const palette1 = [
     slug: "navy",
     name: "Deep navy",
     font: "Schibsted Grotesk + Geist Mono",
-    description: "AB particle field on deep navy",
+    description: "Company story with nanobots on deep navy",
     href: "/palette/navy",
     swatches: [
       { name: "Ground", hex: "#0D3259" },

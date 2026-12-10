@@ -58,7 +58,7 @@ function Preview({ values }: { values: Enquiry }) {
  * email address, opens it. There is no server: finishing prepares an email in
  * the visitor's own mail app.
  */
-export function ContactDialog({ palette }: { palette: PaletteSlug }) {
+export function ContactDialog({ palette, nanobots = false }: { palette: PaletteSlug; nanobots?: boolean }) {
   const [open, setOpen] = useState(false);
   const [values, setValues] = useState(emptyEnquiry);
   const [step, setStep] = useState(0);
@@ -138,7 +138,7 @@ export function ContactDialog({ palette }: { palette: PaletteSlug }) {
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0" />
         {/* The window is portalled out of the page, so it needs the palette class itself. */}
-        <Dialog.Popup data-contact-panel="" className={`palette-${palette} fixed inset-0 z-50 flex flex-col overflow-hidden bg-panel font-sans text-mist shadow-2xl transition duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:inset-0 sm:m-auto sm:h-[min(42rem,calc(100dvh-3rem))] sm:w-[min(64rem,calc(100vw-3rem))] sm:rounded-3xl sm:border sm:border-line md:flex-row`}>
+        <Dialog.Popup data-contact-panel="" className={`${nanobots ? `nano-company nano-company-${palette}` : `palette-${palette}`} fixed inset-0 z-50 flex flex-col overflow-hidden bg-panel font-sans text-mist shadow-2xl transition duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:inset-0 sm:m-auto sm:h-[min(42rem,calc(100dvh-3rem))] sm:w-[min(64rem,calc(100vw-3rem))] sm:rounded-3xl sm:border sm:border-line md:flex-row`}>
           <div className="flex shrink-0 flex-col border-b border-line bg-[color-mix(in_srgb,var(--lavender)_9%,var(--graphite))] p-5 pr-16 md:w-[42%] md:border-b-0 md:border-r md:p-8">
             <Dialog.Title className="font-heading text-2xl font-bold tracking-tight text-mist md:text-4xl">{contact.cta}</Dialog.Title>
             <Dialog.Description className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">{contact.body}</Dialog.Description>

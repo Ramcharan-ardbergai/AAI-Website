@@ -9,6 +9,7 @@ const links = [
 ];
 
 const versionLinks = [
+  { href: "/palette4", label: "Palette 4 - Original Lab" },
   { href: "/", label: "Palette 1 · Lab" },
   { href: "/palette/violet", label: "Palette 1 · Violet" },
   { href: "/palette/signal", label: "Palette 1 · Signal" },
@@ -21,11 +22,11 @@ export function NanoHeader({ pathname }: { pathname: string }) {
   return (
     <header className="nano-header">
       <div className="nano-wrap nano-header-row">
-        <a href="#about" className="nano-logo" aria-label="Ardbergai home">
+        <a href="#about" className="nano-logo" aria-label="ArdbergAI home">
           {/* The PNG is used as a stencil so the mark takes the theme's Logo colour. */}
           <span className="nano-logo-mark" aria-hidden="true" />
-          <span>
-            Ardberg<span className="nano-accent">ai</span>
+          <span className="site-brand-name">
+            Ardberg<span className="nano-accent">AI</span>
           </span>
         </a>
         <nav aria-label="Main" className="nano-nav">
@@ -38,7 +39,7 @@ export function NanoHeader({ pathname }: { pathname: string }) {
         <div className="nano-header-actions">
           <details className="nano-version-menu">
             <summary className="nano-theme-trigger">
-              {pathname === "/palette2" ? "Palette 2" : "Palette 1"}
+              {pathname === "/palette4" ? "Palette 4" : pathname === "/palette2" ? "Palette 2" : "Palette 1"}
               <span aria-hidden="true">▾</span>
             </summary>
             <nav aria-label="Design palettes" className="nano-version-options">

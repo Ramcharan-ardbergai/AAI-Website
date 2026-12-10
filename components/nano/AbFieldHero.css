@@ -120,7 +120,7 @@
   }
 
   .ab-field-hero-title {
-    font-size: clamp(46px, 11vw, 72px);
+    font-size: clamp(50px, 12vw, 80px);
   }
 
   .ab-field-hero-shade {

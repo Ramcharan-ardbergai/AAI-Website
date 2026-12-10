@@ -125,31 +125,62 @@ function apply(palette: Palette) {
 /** Effective colour of a role (the logo follows Text until set). */
 const shown = (palette: Palette, key: Key) => palette[key] || (key === "--logo" ? palette["--ink"] : "");
 
-export function ThemePicker() {
+export function ThemePicker({ company = false, themeKey = "graphite" }: { company?: boolean; themeKey?: string }) {
   const [open, setOpen] = useState(false);
   const [palette, setPalette] = useState<Palette>(DEFAULTS);
   const [active, setActive] = useState<Key>("--violet");
   const ref = useRef<HTMLDivElement>(null);
+  const defaults = useRef<Palette>(DEFAULTS);
+  const [custom, setCustom] = useState(false);
+  const storageKey = company ? `company-theme-${themeKey}` : STORAGE;
 
   // Restore a saved palette once on mount.
   useEffect(() => {
     let saved: Palette | null = null;
+    if (company) {
+      const world = document.querySelector<HTMLElement>("main")?.parentElement;
+      if (world) {
+        const style = getComputedStyle(world);
+        defaults.current = {
+          "--violet": style.getPropertyValue("--lavender").trim(),
+          "--violet-deep": style.getPropertyValue("--lavender-hover").trim(),
+          "--ink": style.getPropertyValue("--mist").trim(),
+          "--ink-soft": style.getPropertyValue("--muted").trim(),
+          "--logo": "",
+          "--ground": style.getPropertyValue("--graphite").trim(),
+          "--ground-deep": style.getPropertyValue("--panel").trim(),
+        };
+      }
+    }
     try {
-      const raw = localStorage.getItem(STORAGE);
-      if (raw) saved = { ...DEFAULTS, ...JSON.parse(raw) };
+      const raw = localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const valid = Object.fromEntries(Object.entries(parsed).filter(([key, value]) =>
+          ROLES.some((role) => role.key === key) && typeof value === "string" && (/^#[\da-f]{6}$/i.test(value) || (key === "--logo" && value === ""))));
+        saved = { ...defaults.current, ...valid };
+      }
     } catch {
       saved = null;
     }
-    if (saved) {
+    if (company) {
+      setPalette(saved ?? defaults.current);
+      setCustom(Boolean(saved));
+    } else if (saved) {
       apply(saved);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from browser storage
       setPalette(saved);
     }
     // Don't leave this page's ground colour behind on the Palette1 routes.
     return () => {
-      document.documentElement.style.background = "";
+      if (!company) document.documentElement.style.background = "";
     };
-  }, []);
+  }, [company, storageKey]);
+
+  useEffect(() => {
+    if (!company) return;
+    const frame = requestAnimationFrame(() => window.dispatchEvent(new Event("nano-theme")));
+    return () => cancelAnimationFrame(frame);
+  }, [company, palette, custom]);
 
   // Close when clicking outside or pressing Escape.
   useEffect(() => {
@@ -168,16 +199,24 @@ export function ThemePicker() {
 
   const update = (next: Palette) => {
     setPalette(next);
-    apply(next);
-    savePalette(next);
+    if (company) {
+      setCustom(true);
+      try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* session-only colors */ }
+    } else {
+      apply(next);
+      savePalette(next);
+    }
   };
 
   const setColor = (value: string) => update({ ...palette, [active]: value });
 
   const reset = () => {
-    update(DEFAULTS);
+    if (company) {
+      setPalette(defaults.current);
+      setCustom(false);
+    } else update(DEFAULTS);
     try {
-      localStorage.removeItem(STORAGE);
+      localStorage.removeItem(storageKey);
     } catch {
       /* ignore */
     }
@@ -185,6 +224,13 @@ export function ThemePicker() {
 
   return (
     <div className="nano-theme" ref={ref}>
+      {company && custom && <style>{`.nano-company.nano-company {
+        --lavender: ${palette["--violet"]}; --lavender-hover: ${palette["--violet-deep"]};
+        --gold: ${palette["--violet"]}; --mist: ${palette["--ink"]}; --muted: ${palette["--ink-soft"]};
+        --graphite: ${palette["--ground"]}; --panel: ${palette["--ground-deep"]}; --elevated: ${palette["--ground-deep"]};
+        --company-logo: ${shown(palette, "--logo")};
+        --line: color-mix(in srgb, ${palette["--ink"]} 20%, ${palette["--ground"]});
+      }`}</style>}
       <button
         type="button"
         className="nano-theme-trigger"
@@ -197,12 +243,13 @@ export function ThemePicker() {
           <span style={{ background: palette["--ink"] }} />
           <span style={{ background: palette["--ground"] }} />
         </span>
-        Palette2
+        {company ? "RGB colors" : "Palette2"}
         <span aria-hidden="true">▾</span>
       </button>
 
       {open && (
         <div className="nano-theme-panel" role="dialog" aria-label="Theme colours">
+          {company && <button type="button" className="company-colors-close" onClick={() => setOpen(false)}>Close colors ×</button>}
           <ul className="nano-theme-roles">
             {ROLES.map((role) => (
               <li key={role.key}>
@@ -229,6 +276,17 @@ export function ThemePicker() {
               <span>Hex</span>
               <HexColorInput color={shown(palette, active)} onChange={setColor} prefixed />
             </label>
+            {company && <div className="company-rgb-inputs">
+              {["R", "G", "B"].map((channel, index) => (
+                <label key={channel}>{channel}<input aria-label={`${channel} channel`} type="number" min={0} max={255}
+                  value={parseInt(shown(palette, active).slice(1 + index * 2, 3 + index * 2), 16) || 0}
+                  onChange={(event) => {
+                    const value = Math.max(0, Math.min(255, Math.round(Number(event.target.value))));
+                    const hex = shown(palette, active);
+                    setColor(hex.slice(0, 1 + index * 2) + value.toString(16).padStart(2, "0") + hex.slice(3 + index * 2));
+                  }} /></label>
+              ))}
+            </div>}
             <button type="button" className="nano-theme-reset" onClick={reset}>
               Reset to default
             </button>

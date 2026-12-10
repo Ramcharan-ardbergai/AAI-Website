@@ -45,15 +45,18 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
 
   const style = getComputedStyle(stage);
   const color = (name: string) => style.getPropertyValue(name).trim();
-  const accent = color("--lavender");
-  const gold = color("--gold");
-  const text = color("--mist");
+  let accent = color("--lavender");
+  let gold = color("--gold");
   const family = style.fontFamily;
   // Left to right across a word: accent, through the text colour, to gold.
-  const palette = Array.from({ length: tones }, (_, i) => {
+  const readPalette = () => Array.from({ length: tones }, (_, i) => {
+    const accent = color("--lavender"), gold = color("--gold"), text = color("--mist");
     const at = i / (tones - 1);
     return at < 0.5 ? mix(accent, text, at * 1.5) : mix(text, gold, 0.25 + (at - 0.5) * 1.5);
   });
+  let palette = readPalette();
+  const recolor = () => { accent = color("--lavender"); gold = color("--gold"); palette = readPalette(); };
+  window.addEventListener("nano-theme", recolor);
 
   let width = 0;
   let height = 0;
@@ -249,6 +252,7 @@ export function startWordScene(canvas: HTMLCanvasElement, stage: HTMLElement, he
       cancelAnimationFrame(frame);
       sizes.disconnect();
       sight.disconnect();
+      window.removeEventListener("nano-theme", recolor);
     },
   };
 }

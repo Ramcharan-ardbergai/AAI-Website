@@ -14,7 +14,9 @@ export function OfferRows() {
   const [opened, setOpened] = useState<number | null>(null);
 
   return (
-    <Section id="offer" tone="dark">
+    <Section id="offer" tone="dark" className="relative">
+      {/* Smooth blend from previous section */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-graphite/70 via-graphite/30 to-transparent" aria-hidden="true" />
       <Eyebrow>{offer.eyebrow}</Eyebrow>
       <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-mist sm:text-5xl">{offer.title}</h2>
 

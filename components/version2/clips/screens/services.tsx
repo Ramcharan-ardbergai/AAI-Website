@@ -118,7 +118,7 @@ const embed = screen("Your sprint board", ["Your team has more work than hands."
             <rect x={x} y={y} width={88} height={38} rx={5} fill={color.back} stroke={step > 1.9 ? color.accent : color.line} />
             <Text x={x + 7} y={y + 15} size={8} bold>{card}</Text>
             <circle cx={x + 12} cy={y + 27} r={5.5} fill={ours ? color.gold : color.soft} opacity={ours ? join : 1} />
-            <Text x={x + 22} y={y + 30} size={7} fill={color.soft} opacity={ours ? join : 1}>{ours ? "Ardbergai" : "Your team"}</Text>
+            <Text x={x + 22} y={y + 30} size={7} fill={color.soft} opacity={ours ? join : 1}>{ours ? "ArdbergAI" : "Your team"}</Text>
           </g>
         );
       })}
@@ -156,7 +156,8 @@ const understand = screen("Discovery map", ["We list where your information live
         const broken = i === 1 || i === 3;
         return (
           <g key={name} opacity={ease(t, 0.3 + i * 0.35, 0.9 + i * 0.35)}>
-            <path d={`M${x + 40} ${y + 17}L240 140`} stroke={broken && gap > 0.5 ? color.gold : color.accent} strokeDasharray={broken ? "4 4" : undefined} opacity={ease(t, 2 + i * 0.2, 2.8 + i * 0.2)} />
+            <path data-discovery-link={i} d={`M240 140L${x + 40} ${y + 17}`} pathLength={1} stroke={broken && gap > 0.5 ? color.gold : color.accent} strokeWidth={1.6} strokeDasharray="1 1" strokeDashoffset={1 - ease(t, 1.2 + i * 0.5, 6.5 + i * 0.5)} />
+            <circle cx={mix(240, x + 40, ease(t, 1.2 + i * 0.5, 6.5 + i * 0.5))} cy={mix(140, y + 17, ease(t, 1.2 + i * 0.5, 6.5 + i * 0.5))} r={2.5} fill={color.accent} opacity={t > 1.2 + i * 0.5 ? 1 : 0} />
             <Panel x={x} y={y} w={80} h={34} lit={broken ? gap : 0} tone={color.gold} />
             <Text x={x + 40} y={y + 21} anchor="middle" bold>{name}</Text>
           </g>
@@ -190,7 +191,7 @@ const match = screen("Use case selection", ["Ideas are compared side by side.", 
       <Text x={270} y={282} anchor="end" size={7.5} fill={color.soft}>easier to deliver →</Text>
       <Text x={22} y={70} size={7.5} fill={color.soft} anchor="middle">↑</Text>
       {ideas.map(([id, , value, effort], i) => {
-        const v = ease(t, 1 + i * 0.5, 2.4 + i * 0.5);
+        const v = ease(t, 1 + i * 0.35, 6.5 + i * 0.5);
         const cx = mix(153, x(effort), v);
         const cy = mix(165, 268 - value * 2.4, v);
         const win = i === 1 ? pick : 0;
@@ -206,7 +207,7 @@ const match = screen("Use case selection", ["Ideas are compared side by side.", 
       {ideas.map(([id, name, value], i) => (
         <g key={id}>
           <Text x={298} y={71 + i * 28} bold={i === 1 && pick > 0.5}>{`${id}  ${name}`}</Text>
-          <Meter x={298} y={78 + i * 28} w={164} v={(value / 100) * ease(t, 3.4 + i * 0.4, 4.4 + i * 0.4)} tone={i === 1 && pick > 0.5 ? color.gold : color.accent} />
+          <Meter x={298} y={78 + i * 28} w={164} v={(value / 100) * ease(t, 1.2 + i * 0.4, 7.2 + i * 0.5)} tone={i === 1 && pick > 0.5 ? color.gold : color.accent} />
         </g>
       ))}
       <Panel x={288} y={186} w={184} h={106} lit={pick} tone={color.gold} />
@@ -226,7 +227,7 @@ const connect = screen("Deployment", ["The build is tested end to end.", "It con
       <Panel x={8} y={34} w={200} h={150} />
       <Cap x={18} y={50}>Release checks</Cap>
       {["Data connections", "Answer quality tests", "Access control", "Load test", "Monitoring set up"].map((check, i) => {
-        const done = ease(t, 0.6 + i * 0.55, 1.1 + i * 0.55);
+        const done = ease(t, 1 + i * 0.4, 6.6 + i * 0.55);
         return (
           <g key={check}>
             <Text x={18} y={72 + i * 24}>{check}</Text>
@@ -239,7 +240,7 @@ const connect = screen("Deployment", ["The build is tested end to end.", "It con
       <Cap x={224} y={50}>Connected tools</Cap>
       {["Email", "CRM", "Database", "Single sign-on"].map((tool, i) => {
         const y = 62 + i * 30;
-        const v = ease(t, 3.4 + i * 0.5, 4.2 + i * 0.5);
+        const v = ease(t, 1.8 + i * 0.5, 7.2 + i * 0.5);
         return (
           <g key={tool}>
             <Panel x={224} y={y} w={90} h={23} lit={v} />
@@ -252,7 +253,7 @@ const connect = screen("Deployment", ["The build is tested end to end.", "It con
       <Text x={424} y={120} anchor="middle" bold>Your system</Text>
       <Panel x={8} y={190} w={464} h={102} lit={live} />
       <Cap x={20} y={206}>Usage after launch</Cap>
-      <path d={range(30).map((i) => `${i ? "L" : "M"}${22 + i * 10} ${280 - i * i * 0.065 - (i % 3) * 3}`).join("")} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ease(t, 6.8, 8.8)} fill="none" stroke={color.accent} strokeWidth={2} />
+      <path d={range(30).map((i) => `${i ? "L" : "M"}${22 + i * 10} ${280 - i * i * 0.065 - (i % 3) * 3}`).join("")} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - ease(t, 3, 8.8)} fill="none" stroke={color.accent} strokeWidth={2} />
       <circle cx={350} cy={226} r={4} fill={color.gold} opacity={live} />
       <Text x={360} y={229} bold opacity={live}>Live</Text>
       <Text x={350} y={248} fill={color.soft} opacity={live}>Your team is using it</Text>

@@ -7,6 +7,7 @@ import { about, contact, hero } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
 import { startIntelligenceCore } from "./intelligence-core";
 import "./HeroCore.css";
+import { HeroStory } from "./HeroStory";
 
 /** How long each stage stays on screen before the next one. */
 const STAGE_MS = 3000;
@@ -15,17 +16,21 @@ const STAGE_MS = 3000;
  * Palette3 hero: the headline beside a living 3D network that moves from
  * scattered, to connected, to working. The three cards below drive it.
  */
-export function HeroCore() {
+export function HeroCore({ nanobots = false }: { nanobots?: boolean }) {
+  return nanobots ? <HeroStory /> : <ClassicHeroCore />;
+}
+
+function ClassicHeroCore({ nanobots = false }: { nanobots?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const core = useRef<ReturnType<typeof startIntelligenceCore> | null>(null);
   const [stage, setStage] = useState(0);
 
   useEffect(() => {
     if (!canvas.current) return;
-    const started = startIntelligenceCore(canvas.current, hero.stageTags);
+    const started = startIntelligenceCore(canvas.current, hero.stageTags, nanobots);
     core.current = started;
     return started.stop;
-  }, []);
+  }, [nanobots]);
 
   useEffect(() => core.current?.setStage(stage), [stage]);
 
@@ -48,7 +53,7 @@ export function HeroCore() {
 
         <Container className="pointer-events-none relative max-w-7xl pt-10 lg:py-6">
           <div className="pointer-events-auto lg:w-[54%]">
-            <h1 className="font-heading text-[2.6rem] font-bold leading-[1.04] tracking-[-0.045em] text-mist sm:text-6xl lg:text-[clamp(2.5rem,min(4.4vw,7.2vh),4.5rem)]">
+            <h1 className="mt-5 font-heading text-[2.6rem] font-bold leading-[1.04] tracking-[-0.045em] text-mist sm:text-6xl lg:text-[clamp(2.5rem,min(4.4vw,7.2vh),4.5rem)]">
               <span className="hero-core-rise block" style={{ animationDelay: "120ms" }}>{about.title}</span>
               <span className="hero-core-rise mt-2 block" style={{ animationDelay: "320ms" }}>
                 <span className="hero-core-shine">{about.lead}</span>
