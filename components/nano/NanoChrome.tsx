@@ -1,6 +1,5 @@
-import Link from "next/link";
+import { ThemeCord } from "@/components/site/ThemeCord";
 import { footer, site } from "@/lib/version2-content";
-import { ThemePicker } from "./ThemePicker";
 
 const links = [
   { label: "Approach", href: "#approach" },
@@ -8,17 +7,7 @@ const links = [
   { label: "Industries", href: "#industries" },
 ];
 
-const versionLinks = [
-  { href: "/palette4", label: "Palette 4 - Original Lab" },
-  { href: "/", label: "Palette 1 · Lab" },
-  { href: "/palette/violet", label: "Palette 1 · Violet" },
-  { href: "/palette/signal", label: "Palette 1 · Signal" },
-  { href: "/palette/navy", label: "Palette 1 · Navy" },
-  { href: "/palette2", label: "Palette 2 · Nanobots" },
-  { href: "/palette3", label: "Palette 3 · Orbit" },
-];
-
-export function NanoHeader({ pathname }: { pathname: string }) {
+export function NanoHeader() {
   return (
     <header className="nano-header">
       <div className="nano-wrap nano-header-row">
@@ -37,25 +26,7 @@ export function NanoHeader({ pathname }: { pathname: string }) {
           ))}
         </nav>
         <div className="nano-header-actions">
-          <details className="nano-version-menu">
-            <summary className="nano-theme-trigger">
-              {pathname === "/palette4" ? "Palette 4" : pathname === "/palette2" ? "Palette 2" : "Palette 1"}
-              <span aria-hidden="true">▾</span>
-            </summary>
-            <nav aria-label="Design palettes" className="nano-version-options">
-              {versionLinks.map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  aria-current={pathname === href ? "page" : undefined}
-                  onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          </details>
-          {pathname === "/palette2" && <ThemePicker />}
+          <ThemeCord />
           <a href="#contact" className="nano-btn nano-btn-small">
             Contact us
           </a>

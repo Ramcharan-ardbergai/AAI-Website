@@ -17,7 +17,7 @@ export function ThemeFrame({ children }: { children: ReactNode }) {
   if (pathname === "/palette2" || pathname === "/palette4") {
     return (
       <div className="nano-world flex-1">
-        <NanoHeader pathname={pathname} />
+        <NanoHeader />
         <main>{children}</main>
         <NanoFooter />
       </div>
