@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRightIcon, CheckIcon, MessageCircleIcon } from "lucide-react";
+import { ArrowUpRightIcon, MessageCircleIcon } from "lucide-react";
 import { Container } from "@/components/version2/site/Container";
 import { Eyebrow } from "@/components/version2/site/Section";
 import { openChatEvent } from "@/lib/contact";
@@ -77,14 +77,6 @@ export function Finale() {
           </button>
         </div>
 
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2">
-          {finale.promises.map((promise) => (
-            <li key={promise} className="flex items-center gap-2 text-sm text-muted-foreground">
-              <CheckIcon className="size-4 text-lavender" strokeWidth={2.5} aria-hidden="true" />
-              {promise}
-            </li>
-          ))}
-        </ul>
         <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-gold">
           {site.domain} · {site.location}
         </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDownIcon, ArrowUpRightIcon } from "lucide-react";
 import { Container } from "@/components/version2/site/Container";
 import { about, contact, hero } from "@/lib/version2-content";
@@ -9,13 +9,8 @@ import { startIntelligenceCore } from "./intelligence-core";
 import "./HeroCore.css";
 import { HeroStory } from "./HeroStory";
 
-const motionQuery = "(prefers-reduced-motion: reduce)";
-const allowsMotion = () => !window.matchMedia(motionQuery).matches;
-const subscribeMotion = (onChange: () => void) => {
-  const query = window.matchMedia(motionQuery);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
+/** How long each stage stays on screen before the next one. */
+const STAGE_MS = 3000;
 
 /**
  * Palette3 hero: the headline beside a living 3D network that moves from
@@ -28,12 +23,7 @@ export function HeroCore({ nanobots = false }: { nanobots?: boolean }) {
 function ClassicHeroCore({ nanobots = false }: { nanobots?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const core = useRef<ReturnType<typeof startIntelligenceCore> | null>(null);
-  const stages = useRef<HTMLDivElement>(null);
   const [stage, setStage] = useState(0);
-  const [picked, setPicked] = useState(false);
-  const [inView, setInView] = useState(false);
-  const motion = useSyncExternalStore(subscribeMotion, allowsMotion, () => false);
-  const touring = motion && inView && !picked;
 
   useEffect(() => {
     if (!canvas.current) return;
@@ -44,12 +34,11 @@ function ClassicHeroCore({ nanobots = false }: { nanobots?: boolean }) {
 
   useEffect(() => core.current?.setStage(stage), [stage]);
 
+  // Advance on its own. A click changes `stage`, which restarts the timer.
   useEffect(() => {
-    if (!stages.current) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
-    observer.observe(stages.current);
-    return () => observer.disconnect();
-  }, []);
+    const timer = window.setTimeout(() => setStage((stage + 1) % about.columns.length), STAGE_MS);
+    return () => window.clearTimeout(timer);
+  }, [stage]);
 
   return (
     <section id="about" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden border-b border-line">
@@ -88,29 +77,17 @@ function ClassicHeroCore({ nanobots = false }: { nanobots?: boolean }) {
       </div>
 
       <Container className="max-w-7xl pb-4">
-        <div ref={stages} role="group" aria-label={hero.stagesLabel} className="grid gap-3 md:grid-cols-3">
+        <div role="group" aria-label={hero.stagesLabel} className="grid gap-3 md:grid-cols-3">
           {about.columns.map(({ label, title, body }, index) => (
             <button
               key={label}
               type="button"
               aria-pressed={stage === index}
-              onClick={() => {
-                setStage(index);
-                setPicked(true);
-              }}
+              onClick={() => setStage(index)}
               className={cn("relative overflow-hidden rounded-2xl border px-5 py-3.5 text-left backdrop-blur transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender", stage === index ? "border-lavender bg-lavender/10" : "border-line bg-panel/60 hover:border-lavender/60")}
             >
-              <span className="absolute inset-x-0 top-0 h-0.5 bg-line" aria-hidden="true">
-                {stage === index && (
-                  <span
-                    key={`${stage}-${touring}`}
-                    className={cn("block h-full origin-left bg-lavender", touring && "hero-core-timer")}
-                    onAnimationEnd={() => setStage((current) => (current + 1) % about.columns.length)}
-                  />
-                )}
-              </span>
               <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-gold">
-                0{index + 1} · {label}
+                {label}
               </span>
               <span className="mt-1.5 block font-heading text-lg font-semibold text-mist">{title}</span>
               <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{body}</span>

@@ -2,6 +2,10 @@
 
 Reviewed 2026-12-04 at `281b747`, then updated for the working-tree Palette1 redesign. There are 28 commits reachable from HEAD (2026-10-29 through 2026-12-03). Dependencies are installed; lint, typecheck and production build passed. Desktop (1440px) and mobile (390px) visual reviews and interaction checks were performed. The npm lockfile was repaired after npm ci found missing @emnapi entries.
 
+## Main integration ? 2026-12-10
+
+Merged main at `194a205` into `version_teja`, retaining Palette1?s HeroStory, IntroPrinciples, ApproachShowcase, OfferRows and FAQ, plus its typography, equatorial animation and bounded glass cursor. Palette3 uses the incoming OfferShowcase and omits the FAQ. Both company designs share the expanded Footer from main. The older inventory below is a historical snapshot; verify source before editing.
+
 ## What the website does
 
 ArdbergAI's public marketing and enquiry website presents AI and software engineering services, a life-sciences origin story, a three-stage delivery approach, three engagement models (platform development, end-to-end partnership and embedded engineers), and nine industries. It offers multiple visual designs of the same business story.

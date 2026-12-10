@@ -1,94 +1,37 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CheckIcon, PlayIcon } from "lucide-react";
+import { PlayIcon } from "lucide-react";
 import { Container } from "@/components/version2/site/Container";
 import { Eyebrow } from "@/components/version2/site/Section";
 import { approach, palette3ApproachDetails } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
 import { approachScreens } from "@/components/version2/clips/screens/services";
+import { Clip } from "@/components/version2/clips/Clip";
 import { useInView, useMedia } from "./motion";
 import { Spotlight } from "./Spotlight";
-import "./ApproachJourney.css";
 import "./Cards.css";
 
-/** Position on the board in %, with an optional lean in degrees. */
-type Spot = [x: number, y: number, lean?: number];
+/** One photograph per step, same order as approach.steps. Files live in public/approach. */
+const photos = ["understand.jpg", "match.jpg", "connect.jpg"];
 
-/** Where each of `approach.cluster` sits: scattered, sorted, connected. */
-const pieces: [Spot, Spot, Spot][] = [
-  [[24, 18, -9], [50, 42], [17, 10]],
-  [[72, 12, 7], [82, 42], [83, 90]],
-  [[40, 47, 5], [50, 59], [50, 8]],
-  [[76, 68, -6], [50, 76], [83, 10]],
-  [[28, 82, 8], [82, 59], [52, 90]],
-];
-
-/** Where each of `approach.solutions` sits. They appear from step two. */
-const blocks: [Spot, Spot, Spot][] = [
-  [[50, 50], [18, 22], [20, 43]],
-  [[50, 50], [50, 22], [50, 26]],
-  [[50, 50], [82, 22], [80, 43]],
-];
-
-/** Which piece feeds which block: Data takes files, Software takes tools. */
-const feeds = [1, 2, 1, 1, 2];
-const core: Spot = [50, 65];
-
-/** Loose ends drawn while everything is still scattered. */
-const tangles = ["M24 18 C46 6 38 38 56 30", "M72 12 C60 34 88 40 70 50", "M40 47 C22 56 62 62 46 74", "M76 68 C58 56 66 90 52 84", "M28 82 C10 66 34 58 14 44"];
-
-const at = ([x, y, lean = 0]: Spot) => ({ left: `${x}%`, top: `${y}%`, rotate: `${lean}deg` });
-
-/** The picture that turns a cluster into one system. */
-function Board({ stage }: { stage: number }) {
+/** The photograph for the current step, fading from one to the next. */
+function Photos({ stage }: { stage: number }) {
   return (
-    <div data-stage={stage} className="journey-board relative h-full w-full overflow-hidden rounded-3xl border border-lavender/30 bg-panel" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none">
-        <g className={cn("transition-opacity duration-700", stage === 0 ? "opacity-60" : "opacity-0")}>
-          {tangles.map((d) => <path key={d} d={d} className="journey-tangle stroke-muted-foreground" strokeWidth="1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />)}
-        </g>
-        <g className={cn("transition-opacity delay-300 duration-700", stage === 1 ? "opacity-100" : "opacity-0")}>
-          {pieces.map(([, sorted], i) => {
-            const [x, y] = blocks[feeds[i]][1];
-            return <path key={i} d={`M${sorted[0]} ${sorted[1]} L${x} ${y}`} className="journey-flow stroke-lavender/70" strokeWidth="1.5" strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />;
-          })}
-        </g>
-        <g className={cn("transition-opacity delay-300 duration-700", stage === 2 ? "opacity-100" : "opacity-0")}>
-          {pieces.map(([, , linked], i) => {
-            const [x, y] = blocks[feeds[i]][2];
-            return <path key={i} d={`M${linked[0]} ${linked[1]} L${x} ${y}`} className="journey-flow stroke-lavender/70" strokeWidth="1.5" strokeDasharray="5 5" vectorEffect="non-scaling-stroke" />;
-          })}
-          {blocks.map(([, , [x, y]], i) => <path key={i} d={`M${x} ${y} L${core[0]} ${core[1]}`} className="journey-flow stroke-gold" strokeWidth="2.5" strokeDasharray="6 4" vectorEffect="non-scaling-stroke" />)}
-        </g>
-      </svg>
-
-      {pieces.map((spots, i) => (
-        <span key={approach.cluster[i]} className="journey-node" style={{ ...at(spots[stage]), transitionDelay: `${i * 60}ms` }}>
-          <span className={cn("journey-drift block whitespace-nowrap rounded-lg border bg-elevated px-2 py-1.5 text-[11px] font-medium transition-colors duration-700 sm:px-3 sm:text-sm", stage === 0 ? "border-dashed border-muted-foreground/70 text-muted-foreground" : "border-line text-mist")} style={{ animationDelay: `${i * -1.1}s` }}>
-            {approach.cluster[i]}
-          </span>
-        </span>
+    <div className="relative h-full w-full overflow-hidden rounded-3xl border border-line bg-panel" aria-hidden="true">
+      {photos.map((file, i) => (
+        <div key={file} className={cn("absolute inset-0 transition-opacity duration-700", stage === i ? "opacity-100" : "opacity-0")}>
+          {/* The animated screen shows until a photograph is added, which then covers it. */}
+          {stage === i && (
+            <div className="absolute inset-0 flex items-center justify-center p-4">
+              <div className="w-full">
+                <Clip scene={approachScreens[i]} />
+              </div>
+            </div>
+          )}
+          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(/approach/${file})` }} />
+        </div>
       ))}
-
-      {blocks.map((spots, i) => (
-        <span key={approach.solutions[i]} className={cn("journey-node", stage === 0 && "scale-0 opacity-0")} style={{ ...at(spots[stage]), transitionDelay: `${150 + i * 90}ms` }}>
-          <span className="block whitespace-nowrap rounded-xl border border-lavender bg-graphite px-3 py-2 font-heading text-sm font-bold text-mist shadow-[0_14px_40px_-18px_var(--lavender)] sm:px-5 sm:text-base">
-            {approach.solutions[i]}
-          </span>
-        </span>
-      ))}
-
-      <span className={cn("journey-node z-10", stage < 2 && "scale-0 opacity-0")} style={{ ...at(core), transitionDelay: stage === 2 ? "420ms" : "0ms" }}>
-        <span className="relative flex items-center justify-center">
-          <span className="journey-ring absolute inset-0 rounded-2xl border-2 border-lavender" />
-          <span className="journey-ring absolute inset-0 rounded-2xl border-2 border-lavender [animation-delay:-1.2s]" />
-          <span className="relative flex items-center gap-2 whitespace-nowrap rounded-2xl bg-lavender px-4 py-3 font-heading text-sm font-bold text-graphite sm:px-6 sm:py-4 sm:text-lg">
-            <CheckIcon className="size-5 shrink-0" strokeWidth={2.5} />
-            {approach.resultLabel}
-          </span>
-        </span>
-      </span>
     </div>
   );
 }
@@ -201,7 +144,7 @@ export function ApproachJourney() {
             </div>
 
             <div className={cn(pinned ? "min-h-0 self-center [height:min(100%,36rem)]" : "order-2 h-[22rem] sm:h-[30rem]")}>
-              <Board stage={stage} />
+              <Photos stage={stage} />
             </div>
           </Container>
         </div>

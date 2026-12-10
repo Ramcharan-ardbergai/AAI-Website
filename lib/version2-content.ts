@@ -10,8 +10,8 @@ export const site = {
 
 export const about = {
   // TODO: placeholder copy
-  title: "Every industry runs on complexity.",
-  lead: "We turn it into connected intelligence.",
+  title: "Complexity to",
+  lead: "connected intelligence.",
   scrollLabel: "Scroll down",
   columns: [
     {
@@ -39,9 +39,9 @@ export const hero = {
   stagesLabel: "From possibility to reality",
   /** Names shown on the 3D network, one set for each of `about.columns`. */
   stageTags: [
-    ["Spreadsheets", "PDF archives", "Legacy ERP", "Email threads"],
-    ["Your data", "AI models", "Your software", "Your people"],
-    ["Clear answers", "Early warnings", "Faster decisions"],
+    ["Unstructured data", "Data silos", "Legacy APIs", "Batch ETL"],
+    ["Data pipelines", "Vector search", "LLM + RAG", "API integration"],
+    ["AI agents", "Real-time inference", "MLOps monitoring"],
   ],
 };
 
@@ -345,7 +345,6 @@ export const pageRail = [
   { id: "approach", label: "Approach" },
   { id: "offer", label: "Offer" },
   { id: "industries", label: "Industries" },
-  { id: "questions", label: "Questions" },
   { id: "contact", label: "Contact" },
 ];
 
