@@ -172,3 +172,7 @@ Palette1 now mounts `components/nano/IntroPrinciples.tsx` and its scoped stylesh
 ### Our Approach showcases (2026-12-08)
 
 Palette1 now mounts `components/nano/ApproachShowcase.tsx` / `ApproachShowcase.css` instead of the approach branch of CompanyStory. The unchanged section heading, lead and three step descriptions appear in large vertical showcases with the original `approachScreens` SVG scenes. On sufficiently tall desktop screens, each showcase sticks below the header while the incoming panel covers it; underlying surfaces shrink slightly and dim using scroll progress. Mobile/tablet and short screens use normal single-column flow, matching the reference's responsive behavior. Existing SVG timelines advance on entry and reverse with scrolling; reduced motion uses complete static frames and disables sticky layering. Shared animation assets and unrelated sections remain unchanged.
+
+## Motion polish
+
+Palette1 uses shared frame-rate-independent scroll easing in HeroStory, IntroPrinciples and ApproachShowcase. ApproachShowcase now holds all three cards inside one sticky stage, with reading distance on the outer track instead of visible card gaps. ThemeCord uses an SVG spring cord and a View Transition circular reveal from the bead, with a reduced-motion/unsupported-browser fallback. Finale enables the liquid lens and optional logo reveal only for Palette1; `logoReveal` on GlassCursor independently disables that experiment. No animation dependency was added.

@@ -9,6 +9,7 @@ import { useCursorTracking } from "./cursor-tracking";
 import { ReactiveText } from "./ReactiveText";
 import { AbFieldCanvas } from "@/components/nano/AbFieldCanvas";
 import "@/components/nano/AbFieldHero.css";
+import { dampScroll } from "./scroll-motion";
 import "./HeroStory.css";
 
 const query = "(prefers-reduced-motion: no-preference)";
@@ -61,7 +62,9 @@ export function HeroStory() {
     const panels = Array.from(viewport.current.querySelectorAll<HTMLElement>(".hero-story-scene"));
     let frame = 0;
     let previousStage = -1;
-    const update = () => {
+    let smoothProgress: number | null = null;
+    let lastStamp = 0;
+    const update = (stamp = performance.now()) => {
       frame = 0;
       if (!track.current || !viewport.current) return;
       const headerHeight = header?.getBoundingClientRect().height ?? 64;
@@ -70,7 +73,11 @@ export function HeroStory() {
       const top = parseFloat(getComputedStyle(viewport.current).top) || 64;
       const travel = bounds.height - viewport.current.clientHeight;
       const progress = motion ? Math.max(0, Math.min(1, (top - bounds.top) / Math.max(1, travel))) : 0;
-      const timeline = progress * 4.2;
+      const elapsed = lastStamp ? (stamp - lastStamp) / 1000 : 1 / 60;
+      lastStamp = stamp;
+      smoothProgress = !motion || smoothProgress === null ? progress : dampScroll(smoothProgress, progress, elapsed);
+      if (smoothProgress !== progress) frame = requestAnimationFrame(update);
+      const timeline = smoothProgress * 4.2;
       // A reading pause at every chapter, with reversible scroll-linked travel between.
       let position = 0;
       for (let step = 0; step < 3; step++) {

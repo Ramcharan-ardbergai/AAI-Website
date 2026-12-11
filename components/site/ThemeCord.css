@@ -32,3 +32,22 @@ html[data-color-mode] { background: var(--graphite); scrollbar-color: var(--mute
 .theme-cord-tip { position: absolute; right: 0; top: 64px; width: max-content; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--mist); font: 13px/1.4 sans-serif; opacity: 0; pointer-events: none; }
 .theme-cord:hover .theme-cord-tip, .theme-cord:focus-visible .theme-cord-tip { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .theme-cord * { transition: none; } }
+
+.theme-cord-rope { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.theme-cord-rope path { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.theme-cord .theme-cord-bead { transition: none; transform: translate(-50%, 0); }
+.theme-cord { z-index: 2; }
+.theme-revealing::view-transition-old(root), .theme-revealing::view-transition-new(root) {
+  animation: none; mix-blend-mode: normal;
+}
+.theme-revealing::view-transition-old(root) { z-index: 1; }
+.theme-revealing::view-transition-new(root) { z-index: 2; }
+.theme-revealing::view-transition-group(root) { animation-duration: 0s; }
+
+.theme-revealing::view-transition-new(root) {
+  animation: theme-circle-reveal 650ms cubic-bezier(.2,.65,.3,1) both;
+}
+@keyframes theme-circle-reveal {
+  from { clip-path: circle(0px at var(--theme-reveal-x) var(--theme-reveal-y)); }
+  to { clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y)); }
+}

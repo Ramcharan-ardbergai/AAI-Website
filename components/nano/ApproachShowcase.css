@@ -36,8 +36,12 @@
   .approach-showcase-dim { display: none; }
 }
 
-/* Let each diagram unfold while its showcase is pinned and fully readable. */
-.approach-showcase[data-layered="true"] .approach-showcase-stack {
-  row-gap: 70svh;
-  padding-bottom: 70svh;
+/* Reading distance belongs to the pinned stage, never to visible card gaps. */
+.approach-showcase-stage { display: grid; gap: clamp(32px, 5vw, 72px); }
+.approach-showcase[data-layered="true"] .approach-showcase-stack { display: block; height: 520svh; padding: 0; }
+.approach-showcase[data-layered="true"] .approach-showcase-stage {
+  display: block; position: sticky; top: var(--approach-top, 84px);
+  height: calc(100svh - var(--approach-top, 84px) - 20px); overflow: clip;
 }
+.approach-showcase[data-layered="true"] .approach-showcase-panel { position: absolute; inset: 0; top: 0; will-change: transform; }
+.approach-showcase[data-layered="true"] .approach-showcase-surface { height: 100%; min-height: 0; }

@@ -27,7 +27,7 @@ export function HomeSections({ orbit = false, nanobots = false }: { orbit?: bool
       {orbit ? (
         <>
           {nanobots && <Faq />}
-          <Finale />
+          <Finale liquidLens={nanobots} />
           {!nanobots && <PageRail />}
         </>
       ) : (

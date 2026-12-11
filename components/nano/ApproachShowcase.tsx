@@ -7,6 +7,7 @@ import { beats, type Scene } from "@/components/version2/clips/kit";
 import { useMedia } from "@/components/version2/sections/motion";
 import { Container } from "@/components/version2/site/Container";
 import { Eyebrow } from "@/components/version2/site/Section";
+import { dampScroll } from "@/components/version2/sections/scroll-motion";
 import "./ApproachShowcase.css";
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
@@ -41,43 +42,32 @@ export function ApproachShowcase() {
     const header = root.current.closest(".nano-company")?.querySelector(".site-header");
     const panels = Array.from(stack.current.querySelectorAll<HTMLElement>(".approach-showcase-panel"));
     let frame = 0;
-    const update = () => {
+    let smooth: number | null = null;
+    let lastStamp = 0;
+    const update = (stamp = performance.now()) => {
       frame = 0;
       if (!root.current || !stack.current) return;
       const top = (header?.getBoundingClientRect().height ?? 64) + 20;
       root.current.style.setProperty("--approach-top", `${top}px`);
       const stackTop = stack.current.getBoundingClientRect().top;
-      // Measure untransformed flow positions: shrinking a surface must not feed
-      // back into the scroll calculation or move its sticky anchor.
-      const gap = parseFloat(getComputedStyle(stack.current).rowGap) || 0;
-      let flowOffset = 0;
-      const starts = panels.map((panel) => {
-        const start = stackTop + flowOffset;
-        flowOffset += panel.offsetHeight + gap;
-        return start;
-      });
+      const stageHeight = Math.max(1, window.innerHeight - top - 20);
+      const travel = Math.max(1, stack.current.offsetHeight - stageHeight);
+      const target = clamp((top - stackTop) / travel) * 4.2;
+      const elapsed = lastStamp ? (stamp - lastStamp) / 1000 : 1 / 60;
+      lastStamp = stamp;
+      smooth = !layered || smooth === null ? target : dampScroll(smooth, target, elapsed);
+      if (layered && smooth !== target) frame = requestAnimationFrame(update);
       const nextTimes = panels.map((panel, index) => {
-        // Keep the scene developing during its pinned reading interval, not
-        // already complete when the panel first reaches the sticky position.
-        const leadIn = window.innerHeight * 0.04;
-        const progress = layered
-          ? clamp((top + leadIn - starts[index]) / Math.max(1, leadIn + gap * 0.85))
-          : clamp((window.innerHeight * 0.75 - starts[index]) / Math.max(1, window.innerHeight * 0.65));
-        const cover = layered && index < panels.length - 1
-          ? clamp((window.innerHeight - starts[index + 1]) / Math.max(1, window.innerHeight - top)) : 0;
-        
-        // Apply visual transformations based on scroll progress
-        const visual = panel.querySelector('.approach-showcase-visual') as HTMLElement;
-        if (visual) {
-          // Fade and slide visuals based on cover progress
-          const visualOpacity = 1;
-          const visualTranslateY = layered ? cover * 20 : 0; // Slide up slightly when covered
-          visual.style.opacity = String(visualOpacity);
-          visual.style.transform = `translateY(${visualTranslateY}px)`;
-        }
-        
-        panel.style.setProperty("--showcase-scale", String(1 - cover * 0.06));
-        panel.style.setProperty("--showcase-dim", String(cover * 0.42));
+        const local = smooth! - index * 1.4;
+        const progress = layered ? clamp(local / 0.85)
+          : clamp((window.innerHeight * 0.75 - panel.getBoundingClientRect().top) / Math.max(1, window.innerHeight * 0.65));
+        const enter = index === 0 ? 1 : clamp((smooth! - (index * 1.4 - 0.5)) / 0.5);
+        const cover = index < panels.length - 1 ? clamp((smooth! - ((index + 1) * 1.4 - 0.5)) / 0.5) : 0;
+        panel.style.transform = layered ? `translate3d(0, ${(1 - enter) * 105}%, 0)` : "none";
+        panel.style.visibility = layered && enter === 0 ? "hidden" : "visible";
+        panel.inert = layered && (enter < 0.5 || cover > 0.5);
+        panel.style.setProperty("--showcase-scale", "1");
+        panel.style.setProperty("--showcase-dim", String(layered ? cover * 0.32 : 0));
         return reduced ? 9 : 0.8 + progress * 8.2;
       });
       setTimes((previous) => previous.every((value, index) => value === nextTimes[index]) ? previous : nextTimes);
@@ -111,6 +101,7 @@ export function ApproachShowcase() {
           <p>{approach.lead}</p>
         </header>
         <div ref={stack} className="approach-showcase-stack">
+          <div className="approach-showcase-stage">
           {approach.steps.map((step, index) => <article key={step.title} className="approach-showcase-panel" aria-labelledby={`approach-showcase-step-${index}`}>
             <div className="approach-showcase-surface">
               <div className="approach-showcase-copy">
@@ -122,6 +113,7 @@ export function ApproachShowcase() {
               <div className="approach-showcase-dim" aria-hidden="true" />
             </div>
           </article>)}
+          </div>
         </div>
       </Container>
     </section>

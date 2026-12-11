@@ -15,7 +15,7 @@ import { GlassCursor } from "./GlassCursor";
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender";
 
 /** Palette3 closing call: the headline is written in points of light. */
-export function Finale() {
+export function Finale({ liquidLens = false }: { liquidLens?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
@@ -63,7 +63,7 @@ export function Finale() {
       <Container>
         <Eyebrow>{finale.eyebrow}</Eyebrow>
         <div ref={stage} className="relative overflow-hidden mx-auto mt-4 flex h-[clamp(11rem,34vh,20rem)] max-w-5xl items-center justify-center font-heading">
-          <GlassCursor containerRef={stage} canvasRef={canvas} enabled={motion} />
+          <GlassCursor containerRef={stage} canvasRef={canvas} enabled={motion} liquid={liquidLens} logoReveal={liquidLens} />
           <h2 className={cn("text-4xl font-bold tracking-tight text-mist sm:text-7xl", motion && "opacity-0")}>{contact.title}</h2>
         </div>
         <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">{contact.body}</p>

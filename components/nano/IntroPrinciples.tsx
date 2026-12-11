@@ -7,6 +7,7 @@ import { beats, type Scene } from "@/components/version2/clips/kit";
 import { useMedia } from "@/components/version2/sections/motion";
 import { Container } from "@/components/version2/site/Container";
 import { Eyebrow } from "@/components/version2/site/Section";
+import { dampScroll } from "@/components/version2/sections/scroll-motion";
 import "./IntroPrinciples.css";
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
@@ -43,14 +44,21 @@ export function IntroPrinciples() {
     if (!track.current || !viewport.current) return;
     const header = track.current.closest(".nano-company")?.querySelector(".site-header");
     let frame = 0;
-    const update = () => {
+    let eased: number | null = null;
+    let lastStamp = 0;
+    const update = (stamp = performance.now()) => {
       frame = 0;
       if (!track.current || !viewport.current) return;
       const top = header?.getBoundingClientRect().height ?? 64;
       track.current.style.setProperty("--intro-top", `${top}px`);
       const box = track.current.getBoundingClientRect();
       if (pinned) {
-        setProgress(clamp((top - box.top) / Math.max(1, box.height - viewport.current.clientHeight)));
+        const target = clamp((top - box.top) / Math.max(1, box.height - viewport.current.clientHeight));
+        const dt = lastStamp ? (stamp - lastStamp) / 1000 : 1 / 60;
+        lastStamp = stamp;
+        eased = eased === null ? target : dampScroll(eased, target, dt);
+        setProgress(eased);
+        if (eased !== target) frame = requestAnimationFrame(update);
       } else if (!reduced) {
         const items = Array.from(track.current.querySelectorAll<HTMLElement>(".intro-principles-linear"));
         setFrames(items.map((item) => {
