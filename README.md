@@ -1,4 +1,4 @@
-# ArdbergAI website
+# ardbergAI website
 
 Company marketing website built with Next.js App Router, React, TypeScript, Tailwind CSS v4 and shadcn/Base UI.
 
