@@ -1,4 +1,4 @@
-/* Palette1 only: native vertical scroll drives a clipped horizontal stage. */
+/* Palette1 and Palette3: native vertical scroll drives a clipped horizontal stage. */
 .hero-story { position: relative; scroll-margin-top: var(--hero-top, 4rem); }
 .hero-story-viewport { position: relative; isolation: isolate; overflow: clip; }
 .hero-story[data-motion="true"] { height: 550svh; }
@@ -85,4 +85,62 @@
   .hero-story[data-motion="false"] .hero-story-intro { order: 0; padding-bottom: 0; }
   .nano-company #about[data-motion="false"] .hero-story-canvas { position: relative; top: auto; left: auto; order: 1; width: 100%; height: 18rem; }
   .hero-story[data-motion="false"] .hero-story-chapter { order: 2; }
+}
+
+/* Palette3 keeps its full-width network canvas, hidden until the logo has scattered. */
+.orbit-world #about .hero-story-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: var(--hero-dots, 0);
+}
+/* The PR's opening dot logo over the same backdrop as the chapters that follow. */
+.hero-story-logo.ab-field-hero {
+  --ink: var(--mist);
+  --violet: var(--lavender);
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  /* The violet light the network canvas casts behind its shapes. */
+  background: radial-gradient(circle min(56svh, 34vw) at 72% 50%, color-mix(in srgb, var(--lavender) 22%, transparent), transparent);
+  pointer-events: none;
+  opacity: calc(1 - var(--hero-dots, 0));
+}
+/* The PR's left-hand shade, applied to the dots alone so the backdrop keeps its colour. */
+.hero-story-logo .ab-field-hero-canvas {
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.2) 24%, rgb(0 0 0 / 0.46) 49%, #000 82%);
+}
+@media (max-width: 760px) {
+  .hero-story-logo .ab-field-hero-canvas {
+    mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.1) 0%, rgb(0 0 0 / 0.25) 32%, rgb(0 0 0 / 0.6) 66%, #000 92%);
+  }
+}
+.hero-story-logo ~ .hero-story-scene { z-index: 1; }
+.hero-story[data-motion="false"] .hero-story-logo { height: calc(100svh - var(--hero-top, 4rem)); }
+/* The PR's dark colours and square buttons on the opening screen. */
+.orbit-world.palette-graphite .hero-story-logo.ab-field-hero { --ink: #f0f1f5; --violet: #b49aff; --sweep: var(--gold); }
+.orbit-world.palette-graphite .hero-story-intro { --lavender: #b49aff; }
+.orbit-world.palette-violet .hero-story-logo.ab-field-hero { --sweep: var(--gold); }
+.orbit-world .hero-story-intro a { border-radius: 4px; }
+@media (max-width: 1023px) {
+  .orbit-world #about .hero-story-canvas { top: 65%; bottom: auto; height: 35%; }
+  .orbit-world #about[data-motion="false"] .hero-story-canvas { position: relative; top: auto; order: 1; height: 18rem; opacity: 1; }
+}
+@media (max-height: 600px) and (min-width: 640px) and (max-width: 1023px) {
+  .orbit-world #about .hero-story-canvas { top: 0; left: 58%; width: 42%; height: 100%; }
+}
+
+/* Palette3's opening type, matched to the PR: same sizes, spacing and soft body text. */
+.orbit-world .hero-story-intro h1 { letter-spacing: -0.025em; }
+.orbit-world .hero-story-intro h1 + p { color: color-mix(in srgb, var(--mist) 74%, var(--graphite)); font-size: 1.25rem; line-height: 1.625; }
+@media (min-width: 1024px) {
+  .orbit-world .hero-story-intro h1 { font-size: clamp(3rem, min(5.2vw, 8.4vh), 5.25rem); }
+}
+@media (max-width: 1023px) and (min-height: 760px) {
+  .orbit-world .hero-story-intro h1 { font-size: clamp(2.375rem, min(7vw, 6svh), 4rem); }
+}
+@media (max-width: 639px) {
+  .orbit-world .hero-story-intro h1 + p { font-size: 1.125rem; }
 }

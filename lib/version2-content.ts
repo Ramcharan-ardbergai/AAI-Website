@@ -4,8 +4,9 @@ export const site = {
   name: "ArdbergAI",
   domain: "ardbergai.com",
   location: "Hyderabad, India",
-  // TODO: replace with the real contact address
-  email: "hello@ardbergai.com",
+  email: "contact@ardbergai.com",
+  phone: "+91 91210 97610",
+  address: "Phase - Cabin-02, First floor, T-Hub Phase-2, 20, Inorbit Mall Rd, Vittal Rao Nagar, Madhapur, Hyderabad, Telangana 500032",
 };
 
 export const about = {

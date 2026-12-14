@@ -1,5 +1,5 @@
-import { HomeSections } from "@/components/site/HomeSections";
+import { permanentRedirect } from "next/navigation";
 
-export default function Palette3Page() {
-  return <HomeSections orbit />;
+export default function PaletteThreeRedirect() {
+  permanentRedirect("/");
 }

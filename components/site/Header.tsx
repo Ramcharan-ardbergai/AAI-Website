@@ -3,14 +3,13 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRightIcon, ChevronDownIcon, MenuIcon } from "lucide-react";
 import Link from "next/link";
-import { ThemePicker } from "@/components/nano/ThemePicker";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Container } from "@/components/version2/site/Container";
 import { navGroups } from "@/lib/version2-content";
-import type { PaletteSlug } from "@/lib/palettes";
 import { Logo } from "./Logo";
-import { PalettesMenu } from "./PalettesMenu";
+import { ThemeToggle } from "./ThemeToggle";
+import { modeClass, useColorMode } from "@/lib/color-mode";
 
 function closeMenu(event: React.MouseEvent<HTMLAnchorElement>) {
   event.currentTarget.closest("details")?.removeAttribute("open");
@@ -20,7 +19,8 @@ function sectionHref(destination: { href: string; id?: string }) {
   return destination.id ? `#${destination.id}` : destination.href;
 }
 
-export function Header({ palette, version }: { palette: PaletteSlug; version: 1 | 3 }) {
+export function Header() {
+  const mode = useColorMode();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -64,18 +64,17 @@ export function Header({ palette, version }: { palette: PaletteSlug; version: 1 
           ))}
         </nav>
 
-        <PalettesMenu />
-        <ThemePicker key={`${version}-${palette}`} design={version} themeKey={palette} />
-
+        <div className="ml-auto flex items-center gap-3 min-[72rem]:ml-0">
         <Link href="#contact" className="hidden min-h-10 items-center gap-2 rounded-lg bg-lavender px-4 text-sm font-semibold text-graphite transition-colors hover:bg-[var(--lavender-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender min-[72rem]:inline-flex">
           Contact us <ArrowUpRightIcon className="size-4" aria-hidden="true" />
         </Link>
+        <ThemeToggle />
 
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger render={<Button variant="ghost" size="icon" className="text-mist min-[72rem]:hidden" aria-label="Open menu" />}>
             <MenuIcon />
           </SheetTrigger>
-          <SheetContent side="right" className={`${version === 1 ? `nano-company nano-company-${palette}` : `orbit-world palette-${palette}`} overflow-y-auto border-line`}>
+          <SheetContent side="right" className={`orbit-world ${modeClass[mode]} overflow-y-auto border-line`}>
             <SheetTitle className="px-6 pt-6 font-heading text-lg text-mist">Menu</SheetTitle>
             <nav aria-label="Mobile" className="flex flex-col gap-4 px-6 pb-8">
               {navGroups.map((group) => (
@@ -99,6 +98,7 @@ export function Header({ palette, version }: { palette: PaletteSlug; version: 1 
             </nav>
           </SheetContent>
         </Sheet>
+        </div>
       </Container>
     </header>
   );

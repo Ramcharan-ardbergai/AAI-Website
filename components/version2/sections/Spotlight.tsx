@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, XIcon } from "lucide-react";
 import { Clip } from "@/components/version2/clips/Clip";
 import type { Scene } from "@/components/version2/clips/kit";
 import { spotlight } from "@/lib/version2-content";
-import { palette1, palette3 } from "@/lib/palettes";
+import { modeClass, useColorMode } from "@/lib/color-mode";
 import { cn } from "@/lib/utils";
 
 export type SpotlightItem = {
@@ -38,8 +37,7 @@ type Props = {
  * clicked. Visitors can move between sibling cards without closing it.
  */
 export function Spotlight({ label, items, index, onChange }: Props) {
-  const pathname = usePathname();
-  const palette = [...palette1, ...palette3].find((option) => option.href === pathname)?.slug ?? "graphite";
+  const mode = useColorMode();
   // Remembers the last item so the closing animation still has something to show.
   const [shown, setShown] = useState(0);
   if (index !== null && index !== shown) setShown(index);
@@ -56,7 +54,7 @@ export function Spotlight({ label, items, index, onChange }: Props) {
             if (event.key === "ArrowRight") go(1);
             if (event.key === "ArrowLeft") go(-1);
           }}
-          className={`${pathname === "/" || pathname.startsWith("/palette/") ? `nano-company nano-company-${palette}` : `palette-${palette}`} fixed inset-2 z-50 m-auto flex h-fit max-h-[calc(100dvh-1rem)] max-w-6xl flex-col overflow-hidden rounded-3xl border border-lavender/40 bg-panel font-sans text-mist shadow-[0_50px_140px_-40px_var(--lavender)] transition duration-300 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:translate-y-8 data-starting-style:scale-90 data-starting-style:opacity-0 sm:inset-6 sm:max-h-[calc(100dvh-3rem)]`}
+          className={`orbit-world ${modeClass[mode]} fixed inset-2 z-50 m-auto flex h-fit max-h-[calc(100dvh-1rem)] max-w-6xl flex-col overflow-hidden rounded-3xl border border-lavender/40 bg-panel font-sans text-mist shadow-[0_50px_140px_-40px_var(--lavender)] transition duration-300 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:translate-y-8 data-starting-style:scale-90 data-starting-style:opacity-0 sm:inset-6 sm:max-h-[calc(100dvh-3rem)]`}
         >
           <div className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
             <p className="hidden shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-gold md:block">{label}</p>

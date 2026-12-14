@@ -46,9 +46,7 @@
   --font-palette-serif: var(--font-supply-sans);
 }
 
-.palette-violet,
-.palette-signal,
-.palette-navy {
+.palette-violet {
   color-scheme: light;
   --foreground: var(--mist);
   --background: var(--graphite);
@@ -67,6 +65,7 @@
   --shadow-color: rgb(20 30 50 / 0.18);
 }
 
+/* Light mode. */
 .palette-violet {
   --graphite: #f8f9fb;
   --panel: #ffffff;
@@ -74,55 +73,24 @@
   --mist: #1b1b27;
   --lavender: #51349a;
   --lavender-hover: #302578;
-  --gold: #545ab8;
+  --gold: #946200;
   --muted: #5f6472;
   --line: #dfe1e9;
 }
 
-.palette-signal {
-  --graphite: #f8f8f6;
-  --panel: #ffffff;
-  --elevated: #eef2f8;
-  --mist: #090b0f;
-  --lavender: #1f5fd6;
-  --lavender-hover: #174cb0;
-  --gold: #687280;
-  --muted: #687280;
-  --line: #e1e4e8;
-}
-
-.palette-navy {
-  --graphite: #f5f8fa;
-  --panel: #ffffff;
-  --elevated: #e8f2f8;
-  --mist: #0d3259;
-  --lavender: #2563a8;
-  --lavender-hover: #1b4f89;
-  --gold: #2563a8;
-  --muted: #526d82;
-  --line: #d9e5eb;
-}
-
-.palette-violet .site-logo-mark,
-.palette-signal .site-logo-mark,
-.palette-navy .site-logo-mark {
+.palette-violet .site-logo-mark {
   filter: brightness(0);
   opacity: 0.65;
 }
 
-/* Palette3: one font per colour combination, used for all of its text,
-   including the small labels that are otherwise monospaced. */
-.orbit-world.palette-graphite { --orbit-font: var(--font-instrument-sans); }
-.orbit-world.palette-violet { --orbit-font: var(--font-manrope); }
-.orbit-world.palette-signal { --orbit-font: var(--font-geist); }
-.orbit-world.palette-navy { --orbit-font: var(--font-inter); }
-
+/* Barlow Condensed
+   for text and Geist Mono for the small monospaced labels. */
 .orbit-world.orbit-world {
-  --font-palette-sans: var(--orbit-font);
-  --font-palette-heading: var(--orbit-font);
-  --font-palette-serif: var(--orbit-font);
-  --font-jetbrains-mono: var(--orbit-font);
-  font-family: var(--orbit-font), sans-serif;
+  --font-palette-sans: var(--font-company);
+  --font-palette-heading: var(--font-company);
+  --font-palette-serif: var(--font-company);
+  --font-jetbrains-mono: var(--font-mono-nano);
+  font-family: var(--font-company), sans-serif;
   /* Body text uses the full main text colour, so it reads clearly. */
   --muted-foreground: var(--mist);
   /* Larger small and body text; Tailwind's defaults are 12, 14, 16 and 18px. */
@@ -132,18 +100,29 @@
   --text-lg: 1.3125rem;
 }
 
-/* Pure white body text on the dark combination. */
+/* Pure white body text in dark mode. */
 .orbit-world.palette-graphite {
   --muted-foreground: #fff;
 }
 
-/* On the light combinations, that includes text styled with --muted directly. */
-.orbit-world:is(.palette-violet, .palette-signal, .palette-navy) {
+/* In light mode, that includes text styled with --muted directly. */
+.orbit-world.palette-violet {
   --muted: var(--mist);
   /* Dark text on a pale ground looks thin at regular weight. Anything that sets
      its own weight, such as headings and buttons, keeps it. */
   font-weight: 500;
 }
+
+/* Use the viewport width, with a small readable gutter rather than a narrow column. */
+.orbit-world .site-container {
+  max-width: none;
+  padding-inline: clamp(16px, 3vw, 64px);
+}
+.company-logo-mark { display: none; }
+
+/* Hide the page scrollbar. Wheel, touch and keyboard scrolling work as before. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
 
 @theme inline {
   --color-graphite: var(--graphite);

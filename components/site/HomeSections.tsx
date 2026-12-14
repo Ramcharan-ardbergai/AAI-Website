@@ -1,40 +1,24 @@
-import { About } from "@/components/version2/sections/About";
-import { HeroCore } from "@/components/version2/sections/HeroCore";
-import { Intro } from "@/components/version2/sections/Intro";
-import { IntroShowcase } from "@/components/version2/sections/IntroShowcase";
-import { Approach } from "@/components/version2/sections/Approach";
-import { ApproachJourney } from "@/components/version2/sections/ApproachJourney";
-import { Offer } from "@/components/version2/sections/Offer";
-import { OfferRows } from "@/components/version2/sections/OfferRows";
-import { Blog } from "@/components/version2/sections/Blog";
-import { Faq } from "@/components/version2/sections/Faq";
+import { HeroStory } from "@/components/version2/sections/HeroStory";
 import { OfferShowcase } from "@/components/version2/sections/OfferShowcase";
+import { Blog } from "@/components/version2/sections/Blog";
 import { Industries } from "@/components/version2/sections/Industries";
 import { Finale } from "@/components/version2/sections/Finale";
-import { LetsBuild } from "@/components/version2/sections/LetsBuild";
 import { PageRail } from "@/components/version2/sections/PageRail";
 import { IntroPrinciples } from "@/components/nano/IntroPrinciples";
 import { ApproachShowcase } from "@/components/nano/ApproachShowcase";
+import "@/components/version2/sections/HeroCore.css";
 
-export function HomeSections({ orbit = false, nanobots = false }: { orbit?: boolean; nanobots?: boolean }) {
+export function HomeSections() {
   return (
     <>
-      {/* `orbit` marks Palette3, which has its own hero, interactive sections and extras. */}
-      {orbit ? <HeroCore nanobots={nanobots} /> : <About />}
-      {nanobots ? <IntroPrinciples /> : orbit ? <IntroShowcase /> : <Intro />}
-      {nanobots ? <ApproachShowcase /> : orbit ? <ApproachJourney /> : <Approach />}
-      {orbit ? (nanobots ? <OfferRows /> : <OfferShowcase />) : <Offer />}
-      <Industries orbit={orbit} gallery={orbit && !nanobots} />
-      {orbit && !nanobots && <Blog />}
-      {orbit ? (
-        <>
-          {nanobots && <Faq />}
-          <Finale singleLine={!nanobots} />
-          {!nanobots && <PageRail />}
-        </>
-      ) : (
-        <LetsBuild />
-      )}
+      <HeroStory orbit />
+      <IntroPrinciples />
+      <ApproachShowcase />
+      <OfferShowcase />
+      <Industries orbit gallery />
+      <Blog />
+      <Finale singleLine liquidLens />
+      <PageRail />
     </>
   );
 }

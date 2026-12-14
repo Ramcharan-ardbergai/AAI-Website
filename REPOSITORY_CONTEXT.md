@@ -2,6 +2,13 @@
 
 Reviewed 2026-12-04 at `281b747`, then updated for the working-tree Palette1 redesign. There are 28 commits reachable from HEAD (2026-10-29 through 2026-12-03). Dependencies are installed; lint, typecheck and production build passed. Desktop (1440px) and mobile (390px) visual reviews and interaction checks were performed. The npm lockfile was repaired after npm ci found missing @emnapi entries.
 
+## Current state (2026-12-14, overrides older notes below)
+
+- One design only (the former Palette3), served at `/`; `/palette3` and `/version-2` redirect there. Palette1, 2 and 4 were removed.
+- Dark (`palette-graphite`) and light (`palette-violet`) modes: `lib/color-mode.ts` and `components/site/ThemeToggle.tsx`.
+- Page order: `HeroStory`, `IntroPrinciples`, `ApproachShowcase`, `OfferShowcase`, `Industries`, `Blog`, `Finale`, `PageRail` (see `HomeSections.tsx`).
+- Contact email, phone and address are in `site` in `lib/version2-content.ts`. The form and chat prepare a `mailto:` message; nothing is sent by a server.
+
 ## Main integration ? 2026-12-10
 
 Merged main at `194a205` into `version_teja`, retaining Palette1?s HeroStory, IntroPrinciples, ApproachShowcase, OfferRows and FAQ, plus its typography, equatorial animation and bounded glass cursor. Palette3 uses the incoming OfferShowcase and omits the FAQ. Both company designs share the expanded Footer from main. The older inventory below is a historical snapshot; verify source before editing.
@@ -32,7 +39,7 @@ Both dynamic palette routes validate the slug, generate static params for violet
 
 Retained NanoHome / Palette2 section order: AB/sphere hero (`about`), introductory life-sciences story (`intro`), `ApproachScene`, three offers, `IndustryPicker`, and email contact section. `SwarmCanvas` supplies the background formations.
 
-Palette3 section order: `HeroCore`, `IntroShowcase`, `ApproachJourney`, `OfferRows`, `Industries` rendering `IndustryOrbit`, `Faq`, `Finale`, and `PageRail`. Palette1 replaces IntroShowcase and ApproachJourney with two `CompanyStory` instances and omits PageRail. The non-orbit branch of `HomeSections` remains in source but no current page calls it.
+Palette3 section order: `HeroCore`, `IntroPrinciples`, `ApproachShowcase` (the scroll-driven sections from components/nano), `OfferShowcase`, `Industries` rendering `IndustryOrbit`, `Faq`, `Finale`, and `PageRail`. Palette1 replaces IntroShowcase and ApproachJourney with two `CompanyStory` instances and omits PageRail. The non-orbit branch of `HomeSections` remains in source but no current page calls it.
 
 ## Component inventory
 

@@ -161,3 +161,6 @@
     transition: none;
   }
 }
+
+.glass-lens-frame { will-change: transform; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { .glass-lens { display: none; } }

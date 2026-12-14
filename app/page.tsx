@@ -1,5 +1,5 @@
 import { HomeSections } from "@/components/site/HomeSections";
 
-export default function Home() {
-  return <HomeSections orbit nanobots />;
+export default function HomePage() {
+  return <HomeSections />;
 }

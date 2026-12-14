@@ -7,6 +7,9 @@ import { about, contact, hero } from "@/lib/version2-content";
 import { startIntelligenceCore } from "./intelligence-core";
 import { useCursorTracking } from "./cursor-tracking";
 import { ReactiveText } from "./ReactiveText";
+import { AbFieldCanvas } from "@/components/nano/AbFieldCanvas";
+import "@/components/nano/AbFieldHero.css";
+import { dampScroll } from "./scroll-motion";
 import "./HeroStory.css";
 
 const query = "(prefers-reduced-motion: no-preference)";
@@ -25,7 +28,9 @@ const leadAccent = accentIndex > 0 ? accentPhrase : "";
 const leadAfter = accentIndex > 0 ? about.lead.slice(accentIndex + accentPhrase.length) : about.lead;
 
 /** Intro and three chapters share a pinned stage; only scroll advances the story. */
-export function HeroStory() {
+/** `orbit` is Palette3: the story opens on a dot logo that scatters into its own network canvas. */
+export function HeroStory({ orbit = false }: { orbit?: boolean }) {
+  const logoProgress = useRef(0);
   const track = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -53,12 +58,14 @@ export function HeroStory() {
 
   useEffect(() => {
     if (!canvas.current || !track.current || !viewport.current) return;
-    const engine = startIntelligenceCore(canvas.current, hero.stageTags, true);
-    const header = track.current.closest(".nano-company")?.querySelector("header");
+    const engine = startIntelligenceCore(canvas.current, hero.stageTags, !orbit);
+    const header = track.current.closest(".nano-company, .orbit-world")?.querySelector("header");
     const panels = Array.from(viewport.current.querySelectorAll<HTMLElement>(".hero-story-scene"));
     let frame = 0;
     let previousStage = -1;
-    const update = () => {
+    let smoothProgress: number | null = null;
+    let lastStamp = 0;
+    const update = (stamp = performance.now()) => {
       frame = 0;
       if (!track.current || !viewport.current) return;
       const headerHeight = header?.getBoundingClientRect().height ?? 64;
@@ -67,12 +74,24 @@ export function HeroStory() {
       const top = parseFloat(getComputedStyle(viewport.current).top) || 64;
       const travel = bounds.height - viewport.current.clientHeight;
       const progress = motion ? Math.max(0, Math.min(1, (top - bounds.top) / Math.max(1, travel))) : 0;
-      const timeline = progress * 4.2;
+      // Palette3 eases towards the scroll position; Palette1 follows it directly.
+      const elapsed = lastStamp ? (stamp - lastStamp) / 1000 : 1 / 60;
+      lastStamp = stamp;
+      smoothProgress = !orbit || !motion || smoothProgress === null ? progress : dampScroll(smoothProgress, progress, elapsed);
+      if (smoothProgress !== progress) frame = requestAnimationFrame(update);
+      const timeline = smoothProgress * 4.2;
       // A reading pause at every chapter, with reversible scroll-linked travel between.
       let position = 0;
       for (let step = 0; step < 3; step++) {
         const fraction = Math.max(0, Math.min(1, (timeline - (0.65 + step * 1.2)) / 0.55));
         position += fraction * fraction * (3 - 2 * fraction);
+      }
+      if (orbit) {
+        const openingProgress = Math.min(1, position);
+        logoProgress.current = openingProgress;
+        // First disperse the logo, then hand over to the chapter canvas.
+        const handoff = Math.max(0, Math.min(1, (openingProgress - 0.35) / 0.65));
+        viewport.current.style.setProperty("--hero-dots", String(handoff * handoff * (3 - 2 * handoff)));
       }
       const active = Math.round(position);
       panels.forEach((panel, index) => {
@@ -150,7 +169,7 @@ export function HeroStory() {
       surface.removeEventListener("touchcancel", touchEnd);
       engine.stop();
     };
-  }, [motion]);
+  }, [motion, orbit]);
 
   return (
     <section ref={track} id="about" className="hero-story border-b border-line" data-motion={motion}>
@@ -166,6 +185,11 @@ export function HeroStory() {
           <div className="hero-core-aurora hero-core-aurora-late absolute -bottom-56 right-0 size-[38rem] rounded-full bg-gold/10 blur-[120px]" />
           <div className="hero-core-floor absolute inset-x-[-50%] bottom-0 h-1/2" />
         </div>
+        {orbit && (
+          <div className="hero-story-logo ab-field-hero" aria-hidden="true">
+            <AbFieldCanvas scrollProgress={logoProgress} />
+          </div>
+        )}
         <canvas ref={canvas} className="hero-story-canvas font-sans" aria-hidden="true" />
         {/* Smooth gradient transition to next section */}
         <div className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-32 bg-gradient-to-b from-transparent to-panel" aria-hidden="true" />
@@ -173,9 +197,9 @@ export function HeroStory() {
         <Container className="hero-story-content">
           <div className="hero-story-copy">
             <h1 className="mt-5 font-heading text-[2.6rem] font-bold leading-[1.04] tracking-[-0.045em] text-mist sm:text-6xl lg:text-[clamp(2.5rem,min(4.4vw,7.2vh),4.5rem)]">
-              <span className="hero-core-rise block" style={{ animationDelay: "120ms" }}>{about.title}</span>
+              <span className={orbit ? "hero-core-rise block font-normal" : "hero-core-rise block"} style={{ animationDelay: "120ms" }}>{about.title}</span>
               <span className="hero-core-rise mt-2 block" style={{ animationDelay: "320ms" }}>
-                <span className="hero-core-shine">
+                <span className={orbit ? "text-lavender" : "hero-core-shine"}>
                   {leadBefore}
                   <ReactiveText className="text-lavender" strength={0.6} radius={180}>
                     {leadAccent}
