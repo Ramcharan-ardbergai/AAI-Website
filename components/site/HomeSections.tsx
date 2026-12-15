@@ -1,6 +1,5 @@
 import { HeroStory } from "@/components/version2/sections/HeroStory";
 import { OfferShowcase } from "@/components/version2/sections/OfferShowcase";
-import { Blog } from "@/components/version2/sections/Blog";
 import { Industries } from "@/components/version2/sections/Industries";
 import { Finale } from "@/components/version2/sections/Finale";
 import { PageRail } from "@/components/version2/sections/PageRail";
@@ -16,7 +15,6 @@ export function HomeSections() {
       <ApproachShowcase />
       <OfferShowcase />
       <Industries orbit gallery />
-      <Blog />
       <Finale singleLine liquidLens />
       <PageRail />
     </>

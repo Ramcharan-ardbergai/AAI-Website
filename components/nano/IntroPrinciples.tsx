@@ -39,6 +39,8 @@ export function IntroPrinciples() {
   const viewport = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [frames, setFrames] = useState([9, 9, 9]);
+  const [manualActive, setManualActive] = useState(0);
+  const [hovered, setHovered] = useState<number | null>(null);
 
   useEffect(() => {
     if (!track.current || !viewport.current) return;
@@ -59,15 +61,26 @@ export function IntroPrinciples() {
         eased = eased === null ? target : dampScroll(eased, target, dt);
         setProgress(eased);
         if (eased !== target) frame = requestAnimationFrame(update);
-      } else if (!reduced) {
-        const items = Array.from(track.current.querySelectorAll<HTMLElement>(".intro-principles-linear"));
+      } else {
+        const items = Array.from(track.current.querySelectorAll<HTMLElement>(".intro-principles-steps li"));
+        if (box.bottom > 0 && box.top < window.innerHeight && items.length) {
+          const targetY = (window.innerHeight + top) / 2;
+          const nearest = items.reduce((best, item, index) => {
+            const distance = Math.abs(item.getBoundingClientRect().top + item.offsetHeight / 2 - targetY);
+            return distance < best.distance ? { index, distance } : best;
+          }, { index: 0, distance: Number.POSITIVE_INFINITY });
+          setManualActive(nearest.index);
+        }
         setFrames(items.map((item) => {
           const rect = item.getBoundingClientRect();
           return 0.8 + clamp((window.innerHeight * 0.85 - rect.top) / Math.max(1, rect.height * 0.8)) * 8.2;
         }));
       }
     };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const schedule = () => {
+      setHovered(null);
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     const observer = new ResizeObserver(schedule);
     observer.observe(track.current);
     observer.observe(viewport.current);
@@ -86,10 +99,17 @@ export function IntroPrinciples() {
   const phase = progress * 3;
   const current = Math.min(2, Math.floor(phase));
   const blend = current < 2 ? smooth(clamp((phase - current - 0.82) / 0.18)) : 0;
-  const weights = principles.map((_, i) => i === current ? 1 - blend : i === current + 1 ? blend : 0);
-  const active = blend > 0.5 ? current + 1 : current;
+  const scrollWeights = principles.map((_, i) => i === current ? 1 - blend : i === current + 1 ? blend : 0);
+  const active = hovered ?? (pinned ? (blend > 0.5 ? current + 1 : current) : manualActive);
+  const weights = hovered !== null
+    ? principles.map((_, i) => i === hovered ? 1 : 0)
+    : pinned ? scrollWeights : principles.map((_, i) => i === manualActive ? 1 : 0);
   const choose = (index: number) => {
     if (!track.current || !viewport.current) return;
+    if (!pinned) {
+      setManualActive(index);
+      return;
+    }
     const top = parseFloat(getComputedStyle(viewport.current).top) || 64;
     const box = track.current.getBoundingClientRect();
     window.scrollTo({ top: scrollY + box.top - top + (box.height - viewport.current.clientHeight) * ((index + 0.4) / 3), behavior: "smooth" });
@@ -108,30 +128,23 @@ export function IntroPrinciples() {
             <h2 id="intro-principles-title" className="font-heading">{intro.title}</h2>
             <p>{intro.body}</p>
           </header>
-          {pinned ? <>
-            <ol className="intro-principles-steps" aria-label="Our principles">
-              {principles.map((item, index) => (
-                <li key={item.title} data-active={active === index} aria-current={active === index ? "step" : undefined}>
-                  <h3><button type="button" onClick={() => choose(index)} aria-expanded={active === index} aria-controls={`intro-principle-${index}`}>
-                    <span className="font-mono">0{index + 1}</span><span>{item.title}</span>
-                  </button></h3>
-                  <div id={`intro-principle-${index}`} className="intro-principles-reveal" style={{ gridTemplateRows: `${weights[index]}fr`, opacity: weights[index] }} aria-hidden={active !== index}>
-                    <div><p>{item.body}</p></div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <div className="intro-principles-visuals">
-              {introScenes.map((scene, index) => <div key={principles[index].title} className="intro-principles-visual" aria-hidden={active !== index} style={{ opacity: weights[index], transform: `translateY(${(1 - weights[index]) * 12}px)` }}>
-                <PrincipleVisual scene={scene} time={0.8 + clamp((phase - index) / 0.82) * 8.2} />
-              </div>)}
-            </div>
-          </> : <div className="intro-principles-list">
-            {principles.map((item, index) => <article key={item.title} className="intro-principles-linear">
-              <div className="intro-principles-linear-copy"><span className="font-mono text-gold">0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p></div>
-              <PrincipleVisual scene={introScenes[index]} time={reduced ? 9 : frames[index]} />
-            </article>)}
-          </div>}
+          <ol className="intro-principles-steps" aria-label="Our principles" onPointerLeave={() => setHovered(null)}>
+            {principles.map((item, index) => (
+              <li key={item.title} data-active={active === index} aria-current={active === index ? "step" : undefined}>
+                <h3><button type="button" onClick={() => choose(index)} onPointerEnter={() => setHovered(index)} onFocus={() => setHovered(index)} onBlur={() => setHovered(null)} aria-expanded={active === index} aria-controls={`intro-principle-${index}`}>
+                  <span className="font-mono">0{index + 1}</span><span>{item.title}</span>
+                </button></h3>
+                <div id={`intro-principle-${index}`} className="intro-principles-reveal" style={{ gridTemplateRows: `${weights[index]}fr`, opacity: weights[index] }} aria-hidden={active !== index}>
+                  <div><p>{item.body}</p></div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="intro-principles-visuals">
+            {introScenes.map((scene, index) => <div key={principles[index].title} className="intro-principles-visual" aria-hidden={active !== index} style={{ opacity: weights[index], transform: `translateY(${(1 - weights[index]) * 12}px)` }}>
+              <PrincipleVisual scene={scene} time={reduced ? 9 : pinned ? 0.8 + clamp((phase - index) / 0.82) * 8.2 : frames[index]} />
+            </div>)}
+          </div>
         </Container>
       </div>
     </section>

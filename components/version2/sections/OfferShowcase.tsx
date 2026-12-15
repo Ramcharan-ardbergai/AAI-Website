@@ -88,7 +88,7 @@ export function OfferShowcase() {
   const choice = chosen === null ? null : offer.items[chosen];
 
   return (
-    <Section id="offer" tone="dark">
+    <Section id="offer" tone="dark" className="pb-10 sm:pb-12">
       <Eyebrow>{offer.eyebrow}</Eyebrow>
       <h2 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-mist sm:text-5xl">{offer.title}</h2>
 

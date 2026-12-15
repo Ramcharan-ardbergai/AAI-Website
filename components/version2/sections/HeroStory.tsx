@@ -222,6 +222,34 @@ export function HeroStory({ orbit = false }: { orbit?: boolean }) {
               </a>
             </div>
           </div>
+          {orbit && (
+            <div className="hero-opening-feature" aria-label="AIDLC AI-assisted software delivery governance">
+              <p className="hero-opening-feature-eyebrow">Our product: AIDLC | AI-assisted SDLC governance</p>
+              <h2 className="hero-opening-feature-title">
+                <span>Govern. Verify. Trust</span>
+                <span>AI-Assisted <strong>Delivery.</strong></span>
+              </h2>
+              <p className="hero-opening-feature-description">AI governance for the complete software development lifecycle.</p>
+              <div className="hero-opening-feature-grid">
+                <div>
+                  <h3>Governed AI Agents</h3>
+                  <p>Standards, approvals and policy gates</p>
+                </div>
+                <div>
+                  <h3>Evidence-Based Delivery</h3>
+                  <p>Test runs, audit logs, deployment proof</p>
+                </div>
+                <div>
+                  <h3>Enterprise Integrations</h3>
+                  <p>MCP tools</p>
+                </div>
+                <div>
+                  <h3>Business Value</h3>
+                  <p>Less delivery risk, more transparency</p>
+                </div>
+              </div>
+            </div>
+          )}
         </Container>
         </div>
         {about.columns.map(({ label, title, body }, index) => (

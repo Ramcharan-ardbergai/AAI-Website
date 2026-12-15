@@ -10,7 +10,7 @@ import Link from "next/link";
 /** Palette1 passes `orbit` for the orbit view; Palette3 also passes `gallery` for the moving photo row. */
 export function Industries({ orbit = false, gallery = false }: { orbit?: boolean; gallery?: boolean }) {
   return (
-    <Section id="industries" className={gallery ? "pb-8 sm:pb-12" : undefined}>
+    <Section id="industries" className={gallery ? "pt-10 pb-8 sm:pt-14 sm:pb-12" : undefined}>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-end lg:gap-12">
         <div>
           <Eyebrow>{industries.eyebrow}</Eyebrow>

@@ -3,7 +3,7 @@ import { Container } from "@/components/version2/site/Container";
 import { footer, industries, industryAnchor, navGroups, offer, site } from "@/lib/version2-content";
 
 const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/ardberg-ai/", mark: "in", hover: "hover:border-[#0a66c2] hover:bg-[#0a66c2] focus-visible:border-[#0a66c2] focus-visible:bg-[#0a66c2]" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/ardberg-ai/", mark: "in" },
 ];
 
 const footerColumns = [
@@ -29,27 +29,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-graphite">
       <Container className="py-10 sm:py-12">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <p className="font-heading text-lg font-semibold text-mist">Follow us</p>
-          <ul className="flex flex-wrap items-center gap-3">
-            {socialLinks.map(({ label, href, mark, hover }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  aria-label={`Follow ${site.name} on ${label}`}
-                  target={href.startsWith("https://") ? "_blank" : undefined}
-                  rel={href.startsWith("https://") ? "noreferrer" : undefined}
-                  className={`flex size-11 cursor-pointer items-center justify-center rounded-full border border-line text-mist transition hover:-translate-y-0.5 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender ${hover}`}
-                >
-                  <span className="font-mono text-xs font-bold" aria-hidden="true">{mark}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-
-        <div className="mt-10 grid gap-10 border-t border-line pt-10 lg:grid-cols-[1.1fr_2fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <h2 className="max-w-xs font-heading text-3xl font-bold leading-tight tracking-tight text-mist sm:text-4xl">
             Build AI responsibly to benefit every team
           </h2>
@@ -72,7 +52,7 @@ export function Footer() {
         </div>
 
         {/* data-contact-panel makes these plain links, not openers of the contact window. */}
-        <address data-contact-panel="" className="mt-10 grid gap-6 border-t border-line pt-8 text-sm not-italic text-muted-foreground sm:grid-cols-3">
+        <address data-contact-panel="" className="mt-10 grid items-start gap-6 border-t border-line pt-8 text-sm not-italic text-muted-foreground sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
           <div>
             <h3 className="font-heading text-lg font-semibold text-mist">Email</h3>
             <a href={`mailto:${site.email}`} className="mt-2 inline-block hover:text-lavender focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender">{site.email}</a>
@@ -84,6 +64,24 @@ export function Footer() {
           <div>
             <h3 className="font-heading text-lg font-semibold text-mist">Address</h3>
             <p className="mt-2 max-w-sm leading-relaxed">{site.address}</p>
+          </div>
+          <div>
+            <h3 className="font-heading text-lg font-semibold text-mist">Follow us</h3>
+            <ul className="mt-2 flex items-center gap-3">
+              {socialLinks.map(({ label, href, mark }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    aria-label={`Follow ${site.name} on ${label}`}
+                    target={href.startsWith("https://") ? "_blank" : undefined}
+                    rel={href.startsWith("https://") ? "noreferrer" : undefined}
+                    className="flex size-11 items-center justify-center text-mist transition-colors hover:text-lavender focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+                  >
+                    <span className="font-sans text-3xl font-semibold tracking-tight" aria-hidden="true">{mark}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </address>
 
