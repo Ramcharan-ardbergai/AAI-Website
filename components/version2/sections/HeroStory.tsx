@@ -12,7 +12,7 @@ import "@/components/nano/AbFieldHero.css";
 import { dampScroll } from "./scroll-motion";
 import "./HeroStory.css";
 
-const query = "(prefers-reduced-motion: no-preference) and (min-height: 601px)";
+const query = "(prefers-reduced-motion: no-preference)";
 const subscribe = (update: () => void) => {
   const media = window.matchMedia(query);
   media.addEventListener("change", update);

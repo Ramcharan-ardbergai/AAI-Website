@@ -1,0 +1,22 @@
+# ArdbergAI
+
+> ArdbergAI is an AI and software engineering company based in Hyderabad, India. It designs and builds AI systems and software that connect data, tools, and teams; its website identifies AIDLC as its AI-assisted SDLC governance product.
+
+## Core Pages
+- [ArdbergAI Home](https://ardbergai.com/): The homepage describes the company, AIDLC, its delivery approach, industry examples, and contact information.
+
+## Products & Services
+- [AIDLC: AI-assisted SDLC governance](https://ardbergai.com/#about): The homepage presents AIDLC as a product for AI governance across the software development lifecycle, with agent governance, delivery evidence, MCP tools, and stated business value.
+- [Approach](https://ardbergai.com/#approach): Describes a three-step process to understand a challenge, match a solution, and connect it into a working system.
+- [Services](https://ardbergai.com/#offer): Describes platform development, end-to-end team partnership, and embedded engineering.
+
+## Industries
+- [Industry coverage](https://ardbergai.com/#industries): Describes example use cases for pharmaceuticals, manufacturing, financial services, energy, healthcare, retail, logistics, telecommunications, and automotive.
+
+## Company & Contact
+- [About ArdbergAI](https://ardbergai.com/#intro): Summarizes the company's stated life-sciences roots and its evidence, production, and partnership principles.
+- [Contact](https://ardbergai.com/#contact): Lists the Hyderabad address, phone number, and email address.
+- [ArdbergAI on LinkedIn](https://www.linkedin.com/company/ardberg-ai/): Official LinkedIn profile linked from the website footer.
+
+## Optional
+- [Blog](https://ardbergai.com/blog): Contains three topic teasers; the page marks the blog as coming soon, and the teasers do not link to full articles.

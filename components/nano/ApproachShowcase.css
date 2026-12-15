@@ -30,6 +30,22 @@
   .approach-showcase-visual { max-width: 42rem; margin-inline: auto; }
   .approach-showcase-heading h2 { font-size: clamp(2.5rem, 7vw, 4rem); }
 }
+@media (max-width: 899px) and (max-height: 600px) {
+  .approach-showcase-surface {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    min-height: 0;
+    padding: clamp(10px, 2vw, 18px);
+    gap: clamp(10px, 2vw, 20px);
+  }
+  .approach-showcase-heading { margin-bottom: 1.25rem; }
+  .approach-showcase-heading h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
+  .approach-showcase-heading > p:last-child { margin-top: .5rem; font-size: .85rem; }
+  .approach-showcase-number { margin-bottom: .5rem; font-size: .7rem; }
+  .approach-showcase-copy h3 { font-size: clamp(1.2rem, 3vw, 2rem); }
+  .approach-showcase-description { margin-top: .65rem; font-size: .8rem; line-height: 1.4; }
+  .approach-showcase-visual figcaption { min-height: 2.5em; padding: .25rem; font-size: .75rem; }
+  .approach-showcase-visual svg { max-height: 20svh; }
+}
 @media (prefers-reduced-motion: reduce) {
   .approach-showcase[data-layered] .approach-showcase-panel { position: relative; top: auto; }
   .approach-showcase-surface { transform: none; will-change: auto; }

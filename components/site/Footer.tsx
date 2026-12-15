@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 import { Container } from "@/components/version2/site/Container";
 import { footer, industries, industryAnchor, navGroups, offer, site } from "@/lib/version2-content";
 
@@ -64,6 +65,16 @@ export function Footer() {
           <div>
             <h3 className="font-heading text-lg font-semibold text-mist">Address</h3>
             <p className="mt-2 max-w-sm leading-relaxed">{site.address}</p>
+            <a
+              href="https://maps.app.goo.gl/Laayj5VdMij1tjtP7"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Maps"
+              className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-lavender focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender"
+            >
+              <MapPin aria-hidden="true" size={18} />
+              <span>Maps</span>
+            </a>
           </div>
           <div>
             <h3 className="font-heading text-lg font-semibold text-mist">Follow us</h3>

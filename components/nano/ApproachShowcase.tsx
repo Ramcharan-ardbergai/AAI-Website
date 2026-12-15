@@ -33,7 +33,7 @@ function ShowcaseVisual({ scene, time }: { scene: Scene; time: number }) {
 export function ApproachShowcase() {
   const root = useRef<HTMLElement>(null);
   const stack = useRef<HTMLDivElement>(null);
-  const layered = useMedia("(min-width: 900px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)");
+  const layered = useMedia("(prefers-reduced-motion: no-preference)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const [times, setTimes] = useState([9, 9, 9]);
 

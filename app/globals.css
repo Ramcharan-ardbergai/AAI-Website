@@ -133,6 +133,21 @@
   bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
   right: max(1.25rem, env(safe-area-inset-right, 0px));
 }
+@media (max-width: 1023px) and (max-height: 400px) and (orientation: landscape) {
+  .contact-chat-launcher {
+    left: 50%;
+    right: auto;
+    bottom: max(.375rem, env(safe-area-inset-bottom, 0px));
+    width: 2.5rem;
+    height: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    font-size: 0;
+    transform: translateX(-50%);
+  }
+}
 .contact-chat-dialog {
   bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
   left: max(.75rem, env(safe-area-inset-left, 0px));

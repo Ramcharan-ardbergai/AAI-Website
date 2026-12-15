@@ -33,7 +33,7 @@ function PrincipleVisual({ scene, time }: { scene: Scene; time: number }) {
 }
 
 export function IntroPrinciples() {
-  const pinned = useMedia("(min-height: 700px) and (prefers-reduced-motion: no-preference)");
+  const pinned = useMedia("(prefers-reduced-motion: no-preference)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const track = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);

@@ -1,0 +1,225 @@
+# ArdbergAI
+
+> ArdbergAI is an AI and software engineering company based in Hyderabad, India. It designs and builds AI systems and software that connect data, tools, and teams; its website identifies AIDLC as its AI-assisted SDLC governance product.
+
+## ArdbergAI Home (https://ardbergai.com/)
+
+### Company overview
+
+- The website describes ArdbergAI as designing and building AI systems and software that connect data, tools, and teams.
+- The stated outcome is to help better decisions happen sooner.
+- The company lists its location as Hyderabad, India.
+- The homepage is a single-page site. Its main sections are reached through in-page links: `#about`, `#intro`, `#approach`, `#offer`, `#industries`, and `#contact`.
+
+### Homepage hero
+
+- Main heading: "Complexity to connected intelligence."
+- Supporting copy: "ArdbergAI designs and builds AI systems that join your data, tools and teams, so better decisions happen sooner."
+- The three-part story describes:
+  - **The possibility — Start with the ambition.** A bold idea or a persistent problem may have answers buried in files and systems.
+  - **The engineering — Connect what matters.** The site says ArdbergAI brings data, models, and software together so they work as one.
+  - **The reality — Put it to work.** The stated outcome is a system the team can use, check, and build on every day.
+- Labels shown in the hero network visualization include: Unstructured data, Data silos, Legacy APIs, Batch ETL, Data pipelines, Vector search, LLM + RAG, API integration, AI agents, Real-time inference, and MLOps monitoring. These are visualization labels, not a published technical specification.
+
+### Product: AIDLC
+
+- The hero labels AIDLC as "AI-assisted SDLC governance."
+- Product headline: "Govern. Verify. Trust. AI-Assisted Delivery."
+- Description: "AI governance for the complete software development lifecycle."
+
+| Area | Website description |
+| --- | --- |
+| Governed AI Agents | Standards, approvals, and policy gates |
+| Evidence-Based Delivery | Test runs, audit logs, and deployment proof |
+| Enterprise Integrations | MCP tools |
+| Business Value | Less delivery risk and more transparency |
+
+The source does not define the AIDLC acronym, name specific MCP tools, or provide product architecture, deployment requirements, pricing, certifications, or performance guarantees.
+
+### Introduction and operating principles
+
+- Section label: "Introducing ArdbergAI."
+- Heading: "We started in life sciences, where AI has to be right."
+- Supporting copy: "Today, we bring that same discipline to every industry."
+- The accompanying rationale says AI must hold up in daily work with imperfect data, existing tools, security rules, and decisions that cannot wait.
+
+The three displayed principles are:
+
+1. **Evidence you can trace.** The site says its life-sciences roots taught it to show where each answer comes from.
+   - Supporting practices listed in the source: link answers to their sources; use human review where decisions matter; test against real examples before release.
+2. **Engineered for production.** The site contrasts a prototype with a system built to run every day.
+   - Supporting practices listed in the source: data connections, interfaces, and backend services; security and access control planned from the start; monitoring to identify problems early.
+3. **Built alongside your team.** The site says the client's team knows the problem and ArdbergAI brings engineering to work through it together.
+   - Supporting practices listed in the source: focused releases; clear owners and recorded decisions; documentation and handover the team can use.
+
+### Approach
+
+- Heading: "From cluster to clarity."
+- Description: "Your knowledge is spread across files, tools and people. Three clear steps turn it into one system your team can rely on."
+- Example starting points named on the site: spreadsheets, legacy ERP, siloed data, PDF archives, and disconnected tools.
+- Building blocks named on the site: models, data, and software.
+
+| Step | Description | Stated output |
+| --- | --- | --- |
+| Understand the challenge | Agree what success looks like, then map where data lives and what stands in the way. | A clear problem statement and a map of the systems. |
+| Match the right solution | Choose the use case worth solving first, then fit the models, data, and software to it. | A focused plan with a defined first release. |
+| Connect it into one intelligence | Build the system, connect it to existing tools, and put it in the team's hands. | A working system the team uses to make decisions. |
+
+The source marks the approach copy and stated outputs as placeholders to confirm. Additional approach descriptions in the source include:
+
+- **Understand:** summarize the goal in business language; map systems, files, owners, and access gaps; identify risks, dependencies, and open decisions.
+- **Match:** recommend a first use case with success criteria; identify its model, data, and software needs; define milestones, handover points, and acceptance checks.
+- **Connect:** connect AI-enabled software to existing tools; provide user workflows, admin controls, and deployment support; prepare training notes and a roadmap for further work.
+
+The approach illustration includes an explicitly labeled example: reports take days because two sources are copied by hand; the illustrated target is the same report with sources in under an hour. The visual labels this as an example, not a reported client result.
+
+### Services
+
+The website lists three engagement types:
+
+#### Build platforms
+
+- Description: AI and software platforms shaped around how a business works.
+- Example deliverables listed in the source: product flows, screens, backend services, integrations, data preparation, model workflows, evaluation, security, and monitoring.
+- The source says this option is intended for teams that need a product or internal platform built around a core business process.
+
+#### Partner with a team from start to finish
+
+- Description: one team alongside the client from the first conversation to a system in production.
+- Example work listed in the source: discovery, prototype, build, testing, rollout, weekly working sessions, decision points, and a launch plan aligning business, data, and engineering.
+- The source says this option is intended for teams that know the problem and want one partner from idea to production.
+
+#### Embed engineers
+
+- Description: ArdbergAI engineers join the client's team and take ownership of work.
+- Example work listed in the source: joining sprints, tools, and routines; work across AI, data, frontend, backend, and platform engineering; progress updates, code handover, and documentation.
+- The source says this option is intended for teams with a roadmap that need more engineering capacity.
+
+The service illustrations describe a connected platform, staged shared delivery, and engineers joining a team's sprint. Their sample dashboards and work items are illustrative interface content, not client evidence.
+
+### Industry coverage
+
+The site says each industry has different data, rules, and pressures. Its industry descriptions and example outcomes are marked in source comments for validation against real client work; they should be treated as illustrative use cases, not customer case studies or guaranteed results.
+
+#### Pharmaceuticals
+
+- Overview: bring scattered research data and documents together so teams can move from evidence to decisions.
+- Signals named: research data, documents, and workflows.
+- Example capabilities: research knowledge graph, document intelligence workflow, and trial and evidence review support.
+- Stated goal: help research, regulatory, and commercial teams find trusted evidence faster.
+- Illustration narrative: a researcher asks a question; an answer is built from studies; each claim links to its source page.
+
+#### Advanced Manufacturing
+
+- Overview: join production, quality, and asset data to catch issues early and improve the process.
+- Signals named: production, quality, and assets.
+- Example capabilities: quality signal dashboard, process anomaly detection, and maintenance and inspection workflows.
+- Stated goal: help factory teams see production issues earlier and act with better context.
+- Illustration narrative: cameras check parts on a production line; a surface defect is found and located; the likely cause is sent to maintenance.
+
+#### Financial Services
+
+- Overview: put transaction and risk signals in context so reviews are faster and more consistent.
+- Signals named: transactions, risk, and compliance.
+- Example capabilities: risk review assistant, transaction signal monitoring, and compliance workflow automation.
+- Stated goal: help analysts review cases faster with consistent context and audit trails.
+
+#### Energy & Utilities
+
+- Overview: turn operational data into demand forecasts and maintenance plans.
+- Signals named: demand, grid, and maintenance.
+- Example capabilities: demand forecasting view, asset maintenance prioritization, and operational planning cockpit.
+- Stated goal: help operations teams plan demand, maintenance, and field work with confidence.
+- Illustration narrative: forecast tomorrow's demand; identify maintenance that conflicts with a peak; move the work to a safer window.
+
+#### Healthcare
+
+- Overview: give care and operations teams the right information within their existing work.
+- Signals named: clinical data, operations, and care.
+- Example capabilities: clinical workflow assistant, operations intelligence dashboard, and care coordination tooling.
+- Stated goal: provide clearer information to care and operations teams at the point of decision.
+- Illustration narrative: monitor a ward list; identify a patient's readings beginning to drift; give the team a summary and next step.
+
+#### Retail & Consumer Goods
+
+- Overview: read demand and customer signals together to support stock and experience decisions.
+- Signals named: inventory, customers, and demand.
+- Example capabilities: demand intelligence layer, inventory planning assistant, and customer experience insights.
+- Stated goal: align stock, demand, and experience decisions in one loop.
+- Illustration narrative: read sales and signals by store; identify a product that may run out that week; suggest a transfer.
+
+#### Logistics & Supply Chain
+
+- Overview: connect routing, demand, and operations data to identify delays and keep goods moving.
+- Signals named: routing, demand, and operations.
+- Example capabilities: route intelligence cockpit, exception management workflow, and demand and capacity planning.
+- Stated goal: help supply-chain teams spot bottlenecks and coordinate movement decisions.
+- Illustration narrative: track shipments on one map; identify a delivery delayed by a road closure; propose a new route.
+
+#### Telecommunications
+
+- Overview: turn network signals into earlier fault detection and more reliable service.
+- Signals named: networks, operations, and experience.
+- Example capabilities: network issue detection, service reliability dashboard, and customer impact prioritization.
+- Stated goal: help network teams understand incidents sooner and prioritize work by impact.
+- Illustration narrative: stream signals from sites; trace a fault to a node; show teams who is affected first.
+
+#### Automotive & Mobility
+
+- Overview: link vehicle, factory, and usage data across the product lifecycle.
+- Signals named: vehicle data, manufacturing, and mobility.
+- Example capabilities: vehicle data intelligence, manufacturing quality loop, and lifecycle analytics workspace.
+- Stated goal: connect product, factory, and usage data across the lifecycle.
+- Illustration narrative: collect vehicle fault reports; identify a pattern linked to a batch; alert the factory before the issue spreads.
+
+### Contact
+
+- Contact statement: "Bring us the problem that keeps coming back. We'll help you find a practical first step."
+- Email: contact@ardbergai.com
+- Phone: +91 91210 97610
+- Address: Cabin-02, First floor, T-Hub Phase-2, 20, Inorbit Mall Rd, Vittal Rao Nagar, Madhapur, Hyderabad, Telangana 500032
+- Location: Hyderabad, India
+- LinkedIn: https://www.linkedin.com/company/ardberg-ai/
+
+The contact form collects an industry, preferred engagement type, challenge description, name, work email, and optional company. The guided chat asks for the same basic information one question at a time; the code describes it as having no AI and no server submission. The form prepares an email in the visitor's mail app and does not send it automatically.
+
+## Blog (https://ardbergai.com/blog)
+
+- Page heading: "Ideas from our work."
+- The page status is "Coming soon." The source says the posts are teasers and do not link to full articles.
+- **Getting started — How to choose your first AI project:** what makes a problem worth solving first and how to tell when data is ready.
+- **Data — Connecting knowledge that lives in many places:** ways to bring files, tools, and team know-how into one searchable system.
+- **Adoption — Building AI your team will actually use:** why fitting into daily work matters as much as the model behind an answer.
+
+## Source-only FAQ draft (not shown in the current homepage)
+
+The FAQ data in the codebase is marked "TODO: confirm every answer before publishing." These are draft answers, not independently verified claims.
+
+### Where should a team start if it is unsure where AI fits?
+
+The draft answer recommends starting with a recurring problem, agreeing on the goal, reviewing the data, and deciding whether AI is appropriate.
+
+### Does the data need to be clean first?
+
+The draft answer says no; locating the data and identifying what is missing or difficult to access are part of understanding the challenge.
+
+### Will a solution work with existing tools?
+
+The draft answer says the aim is to map systems early, design connections around them, and explain when a connection is not possible.
+
+### How are answers kept trustworthy?
+
+The draft answer lists source links, tests against real examples before release, and human review where decisions matter.
+
+### How can a team work with ArdbergAI?
+
+The draft answer lists platform development, partnership from start to finish, and embedded engineers.
+
+### What does the team receive at the end?
+
+The draft answer says a working system, documentation, and a handover the team can use.
+
+## Information limits
+
+- The reviewed source does not publish pricing, named customer case studies, measured customer outcomes, service-level commitments, or formal product specifications.
+- The website source marks several descriptions, industry examples, and outputs as placeholders or items to verify. Treat them as published copy or illustrative goals, not independently verified results.

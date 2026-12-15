@@ -86,7 +86,7 @@ export function ContactChat() {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={`${solid} contact-chat-launcher fixed z-40 flex min-h-13 gap-2 rounded-full px-5 shadow-2xl`}>
+      <button type="button" onClick={() => setOpen(true)} aria-label={contactChat.launcher} className={`${solid} contact-chat-launcher fixed z-40 flex min-h-13 gap-2 rounded-full px-5 shadow-2xl`}>
         <MessageCircleIcon className="size-5" aria-hidden="true" /> {contactChat.launcher}
       </button>
     );
