@@ -1,13 +1,9 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Container } from "@/components/version2/site/Container";
 import { footer, industries, industryAnchor, navGroups, offer, site } from "@/lib/version2-content";
 
 const palette3 = (hash: string) => `/palette3${hash}`;
 const palette3NavHref = (href: string) => href.replace(/^\/#/, "/palette3#");
-
-const socialLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/ardberg-ai/", mark: "in", hover: "hover:border-[#0a66c2] hover:bg-[#0a66c2] focus-visible:border-[#0a66c2] focus-visible:bg-[#0a66c2]" },
-];
 
 const footerColumns = [
   {
@@ -32,27 +28,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-graphite">
       <Container className="py-10 sm:py-12">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <p className="font-heading text-lg font-semibold text-mist">Follow us</p>
-          <ul className="flex flex-wrap items-center gap-3">
-            {socialLinks.map(({ label, href, mark, hover }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  aria-label={`Follow ${site.name} on ${label}`}
-                  target={href.startsWith("https://") ? "_blank" : undefined}
-                  rel={href.startsWith("https://") ? "noreferrer" : undefined}
-                  className={`flex size-11 cursor-pointer items-center justify-center rounded-full border border-line text-mist transition hover:-translate-y-0.5 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender ${hover}`}
-                >
-                  <span className="font-mono text-xs font-bold" aria-hidden="true">{mark}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-
-        <div className="mt-10 grid gap-10 border-t border-line pt-10 lg:grid-cols-[1.1fr_2fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr]">
           <h2 className="max-w-xs font-heading text-3xl font-bold leading-tight tracking-tight text-mist sm:text-4xl">
             Build AI responsibly to benefit every team
           </h2>
@@ -72,6 +48,19 @@ export function Footer() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <a
+            href="https://www.linkedin.com/company/ardberg-ai/"
+            aria-label="Connect with us on LinkedIn"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center gap-3 font-heading text-lg font-semibold text-mist transition-colors hover:text-lavender focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lavender"
+          >
+            Connect with us
+            <span className="flex size-6 items-center justify-center rounded-[3px] bg-[#0a66c2] font-sans text-sm font-bold leading-none text-white" aria-hidden="true">in</span>
+          </a>
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
