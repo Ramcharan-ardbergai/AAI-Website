@@ -460,7 +460,6 @@ export const navGroups: NavGroup[] = [
     variant: "compact",
     items: [
       { label: "About ArdbergAI", href: "/#intro", id: "intro" },
-      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/#contact", id: "contact" },
     ],
   },

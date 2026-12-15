@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { pageRail } from "@/lib/version2-content";
 import { cn } from "@/lib/utils";
-import { scrollThroughTo } from "@/components/site/GuidedSectionNavigation";
 
 /**
  * A reading bar under the header and, on wide screens, dots down the side that
@@ -41,8 +40,7 @@ export function PageRail() {
             <li key={id}>
               {/* A plain scroll, so the "contact" dot does not open the contact window. */}
               <button type="button" aria-current={active === id ? "true" : undefined} onClick={() => {
-                const target = document.getElementById(id);
-                if (target) scrollThroughTo(target);
+                document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
               }} className="group flex h-7 items-center gap-2 rounded-full px-1 focus-visible:outline-2 focus-visible:outline-lavender">
                 <span className="pointer-events-none rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium text-mist opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">{label}</span>
                 <span className={cn("block w-2 rounded-full transition-all duration-300", active === id ? "h-6 bg-lavender" : "h-2 bg-muted-foreground/50 group-hover:bg-lavender")} />

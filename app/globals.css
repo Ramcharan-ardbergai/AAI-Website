@@ -116,7 +116,34 @@
 /* Use the viewport width, with a small readable gutter rather than a narrow column. */
 .orbit-world .site-container {
   max-width: none;
-  padding-inline: clamp(16px, 3vw, 64px);
+  padding-inline:
+    max(clamp(16px, 3vw, 64px), env(safe-area-inset-left, 0px))
+    max(clamp(16px, 3vw, 64px), env(safe-area-inset-right, 0px));
+}
+.site-header > .site-container {
+  height: auto;
+  min-height: calc(4rem + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.site-mobile-menu > [data-slot="sheet-close"] {
+  top: max(.75rem, env(safe-area-inset-top, 0px));
+  right: max(.75rem, env(safe-area-inset-right, 0px));
+}
+.contact-chat-launcher {
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+.contact-chat-dialog {
+  bottom: max(.75rem, env(safe-area-inset-bottom, 0px));
+  left: max(.75rem, env(safe-area-inset-left, 0px));
+  right: max(.75rem, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 640px) {
+  .contact-chat-dialog {
+    bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    left: auto;
+    right: max(1.25rem, env(safe-area-inset-right, 0px));
+  }
 }
 .company-logo-mark { display: none; }
 
@@ -168,7 +195,7 @@ html::-webkit-scrollbar { display: none; }
   }
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -192,5 +219,36 @@ html::-webkit-scrollbar { display: none; }
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+::view-transition-group(root) {
+  animation-duration: 650ms;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-circle-reveal 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y));
+  }
+  to {
+    clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

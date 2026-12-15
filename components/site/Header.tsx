@@ -74,7 +74,7 @@ export function Header() {
           <SheetTrigger render={<Button variant="ghost" size="icon" className="text-mist min-[72rem]:hidden" aria-label="Open menu" />}>
             <MenuIcon />
           </SheetTrigger>
-          <SheetContent side="right" className={`orbit-world ${modeClass[mode]} overflow-y-auto border-line`}>
+          <SheetContent side="right" className={`site-mobile-menu orbit-world ${modeClass[mode]} overflow-y-auto border-line`}>
             <SheetTitle className="px-6 pt-6 font-heading text-lg text-mist">Menu</SheetTitle>
             <nav aria-label="Mobile" className="flex flex-col gap-4 px-6 pb-8">
               {navGroups.map((group) => (

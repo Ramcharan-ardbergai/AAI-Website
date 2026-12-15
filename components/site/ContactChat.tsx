@@ -86,7 +86,7 @@ export function ContactChat() {
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={`${solid} fixed bottom-5 right-5 z-40 flex min-h-13 gap-2 rounded-full px-5 shadow-2xl`}>
+      <button type="button" onClick={() => setOpen(true)} className={`${solid} contact-chat-launcher fixed z-40 flex min-h-13 gap-2 rounded-full px-5 shadow-2xl`}>
         <MessageCircleIcon className="size-5" aria-hidden="true" /> {contactChat.launcher}
       </button>
     );
@@ -101,7 +101,7 @@ export function ContactChat() {
   };
 
   return (
-    <div role="dialog" aria-label={contactChat.title} onKeyDown={(event) => event.key === "Escape" && setOpen(false)} className="fixed inset-x-3 bottom-3 z-40 flex h-[min(34rem,calc(100dvh-6rem))] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl animate-in fade-in slide-in-from-bottom-4 sm:bottom-5 sm:left-auto sm:right-5 sm:w-96">
+    <div role="dialog" aria-label={contactChat.title} onKeyDown={(event) => event.key === "Escape" && setOpen(false)} className="contact-chat-dialog fixed z-40 flex h-[min(34rem,calc(100dvh-6rem))] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl animate-in fade-in slide-in-from-bottom-4 sm:w-96">
       <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div>
           <p className="font-heading text-base font-semibold text-mist">{contactChat.title}</p>

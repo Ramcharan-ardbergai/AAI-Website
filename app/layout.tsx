@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import {
   Barlow_Condensed,
@@ -39,6 +39,12 @@ export const metadata: Metadata = {
   title: "ArdbergAI - Where intelligence becomes impact",
   // TODO: placeholder description
   description: "ArdbergAI designs and builds AI systems and software that connect your data, tools and teams. Based in Hyderabad, India.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
