@@ -6,7 +6,7 @@ export const site = {
   location: "Hyderabad, India",
   email: "contact@ardbergai.com",
   phone: "+91 91210 97610",
-  address: "Cabin-02, First floor, T-Hub Phase-2, 20, Inorbit Mall Rd, Vittal Rao Nagar, Madhapur, Hyderabad, Telangana 500032",
+  address: "T-Hub Phase-2, Madhapur, Hyderabad, Telangana, 500032"
 };
 
 export const about = {
